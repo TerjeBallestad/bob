@@ -46,8 +46,10 @@ with no code edit, as listed under each part. Makron and pm-board see it when th
   row. A focused done row is at full opacity, as under the pointer.
 - New optional `selected` prop on both, for the record open in a detail panel: the 18%
   selection tint (`card-selected`, `list-row-selected`) and `aria-current`. Hover keeps the tint,
-  as on the active NavRow. Inside a selected card or row, `--text-muted` takes the secondary grey:
-  the meta grey fails AA on the tint.
+  as on the active NavRow. The meta grey fails AA on the tint, so inside a selected card or row
+  `--text-muted` takes the surface's new `--surface-selected-text`: the secondary grey on the
+  frame, the panel and a card, the primary text colour on a floating surface (Modal, Toast, the
+  Select list, `surface-floating`), where secondary fails AA too (4.3:1).
 - Card and ListRow set `background-color`, not the `background` shorthand.
 - A done row keeps its strike line and 50% fade. DD-041's done mark waits for the icon set pass
   (SB-028).

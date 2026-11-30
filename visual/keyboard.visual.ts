@@ -390,6 +390,17 @@ test.describe('ListRow and Card focus (DD-041)', () => {
     await expect(row).toHaveCSS('background-color', 'rgb(32, 33, 35)');
   });
 
+  // axe cannot read a gradient background, so it skips the tinted rows: this reads the colours.
+  test('a selected row lifts its meta text: secondary on the panel and a card, primary on a floating surface', async ({ page }) => {
+    await openStory(page, 'lists-states--selected-on-surfaces');
+    const colour = (title: string) =>
+      page.getByRole('button', { name: new RegExp(title) }).locator('.list-row-id').evaluate((e) => getComputedStyle(e).color);
+    expect(await colour('The selected row on the panel')).toBe('rgb(158, 159, 162)');
+    expect(await colour('The selected row on the card')).toBe('rgb(158, 159, 162)');
+    expect(await colour('The selected row on the floating')).toBe('rgb(230, 231, 234)');
+    expect(await colour('A row on the floating')).toBe('rgb(144, 145, 147)');
+  });
+
   test('a focused done row is at full opacity, as under the pointer', async ({ page }) => {
     await openStory(page, 'lists-states--rows');
     const done = page.locator('#done-rest .list-row');

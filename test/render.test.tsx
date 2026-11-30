@@ -161,7 +161,7 @@ describe('Card and ListRow: focus and selected (DD-041)', () => {
     expect(card.getAttribute('aria-current')).toBe('true');
     expect(host(<Bob.Card>A card</Bob.Card>).querySelector('.card')!.hasAttribute('aria-current')).toBe(false);
     expect(declarations('.card:focus-visible')).toBe('outline-offset:0');
-    expect(declarations('.card-selected')).toBe('background-image:linear-gradient(var(--bg-selected),var(--bg-selected));--text-muted:var(--text-secondary)');
+    expect(declarations('.card-selected')).toBe('background-image:linear-gradient(var(--bg-selected),var(--bg-selected));--text-muted:var(--surface-selected-text,var(--text-secondary))');
     // Hover keeps the selected fill, as on the active NavRow.
     expect(declarations('.card-action:hover:not(.card-selected)')).toContain('background-color:var(--bg-card-hover)');
     expect(declarations('.card')).not.toMatch(/(^|;)background:/);
@@ -172,8 +172,15 @@ describe('Card and ListRow: focus and selected (DD-041)', () => {
     expect(row.className).toBe('list-row list-row-selected');
     expect(row.getAttribute('aria-current')).toBe('true');
     expect(host(<Bob.ListRow id="SB-042" title="A ticket" done />).querySelector('.list-row')!.className).toBe('list-row list-row-done');
-    expect(declarations('.list-row-selected')).toBe('background-image:linear-gradient(var(--bg-selected),var(--bg-selected));--text-muted:var(--text-secondary)');
+    expect(declarations('.list-row-selected')).toBe('background-image:linear-gradient(var(--bg-selected),var(--bg-selected));--text-muted:var(--surface-selected-text,var(--text-secondary))');
     expect(declarations('.list-row')).not.toMatch(/(^|;)background:/);
+  });
+
+  it('a surface names the meta text of a selected item on it: primary on a floating surface, secondary elsewhere', () => {
+    for (const c of ['.surface-floating', '.modal-box', '.toast', '.select-popup'])
+      expect(declarations(c), c).toContain('--surface-selected-text:var(--text-primary)');
+    for (const c of ['.surface-app', '.surface-panel', '.surface-card', '.card'])
+      expect(declarations(c), c).toContain('--surface-selected-text:var(--text-secondary)');
   });
 
   it('ListRow focus is the hover fill and a 1px inset accent line, not a ring; a done row comes back to full opacity', () => {

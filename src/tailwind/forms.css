@@ -191,6 +191,7 @@
   --surface-hover: var(--bg-floating-hover);
   --surface-raised: var(--bg-floating-hover);
   --surface-raised-hover: var(--bg-fill-hover);
+  --surface-selected-text: var(--text-primary);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-floating);

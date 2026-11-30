@@ -49,7 +49,8 @@ The second row is selected, and the third is done.
 - **Selected** marks the row whose record is open, for example in the detail panel. It takes the
   18% selection tint, as the active NavRow, and keeps it under the pointer and on focus (DD-041).
   On the tint the meta grey would fall under AA, so inside a selected row the id, meta and age
-  take the secondary grey.
+  take the surface's `--surface-selected-text`: the secondary grey on the panel and a card, the
+  primary text colour on a floating surface (a menu, a modal), where secondary fails AA too.
 - **Done** strikes the title through and dims the row to 50%. DD-041 gives a done row a done mark
   in place of the strike line, but the mark waits for the icon set pass (SB-028), so the row keeps
   its strike line and fade until then.

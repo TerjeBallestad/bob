@@ -124,16 +124,22 @@ describe('contrast', () => {
     expect(TEXT_ROLES).toEqual(['--text-primary', '--text-reading', '--text-secondary', '--text-muted', '--text-faint']);
   });
 
-  it('a selected row or card lifts its meta text to the secondary grey: the meta grey fails AA on the tint (DD-041)', () => {
+  it('a selected row or card lifts its meta text: secondary on the panel and a card, primary on a floating surface (DD-041)', () => {
     const onTint = (fg: string, bg: string) => contrast(tokens.color(fg), pairBackground(tokens, { bg, tint: '--bg-selected' }));
     for (const bg of ['--bg-panel', '--bg-card']) expect(onTint('--text-secondary', bg), bg).toBeGreaterThanOrEqual(4.5);
+    expect(onTint('--text-primary', '--bg-floating')).toBeGreaterThanOrEqual(4.5);
+    // Why the lift: the meta grey fails on the tint, and secondary fails on a floating surface.
     expect(onTint('--text-muted', '--bg-card')).toBeLessThan(4.5);
+    expect(onTint('--text-secondary', '--bg-floating')).toBeLessThan(4.5);
+    // Every selected pair is in PAIRS, so the colour pairs test covers all three surfaces.
+    const selected = PAIRS.filter((p) => / selected/.test(p.use) && p.tint === '--bg-selected' && /^(ListRow|Card)/.test(p.use)).map((p) => p.bg);
+    expect(selected.sort()).toEqual(['--bg-card', '--bg-floating', '--bg-panel']);
   });
 
   it("ListRow's inset focus line passes 3:1 on a row's hover fill and on the selection tint (DD-041)", () => {
     const line = tokens.color('--outline-focus');
     for (const bg of ['--bg-panel-hover', '--bg-card-hover', '--bg-floating-hover']) expect(contrast(line, tokens.color(bg)), bg).toBeGreaterThanOrEqual(3);
-    for (const bg of ['--bg-panel', '--bg-card']) expect(contrast(line, pairBackground(tokens, { bg, tint: '--bg-selected' })), bg).toBeGreaterThanOrEqual(3);
+    for (const bg of ['--bg-panel', '--bg-card', '--bg-floating']) expect(contrast(line, pairBackground(tokens, { bg, tint: '--bg-selected' })), bg).toBeGreaterThanOrEqual(3);
   });
 
   it('the colour pairs in use: these fail AA', () => {

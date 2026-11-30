@@ -196,6 +196,7 @@ export const PAIRS: { fg: string; bg: string; tint?: string; use: string }[] = [
   { fg: '--text-primary', bg: '--bg-app', tint: '--bg-selected', use: 'NavRow active' },
   { fg: '--text-secondary', bg: '--bg-panel', tint: '--bg-selected', use: 'ListRow selected: id, meta and age' },
   { fg: '--text-secondary', bg: '--bg-card', tint: '--bg-selected', use: 'Card selected: meta text' },
+  { fg: '--text-primary', bg: '--bg-floating', tint: '--bg-selected', use: 'ListRow selected on a floating surface: id, meta and age' },
   { fg: '--text-primary', bg: '--bg-panel', tint: '--bg-selected', use: 'SegToggle active' },
   { fg: '--text-primary', bg: '--bg-floating', tint: '--bg-selected', use: 'Select item selected' },
   { fg: '--text-muted', bg: '--bg-floating', use: 'Select label, Modal close' },

@@ -41,10 +41,12 @@
 }
 /* A selected row, such as the record open in the detail panel: the 18% selection tint (DD-041).
    Hover and focus keep it, as on the active NavRow. On the tint the meta grey falls under AA
-   (4.4:1 on the panel), so inside a selected row --text-muted takes the secondary grey (5.2:1). */
+   (4.4:1 on the panel), so inside a selected row --text-muted takes the surface's
+   --surface-selected-text: the secondary grey on the panel and a card (5.2:1, 4.7:1), primary on a
+   floating surface (core.css). With no surface set, the panel's. */
 @utility list-row-selected {
   background-image: linear-gradient(var(--bg-selected), var(--bg-selected));
-  --text-muted: var(--text-secondary);
+  --text-muted: var(--surface-selected-text, var(--text-secondary));
 }
 /* Ids are grey (DD-039). */
 @utility list-row-id {

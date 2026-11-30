@@ -1,10 +1,13 @@
 /* Core components: Button, IconButton, Card, Chip, Avatar, Kbd, ProgressBar, SegToggle, StatusDot. */
 
 /* Surfaces (DD-039). Each level has one hover fill. A control does not know which level it sits
-   on, so each surface sets three variables and the controls read them:
+   on, so each surface sets four variables and the controls read them:
    --surface-hover        a ghost control's hover fill: the next level up
    --surface-raised       a filled control at rest (secondary Button, SearchInput key hint)
    --surface-raised-hover that control under the pointer
+   --surface-selected-text the meta text in a selected row or card on this surface: the secondary
+                          grey, or primary on a floating surface, where secondary fails AA on the
+                          selection tint (4.3:1)
    With none set, a control takes the frame's values. Card, Modal, Toast and the Select list
    set them for their level. An app marks its own panel, cards and popovers with surface-panel,
    surface-card or surface-floating, which set the background too. */
@@ -13,24 +16,28 @@
   --surface-hover: var(--bg-app-hover);
   --surface-raised: var(--bg-panel);
   --surface-raised-hover: var(--bg-card);
+  --surface-selected-text: var(--text-secondary);
 }
 @utility surface-panel {
   background: var(--bg-panel);
   --surface-hover: var(--bg-panel-hover);
   --surface-raised: var(--bg-card);
   --surface-raised-hover: var(--bg-floating);
+  --surface-selected-text: var(--text-secondary);
 }
 @utility surface-card {
   background: var(--bg-card);
   --surface-hover: var(--bg-card-hover);
   --surface-raised: var(--bg-floating);
   --surface-raised-hover: var(--bg-floating-hover);
+  --surface-selected-text: var(--text-secondary);
 }
 @utility surface-floating {
   background: var(--bg-floating);
   --surface-hover: var(--bg-floating-hover);
   --surface-raised: var(--bg-floating-hover);
   --surface-raised-hover: var(--bg-fill-hover);
+  --surface-selected-text: var(--text-primary);
 }
 
 /* Button. Hover changes the fill, at once; leaving fades it out in --dur (DD-039). Heights
@@ -203,6 +210,7 @@
   --surface-hover: var(--bg-card-hover);
   --surface-raised: var(--bg-floating);
   --surface-raised-hover: var(--bg-floating-hover);
+  --surface-selected-text: var(--text-secondary);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-card);
   padding: 12px;
@@ -222,10 +230,11 @@
 }
 /* A selected card, such as the record open in the detail panel: the 18% selection tint over the
    card (DD-041). Hover keeps it, as on the active NavRow. On the tint the meta grey falls under
-   AA (4.0:1), so inside a selected card --text-muted takes the secondary grey (4.7:1). */
+   AA (4.0:1), so inside a selected card --text-muted takes the card's --surface-selected-text,
+   the secondary grey (4.7:1). */
 @utility card-selected {
   background-image: linear-gradient(var(--bg-selected), var(--bg-selected));
-  --text-muted: var(--text-secondary);
+  --text-muted: var(--surface-selected-text, var(--text-secondary));
 }
 
 /* Chip */

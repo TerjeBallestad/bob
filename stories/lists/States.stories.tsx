@@ -50,3 +50,27 @@ export const NavRows: StoryObj = {
     />
   ),
 };
+
+// A selected row on each surface (DD-041). Its id, meta and age take the surface's
+// --surface-selected-text: the secondary grey on the panel and a card, primary on a floating
+// surface, where secondary fails AA on the tint. axe checks each (visual/a11y.visual.ts).
+const SURFACES = ['panel', 'card', 'floating'] as const;
+const SURFACE_CLASS: Record<string, string> = {
+  panel: 'surface-panel rounded-xl',
+  card: 'surface-card rounded-sm shadow-card',
+  floating: 'surface-floating rounded-xl border border-strong shadow-floating',
+};
+export const SelectedOnSurfaces: StoryObj = {
+  name: 'Selected row on surfaces',
+  parameters: { docs: { source: { code: '<div className="surface-floating …">\n  <ListRow id="SB-042" title="The id counter" age="2d" selected onClick={open} />\n</div>' } } },
+  render: () => (
+    <div className="grid w-110 gap-3">
+      {SURFACES.map((s) => (
+        <div key={s} className={`p-2 ${SURFACE_CLASS[s]}`}>
+          <ListRow id="SB-041" title={`A row on the ${s}`} meta={<Chip mono>task</Chip>} age="1d" onClick={noop} />
+          <ListRow id="SB-042" title={`The selected row on the ${s}`} meta={<Chip mono>task</Chip>} age="2d" selected onClick={noop} />
+        </div>
+      ))}
+    </div>
+  ),
+};

@@ -115,16 +115,17 @@ Selection tints the fill with the accent. It does not change the weight. The tin
 `--indigo-9-a10` is the quieter option, and Terje decides by eye.
 
 **A control on any surface.** A control does not know which level it sits on. So each surface
-sets three variables, and Bob's controls read them:
+sets four variables, and Bob's controls read them:
 
 | Variable | What it is | frame | panel | card | floating |
 | --- | --- | --- | --- | --- | --- |
 | `--surface-hover` | A ghost control's hover fill | gray-2 | gray-3 | gray-4 | gray-5 |
 | `--surface-raised` | A filled control at rest: secondary Button, SearchInput key hint | gray-2 | gray-3 | gray-4 | gray-5 |
 | `--surface-raised-hover` | That control under the pointer | gray-3 | gray-4 | gray-5 | gray-6 |
+| `--surface-selected-text` | Meta text in a selected row or card: it passes AA on the selection tint (DD-041) | secondary | secondary | secondary | primary |
 
 The classes `surface-app`, `surface-panel`, `surface-card` and `surface-floating` set the
-background and the three variables. Card, Modal, Toast and the Select list set them for
+background and the four variables. Card, Modal, Toast and the Select list set them for
 their own level. An app puts the class on its own panel, cards and popovers. With none set, a
 control takes the frame's values. ListRow hovers to `--surface-hover`, and to the panel's hover
 with none set, since rows sit on the panel.
