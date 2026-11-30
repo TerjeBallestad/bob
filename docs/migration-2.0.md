@@ -114,6 +114,14 @@ The scale has 11 steps at hue 275, near-neutral. The step numbers now name other
 
 Use the role, not the step: `var(--text-muted)`, not `var(--gray-23)`.
 
+A step from 1 to 11 still resolves in 2.0, so nothing fails, but it shows another colour.
+`bg-gray-10` was a dark hover in 1.4. In 2.0 it is near-white. The app tables below list only
+removed names. Find every step an app uses, and move each one to the role it means:
+
+```sh
+grep -rnE 'gray-[0-9]+' src --include='*.ts' --include='*.tsx' --include='*.css' --include='*.js'
+```
+
 ### Roles that change value
 
 Every role keeps its name unless the "Gone" table names it. These change value:
