@@ -1,5 +1,93 @@
 # Changelog
 
+## 2.0.0
+
+A major version: Bob takes DD-039's token rules, the design principles of the TASK-035 design
+pass. Tokens change value, and some tokens and classes are gone or renamed. Makron and pm-board
+change together when they bump. docs/migration-2.0.md lists every removed and renamed token and
+class, what replaces it, and what an app sees with no edit.
+
+### Surfaces and colour
+
+- The grey scale has 11 steps, not 26, near-neutral at hue 275. Steps 1 to 4 are the four
+  surface levels at L* 4.5, 8.5, 12.5 and 16.5: frame `#0f0f12`, panel `#18181a`, card `#202123`,
+  floating `#28292b`.
+- New roles for the levels and their hover fills: `--bg-panel`, `--bg-floating`,
+  `--bg-app-hover`, `--bg-panel-hover`, `--bg-floating-hover`. `--bg-card-hover` is the hover on
+  a card. Every other background role points at a level.
+- New `--bg-selected`: selection tints the fill with the accent, and keeps its weight. NavRow
+  active, SegToggle pressed and the selected Select item use it.
+- `--text-muted`, the meta grey, is `#909193` (L* 60) and passes AA on every surface it sits on.
+  Terje chose L* 58.8; that is 4.4:1 on a floating surface, so 2.0 lifts it to 60.
+- `--border-input` is L* 22, a visible 1px border. `--border-strong` is `#3c3d40`, the border of
+  a floating surface. `--border-focus` is the one accent, indigo 9.
+- New `--text-accent-strong` (indigo 10). Chip accent uses it, and Chip danger uses
+  `--text-danger-soft`: both pass AA on a card now.
+- Gone: `--bg-nav-hover`, the hover borders (`--border-input-focus`, `--border-card-hover`,
+  `--border-strong-hover`, `--border-danger-subtle`), the kind edges (`--border-accent-subtle`,
+  `--border-green-subtle`, `--border-orange-subtle`, `--border-purple-subtle`), `--glow-accent`,
+  and the steps nothing uses.
+
+### Edges
+
+- A card has no border. Its edge is `--shadow-card`: `0 1px 3px` black at 50% and a 0.5px ring at
+  40%. This replaces TOKENS.md's rule that depth comes from borders, never elevation (DD-039).
+- A floating surface has a 1px `--border-strong` border and `--shadow-floating`, three soft
+  layers. Modal, Toast and the Select list use them.
+- Gone: `--shadow-toast`, `--shadow-popup`, `--shadow-modal`, `--shadow-overlay` and their
+  classes. Use `shadow-floating`.
+
+### Type
+
+- The size tokens are named by their size, on a ramp of whole pixels: `--fs-11`, `--fs-12`,
+  `--fs-13`, `--fs-15`, `--fs-18`, `--fs-20`, `--fs-24`. The old `--fs-*` names are gone.
+- The text styles keep their names and move onto the ramp: UI text 13px, meta 12px, nothing under
+  11px, `text-prose` 15/24, `text-display` 24px. Meta styles are 450 (new `--fw-book`), rows and
+  labels 500, headings 600. `--fw-bold` is gone, and no style or component is 700.
+- Labels are sentence case, 12px, 500, with no letter spacing. `--ls-label`, `--ls-tag` and
+  `tracking-label` are gone. SectionLabel, FormRow and the Select group label no longer
+  uppercase their text.
+- The webfonts load their variable weight range, 400 to 700, so 450 renders.
+- Gone: `text-doc` and `--fs-doc`, deprecated since 1.2.
+
+### Shape, size and motion
+
+- Radius: 4px for nav items, rows, cards and chips (`rounded-sm`, `rounded-chip`), 6px for buttons
+  and inputs (`rounded-md`, `rounded-btn`), 12px for floating surfaces (`rounded-xl`). SegToggle
+  is a pill.
+- New size tokens: `--row-h` 33px, `--nav-h` 28px, `--control-xs` 24px, `--control-sm` 28px,
+  `--control-md` 32px. Button `xs` is 24px high, not about 16px: no control is under WCAG 2.2's
+  24px target. `--topbar-h` is 44px.
+- New space tokens `--space-2` to `--space-32` (2, 4, 6, 8, 12, 16, 24, 32), and structure tokens
+  `--panel-inset` 8px, `--column-w` 272px, `--column-gap` 12px.
+- The focus ring is 1px, 2px outside, on `:focus-visible` only.
+- Hover changes the fill, not the border. It appears at once, and fades out in 150ms on buttons
+  and cards. Rows and nav items have no transition.
+- Modal fades in over 150ms from 98% scale. The Select list opens with no animation. New
+  `animate-slide-out` (120ms) and `animate-modal-in` (150ms); `slide-in` moves 8px, not 24px.
+- `prefers-reduced-motion` makes every transition instant.
+- A done ListRow is at 50% opacity, and full opacity under the pointer.
+
+### Components
+
+No prop changes. ListRow's and TicketCard's ids are grey by default. TicketCard shows no kind
+colour: its kind and priority are grey words, and only critical priority keeps a colour.
+`emphasis` no longer changes the card. The kind marks wait for the item model (SB-027).
+
+### Tests
+
+- New test/type.test.ts: the size ramp is whole pixels from 11 to 24px, no weight is 700, no
+  component sets a size off the ramp, a 700 weight, letter spacing or uppercase.
+- test/tokens.test.ts checks the four surface levels and their hover fills, the input border, and
+  that `--text-muted` passes AA on every surface it sits on.
+- New visual/sizes.visual.ts measures rows, nav items and controls. visual/motion.visual.ts
+  checks the hover and transition timing, reduced motion, the Select list and the Modal.
+- visual/axe.ts drops its entries for `--text-muted`, `--text-faint` and Chip danger: they pass now.
+
+### Screenshots
+
+Every baseline changes: the look changes on purpose.
+
 ## 1.4.0
 
 A minor version: one new text style and one new prop. Nothing an app sees changes until it uses

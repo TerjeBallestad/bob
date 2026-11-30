@@ -30,12 +30,17 @@ tokens, so `bg-card`, `text-secondary`, `border-subtle`, `rounded-btn` and `font
 component import also loads Bob's webfonts.
 
 Type is a class too: one text style sets the size, the line height, the letter spacing and the
-weight (DD-038). Write `text-label uppercase text-muted`, not `text-tiny font-semibold
-tracking-label` and not `text-[10.5px]`. The styles are `text-micro`, `text-tiny`, `text-id`,
-`text-label`, `text-caption`, `text-note`, `text-figure`, `text-body`, `text-subhead`, `text-item`, `text-base`,
-`text-prose`, `text-heading`, `text-title`, `text-headline` and `text-display`; TOKENS.md
-says what each sets and is for. A style sets no case and no family, so a label adds
-`uppercase` and an id adds `font-mono`. `text-doc` is `text-display`'s old name, deprecated. `text-base` is Bob's 13px body size, not Tailwind's 1rem.
+weight (DD-038). Write `text-label text-muted`, not `text-caption font-medium` and not
+`text-[12px]`. The styles are `text-micro`, `text-tiny`, `text-id`, `text-label`,
+`text-caption`, `text-note`, `text-figure`, `text-body`, `text-subhead`, `text-item`,
+`text-base`, `text-heading`, `text-prose`, `text-title`, `text-headline` and `text-display`;
+TOKENS.md says what each sets and is for. They sit on DD-039's ramp (11 to 24px, whole pixels),
+and none is 700. A style sets no family, so an id adds `font-mono`. Labels are sentence case.
+`text-base` is Bob's 13px body size, not Tailwind's 1rem.
+
+Bob 2.0 applies DD-039's design principles: four surface levels, cards edged by a soft shadow
+and not a border, one accent, 13px UI text, and the motion rules. docs/migration-2.0.md lists
+what an app changes.
 
 - **Preflight.** Bob's components and Storybook assume Bob's own reset, not Tailwind's preflight.
   With preflight, text sits at line-height 1.5. To keep Bob's look, import the theme and the

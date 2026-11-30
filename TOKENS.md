@@ -1,13 +1,15 @@
 # Design tokens
 
 Every token is a CSS custom property on `:root`, declared in `src/tokens/*.css` and pulled in by
-`src/styles.css` (which `index.ts` imports). Each component's CSS Module reads them as
-`var(--name)`. There is no theme switcher: **one dark theme only.**
+`src/styles.css` (which `index.ts` imports). Each component's CSS reads them as `var(--name)`.
+There is no theme switcher: **one dark theme only.**
 
-Values were extracted verbatim from the source dashboard design bundle (not part of this repo).
+Bob 2.0 sets the values from DD-039, the design principles of the TASK-035 design pass. Linear
+leads the look, Sunsama the behaviour, Notion the reading text. Terje chose each open value by
+eye, on live pm-board. docs/migration-2.0.md lists every token and class that changed or went.
 The Tokens page in Storybook shows every token, computed from these files.
 
-## Colours — `tokens/colors.css`
+## Colours: `tokens/colors.css`
 
 Colour has two layers. The Tokens page in Storybook shows both, computed from the CSS.
 
@@ -15,46 +17,54 @@ Colour has two layers. The Tokens page in Storybook shows both, computed from th
   the solid step at that opacity: `--indigo-9-a10` is indigo 9 at 10%.
 - A **role** says what a colour is for and points at a step. Components use roles, never steps.
 
-Only scale steps hold colour literals. `test/tokens.test.ts` fails on a literal anywhere else, on a role
-that does not end at a step, and on a 1.0 role whose value differs from the 0.x role it replaces.
-The scales are kept by hand (DD-032). Bob 1.0 renamed every role (DD-033); docs/migration-1.0.md
-lists each 0.x name and its new one.
+Only scale steps hold colour literals. `test/tokens.test.ts` fails on a literal anywhere else and
+on a role that does not end at a step. The scales are kept by hand (DD-032). Bob 1.0 renamed
+every role (DD-033); docs/migration-1.0.md lists each 0.x name and its new one.
+
+Colour names a kind or a state, and nothing else (DD-039). Ids, counts, view dots and text are
+grey. One interface accent, indigo 9 (`#7b83eb`), marks the primary action, focus and selection.
+Bob has no kind colours yet: the set waits for the item model (SB-027).
 
 ### Scales
 
-**gray**, 26 steps, dark to light. 1–13 surfaces, 14–21 borders, 22–26 text. Some steps differ by
-one level in one channel (gray 6 and 7). They stay apart so that no pixel moves; the design pass
-merges them.
+**gray**, 11 steps, dark to light, near-neutral at hue 275: chroma 1.5, and 2 at most where an
+8-bit value rounds. Steps 1 to 4 are the four surface levels, 4 L* apart. 5 to 7 are fills and
+borders, 8 to 11 text.
 
-| Step | Value | Step | Value | Step | Value |
-| --- | --- | --- | --- | --- | --- |
-| 1 | `#050609` | 10 | `#16181f` | 19 | `#33374a` |
-| 2 | `#0d0e12` | 11 | `#191b21` | 20 | `#333849` |
-| 3 | `#0f1014` | 12 | `#1b1d24` | 21 | `#3b3e4d` |
-| 4 | `#111218` | 13 | `#1d1f27` | 22 | `#4a4e5e` |
-| 5 | `#121318` | 14 | `#1f222b` | 23 | `#62667a` |
-| 6 | `#131419` | 15 | `#22252f` | 24 | `#9b9fad` |
-| 7 | `#13141a` | 16 | `#262933` | 25 | `#c9cbd4` |
-| 8 | `#15161b` | 17 | `#2b2f3d` | 26 | `#e6e7ec` |
-| 9 | `#16171d` | 18 | `#2e3342` | | |
+| Step | Value | L* | Use |
+| --- | --- | --- | --- |
+| 1 | `#0f0f12` | 4.5 | Frame |
+| 2 | `#18181a` | 8.5 | Panel |
+| 3 | `#202123` | 12.5 | Card |
+| 4 | `#28292b` | 16.5 | Floating: modal, toast, popup, menu |
+| 5 | `#343537` | 22 | Input border, fills, the hover on a floating surface |
+| 6 | `#3c3d40` | 25.8 | The border of a floating surface |
+| 7 | `#4e4e51` | 33 | Placeholders |
+| 8 | `#909193` | 60 | Meta text |
+| 9 | `#9e9fa2` | 66 | Secondary text |
+| 10 | `#cacbce` | 82 | Reading text |
+| 11 | `#e6e7ea` | 92 | Primary text |
+
+Terje chose the meta grey at L* 58.8 (`#8c8d90`). On a floating surface that is 4.4:1, under
+AA, so Bob 2.0 lifts it to L* 60 (`#909193`, 4.6:1).
 
 **Hues** use the 12 steps of Radix Colors: 1–2 backgrounds, 3–5 fills, 6–8 borders, 9 the solid,
 10 its hover, 11 low-contrast text, 12 high-contrast text. Bob fills only the steps it uses.
 
 | Scale | Solid steps | Alpha steps |
 | --- | --- | --- |
-| indigo | 6 `#2a2d52` · 8 `#4c56c0` · 9 `#7b83eb` · 10 `#9aa1f0` | 9-a10 · 9-a12 · 9-a18 |
+| indigo | 8 `#4c56c0` · 9 `#7b83eb` · 10 `#9aa1f0` | 9-a10 · 9-a18 |
 | blue | 9 `#52a9ff` | 9-a8 |
-| green | 6 `#1f4436` · 9 `#46c288` | 9-a10 · 9-a18 · 9-a70 |
-| orange | 9 `#f0883e` | 9-a9 · 9-a30 |
-| purple | 9 `#c084fc` | 9-a28 |
+| green | 9 `#46c288` | 9-a10 · 9-a18 · 9-a70 |
+| orange | 9 `#f0883e` | 9-a9 |
+| purple | 9 `#c084fc` | |
 | yellow | 9 `#e2c541` · 11 `#e6db74` | 9-a10 · 11-a10 |
-| red | 9 `#e5484d` · 11 `#d47f82` · 12 `#f4a6a8` | 9-a12 · 9-a40 · 9-a50 |
+| red | 9 `#e5484d` · 11 `#d47f82` · 12 `#f4a6a8` | 9-a12 · 9-a50 |
 | gold | 9 `#d3b078` | 9-a18 |
 
-Also `--white` `#ffffff`, `--black-a40` / `-a45` / `-a50` / `-a55` / `-a75` (shadows) and `--gray-1-a55` (the scrim).
-In Tailwind, a step is a class with every colour utility: `bg-gray-3`, `text-indigo-9`,
-`border-red-9-a40`. Bob's theme clears Tailwind's default palette, so `gray-500` does not exist.
+Also `--white` `#ffffff` and `--black-a12` / `-a40` / `-a50` / `-a55` / `-a75` (shadows and the
+scrim). In Tailwind, a step is a class with every colour utility: `bg-gray-3`, `text-indigo-9`,
+`border-red-9-a50`. Bob's theme clears Tailwind's default palette, so `gray-500` does not exist.
 
 ### Roles
 
@@ -62,78 +72,87 @@ Each role is one token, named like its Tailwind class (DD-033): `--bg-card` is `
 `--text-primary` is `text-primary`. A role is for one property, so it makes one class: there is
 no `text-card` and no `bg-primary`. A CSS rule or an inline style reads `var(--bg-card)`.
 
-Backgrounds, `bg-*`. Depth comes from 1px borders, never elevation; hover moves one step up.
+**Surfaces, `bg-*`.** Four levels, and one hover fill for each: the next level up (DD-039). The
+frame is the darkest level. The content sits on a panel inset 8px in the frame, radius 12, with
+no dividers between sidebar and content. Cards sit on the panel. Floating surfaces sit over all.
 
 | Role | Step | Use |
 | --- | --- | --- |
-| `--bg-sunken` | gray-2 | Code blocks |
-| `--bg-app` | gray-3 | App background |
-| `--bg-rail` | gray-4 | Right rail |
-| `--bg-sidebar` | gray-5 | Sidebar |
-| `--bg-overlay` | gray-6 | Slide-over |
-| `--bg-card-dim` | gray-7 | Recessed panels |
-| `--bg-card` | gray-8 | Cards, raised rows |
-| `--bg-modal` | gray-9 | Modal, Select list |
-| `--bg-nav-hover` | gray-10 | NavRow hover |
-| `--bg-input` | gray-11 | Input, Select trigger, Textarea fill |
-| `--bg-card-hover` | gray-12 | Hover/selected fill |
-| `--bg-toast` | gray-13 | Toast |
-| `--bg-fill` | gray-15 | Kbd, progress track, neutral Avatar |
+| `--bg-app` | gray-1 | The frame: app background, sidebar, top bar |
+| `--bg-panel` | gray-2 | The content panel, inset in the frame |
+| `--bg-card` | gray-3 | Cards |
+| `--bg-floating` | gray-4 | Modal, toast, popup, menu |
+| `--bg-app-hover` | gray-2 | Hover on the frame: NavRow |
+| `--bg-panel-hover` | gray-3 | Hover on the panel: ListRow, ghost and secondary Button, SearchInput key hint |
+| `--bg-card-hover` | gray-4 | Hover on a card: TicketCard |
+| `--bg-floating-hover` | gray-5 | Hover in a floating surface: Select item, the × buttons |
+
+The other background roles are a level, named for a use:
+
+| Role | Step | Use |
+| --- | --- | --- |
+| `--bg-sunken` | gray-1 | Code blocks |
+| `--bg-sidebar` | gray-1 | Sidebar |
+| `--bg-rail` | gray-1 | Right rail. DD-039 has no rail that stays open: activity opens as a panel or a view |
+| `--bg-overlay` | gray-2 | Slide-over, the detail panel |
+| `--bg-card-dim` | gray-2 | Recessed panels |
+| `--bg-input` | gray-2 | Input, Select trigger, Textarea, secondary Button |
+| `--bg-modal` | gray-4 | Modal, Select list |
+| `--bg-toast` | gray-4 | Toast |
+| `--bg-fill` | gray-5 | Kbd, neutral Chip, progress track, neutral Avatar |
+| `--bg-selected` | indigo-9-a18 | A selected item: NavRow active, SegToggle pressed, Select item selected |
 | `--bg-accent` | indigo-9 | Primary button, accent fills |
 | `--bg-accent-strong` | indigo-8 | Accent button |
 | `--bg-danger` | red-9 | Danger button |
 | `--bg-green` | green-9 | Live dot, progress fill |
-| `--bg-scrim` | gray-1-a55 | Modal backdrop (no `backdrop-filter`) |
+| `--bg-scrim` | black-a55 | Modal backdrop (no `backdrop-filter`) |
+
+Selection tints the fill with the accent. It does not change the weight.
 
 Tints, `bg-*-tint`: `--bg-accent-tint` indigo-9-a10 · `--bg-accent-tint-strong` indigo-9-a18 ·
 `--bg-blue-tint` blue-9-a8 · `--bg-green-tint` green-9-a10 · `--bg-green-tint-strong` green-9-a18 ·
 `--bg-orange-tint` orange-9-a9 · `--bg-danger-tint` red-9-a12 · `--bg-yellow-tint` yellow-9-a10 ·
 `--bg-claim-tint` yellow-11-a10 · `--bg-gold-tint` gold-9-a18.
 
-Borders, `border-*`:
+**Borders, `border-*`.** A card has no border: its edge is `--shadow-card`. A floating surface has
+a 1px border a little lighter than itself. An input keeps a visible 1px border. Hover changes the
+fill, never the border.
 
 | Role | Step | Use |
 | --- | --- | --- |
-| `--border-subtle` | gray-14 | Default hairline |
-| `--border-input` | gray-15 | Inputs, secondary button |
-| `--border-strong` | gray-16 | Buttons, modals, toasts |
-| `--border-input-focus` | gray-17 | SearchInput key hint hover |
-| `--border-card-hover` | gray-18 | TicketCard hover |
-| `--border-strong-hover` | gray-20 | Ghost button hover |
-| `--border-focus` | indigo-8 | Focused field |
-| `--border-invalid` | red-9 | Field with `aria-invalid` |
-| `--border-accent-subtle` | indigo-6 | TicketCard `sdd` |
-| `--border-green-subtle` | green-6 | TicketCard `plan` |
-| `--border-orange-subtle` | orange-9-a30 | TicketCard grill |
-| `--border-purple-subtle` | purple-9-a28 | TicketCard probe |
-| `--border-danger-subtle` | red-9-a40 | Danger-ghost button hover |
+| `--border-subtle` | gray-3 | A hairline on the frame or the panel |
+| `--border-input` | gray-5 | Inputs, Select trigger, SegToggle, outlined Buttons |
+| `--border-strong` | gray-6 | Floating surfaces: Modal, Toast, Select list, menus |
+| `--border-focus` | indigo-9 | A focused field |
+| `--border-invalid` | red-9 | A field with `aria-invalid` |
 | `--border-danger` | red-9-a50 | Error toast |
 
-Text, `text-*`. De-emphasis is a step down or opacity (.55–.85), never a hue change. Disabled is
+**Text, `text-*`.** De-emphasis is a step down or opacity, never a hue change. Disabled is
 `opacity: .5`.
 
 | Role | Step | Use |
 | --- | --- | --- |
-| `--text-primary` | gray-26 | Primary |
-| `--text-reading` | gray-25 | Long-form document body |
-| `--text-secondary` | gray-24 | Secondary, button labels |
-| `--text-muted` | gray-23 | Section labels, placeholders |
-| `--text-faint` | gray-22 | Timestamps, ages |
-| `--text-on-accent` | gray-3 | Text on `--bg-accent` |
+| `--text-primary` | gray-11 | Primary |
+| `--text-reading` | gray-10 | Long-form document body |
+| `--text-secondary` | gray-9 | Secondary, button labels |
+| `--text-muted` | gray-8 | Meta, ids, counts, ages, section labels |
+| `--text-faint` | gray-7 | Placeholders and disabled text only |
+| `--text-on-accent` | gray-1 | Text on `--bg-accent` |
 | `--text-on-solid` | white | Text on `--bg-accent-strong` and `--bg-danger` |
-| `--text-accent` | indigo-9 | The single brand indigo |
+| `--text-accent` | indigo-9 | The interface accent |
+| `--text-accent-strong` | indigo-10 | Accent text on an accent tint: Chip accent |
 | `--text-blue` | blue-9 | Docs, references |
 | `--text-green` | green-9 | Done, plans, live agents |
 | `--text-orange` | orange-9 | Blocked, warnings |
 | `--text-purple` | purple-9 | Probe |
 | `--text-yellow` | yellow-9 | Gap |
 | `--text-gold` | gold-9 | Human avatar |
-| `--text-danger` | red-9 | Destructive |
-| `--text-danger-soft` | red-11 | Danger-ghost button |
+| `--text-danger` | red-9 | Destructive, on the frame |
+| `--text-danger-soft` | red-11 | Danger text on a card or a tint: danger-ghost Button, Chip danger, urgent priority |
 | `--text-danger-strong` | red-12 | Error toast |
 | `--text-claim` | yellow-11 | Claim chip |
 
-Also `--decoration-strike` gray-21 (`decoration-strike`, the line through a done ListRow) and
+Also `--decoration-strike` gray-6 (`decoration-strike`, the line through a done ListRow) and
 `--outline-focus` indigo-9 (`outline-focus`, the keyboard focus ring).
 
 The text keys are never Tailwind font-size keys (`sm`, `base`, `lg`, ...): a key in both
@@ -141,164 +160,178 @@ namespaces loses its font size. For that reason the reading colour is `reading`,
 
 ### Contrast
 
-WCAG 2.2, computed from the tokens; a tint is painted over its card first. AA asks 4.5:1. Bob's
+WCAG 2.2, computed from the tokens; a tint is painted over its surface first. AA asks 4.5:1. Bob's
 text is under 18px, so the 3:1 large-text limit does not apply. The token test checks these findings.
 
 - `--text-primary`, `--text-reading` and `--text-secondary` pass AA on every surface
-  (`--text-secondary`: 6.2 on `--bg-toast` to 7.3 on `--bg-sunken`).
-- `--text-muted` fails AA on every surface (2.9 to 3.4). `--text-faint` fails on every surface
-  (2.0 to 2.3). The design pass decides each use: lift the colour, or accept the text as decorative.
-- Pairs in use that fail AA: `--text-on-solid` on `--bg-danger` (Button danger, 3.9) and
-  `--text-danger` on `--bg-danger-tint` (Chip danger, 4.1). All other pairs pass: Button primary
-  5.7, Button danger-tint 5.5, Chip accent 4.8, Button accent 6.2, the rest above 6.
+  (`--text-secondary`: 4.6 on `--bg-floating-hover` to 7.2 on the frame).
+- `--text-muted`, the meta grey, passes AA on every surface it sits on: 4.6 on a floating
+  surface to 6.1 on the frame. A hover inside a floating surface (3.9) shows primary or secondary
+  text only.
+- `--text-faint` fails AA on every surface (1.5 to 2.3), so it is for placeholders and disabled
+  text only.
+- `--text-danger` is 4.1 on a card, under AA. On a card or a tint, danger text is
+  `--text-danger-soft` (5.5 on a card).
+- The one pair in use that fails AA: `--text-on-solid` on `--bg-danger` (Button danger, 3.9).
+  Every other pair passes: Button primary 5.7, Chip accent 5.9, Chip danger 4.9, Chip neutral and
+  Kbd 4.6, the rest above 5.
 
-Target size: Button `size="xs"` is about 16px high, under WCAG 2.2's 24px target (2.5.8). It passes
-only where nothing else sits within 24px of it. The design pass decides.
-
-## Typography — `tokens/typography.css`
+## Typography: `tokens/typography.css`
 
 | Token                    | Value                                        |
 | ------------------------ | -------------------------------------------- |
 | `--sans` / `--font-sans` | `'Schibsted Grotesk', system-ui, sans-serif` |
 | `--mono` / `--font-mono` | `'JetBrains Mono', ui-monospace, monospace`  |
 
-Mono is for identity and measurement — ids, counts, timestamps, durations, `kbd`. Everything else is sans.
+Mono is for identity and measurement: ids, counts, timestamps, durations, `kbd`. Everything else
+is sans. Ids stay mono, so agents and humans see a reference they can copy.
 
-Size ramp (exact odd values are intentional; there is no modular scale):
+The size ramp has whole pixels only, and each token is named by its size (DD-039). Main UI text
+is 13px, meta 12px, and nothing is under 11px.
 
-| Token          | Value    | Use                              |
-| -------------- | -------- | -------------------------------- |
-| `--fs-micro`   | `9.5px`  | Kind/priority labels             |
-| `--fs-tiny`    | `10.5px` | Mono ids, counts, section labels |
-| `--fs-caption` | `11.5px` | Meta rows, activity lines        |
-| `--fs-body`    | `12.5px` | Card titles, rows, inputs        |
-| `--fs-base`    | `13px`   | Body default                     |
-| `--fs-prose`   | `13.5px` | Document body                    |
-| `--fs-title`   | `15px`   | Modal/featured headings          |
-| `--fs-headline` | `18px`  | Heading inside a document        |
-| `--fs-display` | `21px`   | Page and document titles         |
+| Token | Value | Use |
+| --- | --- | --- |
+| `--fs-11` | 11px | Tags, Kbd, mono chips |
+| `--fs-12` | 12px | Meta, ids, counts, section labels |
+| `--fs-13` | 13px | UI text: rows, nav, inputs, buttons |
+| `--fs-15` | 15px | Reading text, modal and panel titles |
+| `--fs-18` | 18px | A heading inside a document |
+| `--fs-20` | 20px | A record title in a narrow panel. No Bob style uses it yet |
+| `--fs-24` | 24px | Page and record titles |
 
-`--fs-doc` is `--fs-display`'s name before 1.2. It still works through 1.x, deprecated, and goes in 2.0.
+Weights: `--fw-regular` 400 · `--fw-book` 450 (meta) · `--fw-medium` 500 (rows, nav, buttons,
+labels) · `--fw-semibold` 600 (headings and titles). There is no 700: a test fails on one.
 
-Weights `--fw-regular` 400 · `--fw-medium` 500 · `--fw-semibold` 600 · `--fw-bold` 700.
-Tracking `--ls-heading` `-.01em` (headings) · `--ls-label` `.08em` (uppercase section labels) ·
-`--ls-tag` `.05em` (uppercase kind and priority tags).
-Line heights, for text that wraps: `--lh-heading` 1.3 · `--lh-note` 1.5 · `--lh-prose` 1.65.
-One-line text keeps the font's own line height (`normal`).
+Tracking: `--ls-heading` `-.01em`, for titles only. Labels and tags have no letter spacing.
+
+Line heights, for text that wraps: `--lh-heading` 1.3 · `--lh-note` 1.5 (12/18) · `--lh-prose`
+1.6 (15/24). One-line text keeps the font's own line height (`normal`).
 
 ### Text styles
 
 In Tailwind (`tailwind/theme.css`), Bob's type is a set of text styles (DD-038). One class sets
 the font size, the line height, and where the style needs them the letter spacing and the
-weight. An app writes `text-label`, not `text-tiny font-semibold tracking-label`, and adds no
+weight. An app writes `text-label`, not a size, a weight and a tracking, and adds no
 `leading-*`, `tracking-*` or font weight next to a style.
 
-| Class          | Size   | Line height | Tracking | Weight | Use                                 |
-| -------------- | ------ | ----------- | -------- | ------ | ----------------------------------- |
-| `text-micro`   | 9.5px  | normal      | .05em    | 700    | Kind and priority tags, `uppercase` |
-| `text-tiny`    | 10.5px | normal      |          |        | Meta, counts, ages                  |
-| `text-id`      | 10.5px | normal      |          | 600    | Ids and codes, with `font-mono`     |
-| `text-label`   | 10.5px | normal      | .08em    | 600    | Section labels, column heads, `uppercase` |
-| `text-caption` | 11.5px | normal      |          |        | One-line meta, hints                |
-| `text-note`    | 11.5px | 1.5         |          |        | Small text that wraps               |
-| `text-figure`  | 11.5px | normal      |          | 600    | A total or a sum, with `font-mono`  |
-| `text-body`    | 12.5px | normal      |          |        | Rows, cells, inputs                 |
-| `text-subhead` | 12.5px | normal      |          | 600    | A heading in a panel, a bar title   |
-| `text-item`    | 12.5px | normal      |          | 500    | A row's item title, a task input    |
-| `text-base`    | 13px   | normal      |          |        | Body default                        |
-| `text-prose`   | 13.5px | 1.65        |          |        | Document body                       |
-| `text-heading` | 13.5px | normal      | -.01em   | 700    | Brand, column titles                |
-| `text-title`   | 15px   | 1.3         | -.01em   | 700    | Modal and panel titles              |
-| `text-headline` | 18px  | 1.3         | -.01em   | 700    | Headings inside a document (markdown h1) |
-| `text-display` | 21px   | 1.3         | -.01em   | 700    | Page and document titles            |
+A style is a role, as a colour role is: several styles share a size on the ramp.
 
-- `text-doc` is `text-display`'s name before 1.2. It still works through 1.x, deprecated, and
-  goes in 2.0.
-- The ramp names are each size's plain style. A size that needs a second style gets a role
-  name: `text-id` and `text-label` at 10.5px, `text-note` and `text-figure` at 11.5px, `text-subhead`
-  and `text-item` at 12.5px, `text-heading` at 13.5px.
-- `text-item` (1.3) is the title of an item in a row or on a card. ListRow's `list-row-title` and
+| Class          | Size | Line height | Tracking | Weight | Use                                   |
+| -------------- | ---- | ----------- | -------- | ------ | ------------------------------------- |
+| `text-micro`   | 11px | normal      |          | 500    | Tags                                  |
+| `text-tiny`    | 12px | normal      |          | 450    | Meta, counts, ages                    |
+| `text-id`      | 12px | normal      |          | 450    | Ids and codes, with `font-mono`       |
+| `text-label`   | 12px | normal      |          | 500    | Section labels, column heads, in sentence case |
+| `text-caption` | 12px | normal      |          | 450    | One-line meta, hints                  |
+| `text-note`    | 12px | 1.5         |          | 450    | Small text that wraps                 |
+| `text-figure`  | 12px | normal      |          | 600    | A total or a sum, with `font-mono`    |
+| `text-body`    | 13px | normal      |          |        | Rows, cells, inputs                   |
+| `text-subhead` | 13px | normal      |          | 600    | A heading in a panel, a bar title     |
+| `text-item`    | 13px | normal      |          | 500    | A row's item title, a task input      |
+| `text-base`    | 13px | normal      |          |        | Body default                          |
+| `text-heading` | 13px | normal      |          | 600    | Brand, column titles                  |
+| `text-prose`   | 15px | 1.6         |          |        | Reading text, in a 640 to 700px column |
+| `text-title`   | 15px | 1.3         | -.01em   | 600    | Modal and panel titles                |
+| `text-headline` | 18px | 1.3        | -.01em   | 600    | Headings inside a document (markdown h1) |
+| `text-display` | 24px | 1.3         | -.01em   | 600    | Page and record titles                |
+
+- `text-body` and `text-base` set no weight: they take their parent's.
+- `text-item` is the title of an item in a row or on a card. ListRow's `list-row-title` and
   TicketCard's `ticket-card-title` use it. `ticket-card-title` keeps its own line height of 1.45,
   because a card title wraps.
-- `text-figure` (1.4) is a number that matters: a total, or the sum in a table row. Like
-  `text-id`, it is set in mono, and the app adds `font-mono`: `font-mono text-figure`.
-- A style with no weight takes its parent's weight, so `text-tiny` in a bold row stays bold.
-- A style sets no case and no family: Tailwind's text styles cannot. A label adds `uppercase`,
-  an id, a count or a figure adds `font-mono`. `SectionLabel` renders the label style with its case.
+- A style sets no family: Tailwind's text styles cannot. An id, a count or a figure adds
+  `font-mono`. Labels are sentence case, so a label adds no `uppercase`.
 - Bob clears Tailwind's own sizes, as it does its colours and radii: `text-xs` to `text-9xl` do
-  not exist. `text-base` is `--fs-base` (13px), not Tailwind's 1rem. `tracking-heading` and
-  `tracking-label` stay from 1.1.
+  not exist. `text-base` is `--fs-13`, not Tailwind's 1rem. `tracking-heading` stays.
 - A line-height modifier (`text-title/7`) is Tailwind's: it sets the line height and drops the
   style's weight and letter spacing. Do not use one on a Bob style.
-- Bob's components keep their own CSS. Some sizes in it are not on the ramp (10px mono in Kbd
-  and the mono chip, 12px in Button md and SearchInput); the design pass moves them.
 
-## Layout — `tokens/layout.css`
+## Layout: `tokens/layout.css`
 
 Radius. Bob owns the scale (DD-038): its theme clears Tailwind's radii, so each `rounded-*` class
-is Bob's. Five size steps, and three role names for the sizes between them:
+is Bob's. Five size steps, and three role names:
 
 | Class | Token | Value | Use |
 | --- | --- | --- | --- |
 | `rounded-xs` | `--radius-xs` | 2px | Progress bars, swatches |
-| `rounded-sm` | `--radius-sm` | 4px | Small marks |
+| `rounded-sm` | `--radius-sm` | 4px | Nav items, rows, cards |
+| `rounded-chip` | `--radius-chip` | 4px (`--radius-sm`) | Chip, Select item |
 | `rounded-kbd` | `--radius-kbd` | 4px (`--radius-sm`) | Kbd, mono chip |
-| `rounded-chip` | `--radius-chip` | 5px | Chip, Select item |
-| `rounded-btn` | `--radius-btn` | 7px | Buttons, inputs, nav rows |
-| `rounded-md`, `rounded` | `--radius` | 8px | Cards, rows, toasts |
-| `rounded-lg` | `--radius-lg` | 10px | Featured cards |
-| `rounded-xl` | `--radius-xl` | 12px | Modals |
+| `rounded-md`, `rounded` | `--radius` | 6px | Buttons, inputs |
+| `rounded-btn` | `--radius-btn` | 6px (`--radius`) | Buttons, inputs |
+| `rounded-lg` | `--radius-lg` | 10px | A small floating surface |
+| `rounded-xl` | `--radius-xl` | 12px | Floating surfaces (Modal, Toast, Select list), the inset panel |
 
-`rounded-none` and `rounded-full` (dots) stay. `rounded-2xl` to `rounded-4xl` do not exist. A
-radius off the size steps (xs, sm, md, lg, xl) moves to the nearest one, and a tie rounds up, as a
-size does (DD-037): 3px moves to `rounded-sm` (4px) and 6px to `rounded-md` (8px). The role names
-are for their roles, not targets for a move.
+`rounded-none` and `rounded-full` stay. SegToggle is the one pill in Bob: a pill is for segmented
+tabs only (DD-039). `rounded-2xl` to `rounded-4xl` do not exist.
 
-Shadows only on floating layers. Each is a Tailwind class of the same name (`shadow-modal`):
+Edges. A card has no border: a soft shadow draws its edge (DD-039). A floating surface has a 1px
+`--border-strong` border and a three-layer soft shadow. Each shadow is a Tailwind class of the
+same name (`shadow-card`):
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--shadow-toast` | `0 8px 24px` black-a40 | Toast, Select list |
-| `--shadow-popup` | `0 12px 32px` black-a45 | A list that drops from a field (Makron's task picker) |
-| `--shadow-modal` | `0 24px 60px` black-a50 | Modal |
-| `--shadow-overlay` | `-24px 0 60px` black-a55 | Slide-over |
+| `--shadow-card` | `0 1px 3px` black-a50, `0 0 0 .5px` black-a40 | TicketCard, any card |
+| `--shadow-floating` | `0 3px 8px`, `0 2px 5px`, `0 1px 1px`, each black-a12 | Modal, Toast, Select list, menus, the detail panel |
 | `--shadow-panel` | `0 28px 64px -22px` black-a75 | A panel alone over a picture (Makron's login card) |
 
-Tailwind's `shadow-sm` to `shadow-2xl` stay; Bob's components do not use them.
-Emphasis rings: `--glow-accent` `0 0 0 1px` indigo-9-a12 · `--glow-green` `0 0 6px` green-9-a70.
+Tailwind's `shadow-sm` to `shadow-2xl` stay; Bob's components do not use them. `--glow-green`
+(`0 0 6px` green-9-a70) is the live dot's glow.
 
-Space: Bob has no spacing tokens yet. The Tokens page shows the padding, margin and gap values the
-components use today.
+This replaces Bob 1.x's rule that depth comes from 1px borders, never elevation (DD-039).
+Opaque 1px borders on every card made pm-board and Makron read as generated. Linear, Sunsama and
+Notion all draw a card's edge with a fill step, a ring or a shadow, and Terje chose Sunsama's
+shadow by eye.
 
-Structure: `--sidebar-w` 226px · `--rail-w` 290px · `--topbar-h` 48px.
+Sizes. A dense list row is 33px, with no dividers (`--row-h`). A nav item is 28px (`--nav-h`).
+Controls are `--control-xs` 24px, `--control-sm` 28px and `--control-md` 32px: Button `xs`, `sm`
+and `md`, SearchInput and SegToggle at 28px, Input and the Select trigger at 32px. No control is
+under 24px, WCAG 2.2's target size.
 
-Motion: `--dur-fast` .1s · `--dur` .12s · `--dur-slow` .18s, all `--ease` `ease`. Fast and small — nothing bounces.
+Space. Padding, margin and gap take the steps `--space-2`, `-4`, `-6`, `-8`, `-12`, `-16`, `-24`
+and `-32` (2 to 32px). In Tailwind these are `p-0.5`, `p-1`, `p-1.5`, `p-2`, `p-3`, `p-4`, `p-6`
+and `p-8`, with Tailwind's own 4px spacing.
 
-## Base styles and focus — `tokens/base.css`
+Structure: `--sidebar-w` 226px · `--topbar-h` 44px · `--panel-inset` 8px (the panel's gap to the
+frame) · `--column-w` 272px and `--column-gap` 12px (a kanban column, and the gap between two).
+`--rail-w` 290px stays for an app's rail, but DD-039 has no rail that stays open.
 
-Carries the reset, `body` defaults, the link and scrollbar styling, and the one focus style:
-on keyboard focus (`:focus-visible`) every control gets a `--focus-ring-width` (2px) ring in
-`--outline-focus`, `--focus-ring-offset` (2px) outside it. SegToggle draws it inside, because it clips.
+Motion: `--dur-fast` .12s · `--dur` .15s · `--dur-slow` .18s, all `--ease` `ease`. Hover appears at
+once. It fades out in `--dur` on buttons and cards, and goes at once on rows and nav items. Menus
+and popovers open with no animation. Under `prefers-reduced-motion` every transition is instant.
 
-## Animations — `tailwind/theme.css`
+## Base styles and focus: `tokens/base.css`
 
-Four Tailwind theme keys, each with its keyframe. A Tailwind app writes the class; a build
-writes the keyframe only when something uses it. Bob's components run them only under
-`motion-safe` (the user has not asked for reduced motion).
+Carries the reset, `body` defaults, the link and scrollbar styling, the one focus style and
+reduced motion. On keyboard focus (`:focus-visible`) every control gets a `--focus-ring-width`
+(1px) ring in `--outline-focus`, `--focus-ring-offset` (2px) outside it. SegToggle draws it inside,
+because it clips. Under `prefers-reduced-motion: reduce`, every transition takes 0s.
 
-| Theme key            | Class              | Value                                   | Used by                                     |
-| -------------------- | ------------------ | --------------------------------------- | ------------------------------------------- |
-| `--animate-live`     | `animate-live`     | `live-pulse` 1.8s ease-in-out, infinite | `StatusDot state="live"`, `TicketCard live` |
-| `--animate-toast-in` | `animate-toast-in` | `toast-in` 0.18s ease                   | `Toast`                                     |
-| `--animate-card-in`  | `animate-card-in`  | `card-in` 0.18s ease                    | Staggered card entry (not used by Bob)      |
-| `--animate-slide-in` | `animate-slide-in` | `slide-in` 0.18s ease                   | Slide-over panels (not used by Bob)         |
+## Animations: `tailwind/theme.css`
+
+Six Tailwind theme keys, each with its keyframe. A Tailwind app writes the class; a build writes
+the keyframe only when something uses it. Bob's components run them only under `motion-safe`
+(the user has not asked for reduced motion).
+
+| Theme key | Class | Value | Used by |
+| --- | --- | --- | --- |
+| `--animate-live` | `animate-live` | `live-pulse` 1.8s ease-in-out, infinite | `StatusDot state="live"`, `TicketCard live` |
+| `--animate-toast-in` | `animate-toast-in` | `toast-in` 0.18s ease | `Toast` |
+| `--animate-card-in` | `animate-card-in` | `card-in` 0.18s ease | Staggered card entry (not used by Bob) |
+| `--animate-slide-in` | `animate-slide-in` | `slide-in` 0.18s ease: 8px and a fade | The detail panel opening (not used by Bob) |
+| `--animate-slide-out` | `animate-slide-out` | `slide-out` 0.12s ease, forwards | The detail panel closing (not used by Bob) |
+| `--animate-modal-in` | `animate-modal-in` | `modal-in` 0.15s ease: from 98% scale | Quick open (not used by Bob) |
+
+Modal fades in over 150ms from 98% scale with a transition on Base UI's `data-starting-style`, so
+it needs no keyframe.
 
 `live-pulse` was named `pulse` up to 0.3.0. It is not named `pulse` any more, so it does not
 replace Tailwind's own `animate-pulse` keyframe in an app. Storybook's Foundations / Animations / Live dot
 story shows it next to Tailwind's `animate-pulse` and `animate-ping`.
 
-## Fonts — `tokens/fonts.css`
+## Fonts: `tokens/fonts.css`
 
-Schibsted Grotesk and JetBrains Mono load from the Google Fonts CDN, matching the source app.
-No font binaries ship with the system. If the app must work offline, self-host and replace this file —
+Schibsted Grotesk and JetBrains Mono load from the Google Fonts CDN, each as its variable weight
+range, 400 to 700. Any weight in the range renders, so 450 is a real weight, not 400. No font
+binaries ship with the package. If the app must work offline, self-host and replace this file:
 the `--sans` / `--mono` tokens are the only thing components depend on.
