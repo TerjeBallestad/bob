@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
-import { Inbox, Plus } from 'lucide-react';
+import { Activity, Inbox, Plus } from 'lucide-react';
 import * as Bob from '@terjeballestad/bob';
 import { renderHtml } from './samples';
 import { declarations } from './render.test';
@@ -80,5 +80,28 @@ describe('Button and IconButton take an icon component (DD-042)', () => {
     expect(svg.getAttribute('width')).toBe('14');
     expect(svg.getAttribute('aria-hidden')).toBe('true');
     expect(host(<Bob.IconButton aria-label="More">⋯</Bob.IconButton>).querySelector('button')!.textContent).toBe('⋯');
+  });
+});
+
+describe('NavRow icon (DD-042)', () => {
+  it('draws icon={Inbox} at 16px before the label, 6px from it, hidden from screen readers', () => {
+    const row = host(<Bob.NavRow icon={Inbox} label="Inbox" count={3} />).querySelector('button')!;
+    const slot = row.firstElementChild!;
+    expect(slot.className).toBe('nav-row-icon');
+    expect(slot.getAttribute('aria-hidden')).toBe('true');
+    const svg = slot.querySelector('svg')!;
+    expect(svg.getAttribute('width')).toBe('16');
+    expect(svg.getAttribute('fill')).toBe('none');
+    expect(row.textContent).toBe('Inbox3');
+    expect(declarations('.nav-row:has(>.nav-row-icon)')).toBe('gap:6px');
+    expect(declarations('.nav-row-icon')).toContain('width:16px;height:16px');
+    // A row with only a dot keeps its 8px gap.
+    expect(declarations('.nav-row')).toContain('gap:8px');
+    expect(host(<Bob.NavRow label="Inbox" />).querySelector('.nav-row-icon')).toBeNull();
+  });
+
+  it('the active row draws its icon solid; iconSolid={false} keeps the outline', () => {
+    expect(host(<Bob.NavRow icon={Inbox} label="Inbox" active />).querySelector('svg')!.getAttribute('fill')).toBe('currentColor');
+    expect(host(<Bob.NavRow icon={Activity} iconSolid={false} label="Activity" active />).querySelector('svg')!.getAttribute('fill')).toBe('none');
   });
 });

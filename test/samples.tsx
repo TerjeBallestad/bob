@@ -41,7 +41,7 @@ export const samples: Record<string, () => JSX.Element> = {
   Modal: () => <Bob.Modal open title="Title">Body</Bob.Modal>,
   ToastStack: () => <Bob.ToastStack><AddToasts /></Bob.ToastStack>,
   ListRow: () => <Bob.ListRow id="SB-042" title="A ticket" />,
-  NavRow: () => <Bob.NavRow label="Inbox" count={3} active />,
+  NavRow: () => <Bob.NavRow label="Inbox" count={3} active icon={SampleIcon} />,
   SectionLabel: () => <Bob.SectionLabel>Planned</Bob.SectionLabel>,
   Card: () => <Bob.Card onClick={() => {}}>A card</Bob.Card>,
 };

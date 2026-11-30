@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Inbox } from 'lucide-react';
 import { Chip, ListRow, NavRow } from '../../src';
 import { StateGrid, cells } from '../shared/StateGrid';
 
@@ -35,18 +36,20 @@ export const Rows: StoryObj = {
   ),
 };
 
+// With an icon, the active row draws it solid (DD-042).
+const NAV_ROWS = ['nav-row', 'active', 'icon', 'icon-active'] as const;
 export const NavRows: StoryObj = {
   name: 'NavRow',
   parameters: {
-    pseudo: { hover: cells(['nav-row', 'active'], 'hover'), focusVisible: cells(['nav-row', 'active'], 'focus') },
-    docs: { source: { code: '<NavRow label="Inbox" count={12} active onClick={goToInbox} />' } },
+    pseudo: { hover: cells(NAV_ROWS, 'hover'), focusVisible: cells(NAV_ROWS, 'focus') },
+    docs: { source: { code: '<NavRow label="Inbox" count={12} active onClick={goToInbox} />\n<NavRow label="Inbox" icon={Inbox} count={12} active onClick={goToInbox} />' } },
   },
   render: () => (
     <StateGrid
       states={ROW_STATES}
-      rows={['nav-row', 'active']}
+      rows={NAV_ROWS}
       width={180}
-      cell={(r) => <NavRow label="Inbox" count={12} active={r === 'active'} />}
+      cell={(r) => <NavRow label="Inbox" count={12} active={r.endsWith('active')} icon={r.startsWith('icon') ? Inbox : undefined} />}
     />
   ),
 };

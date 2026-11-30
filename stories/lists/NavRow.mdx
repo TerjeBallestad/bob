@@ -6,12 +6,12 @@ import { Lede, Facts, DoDont, Do, Dont, Keys, Gap } from '../docs/blocks';
 
 # NavRow
 
-<Lede>One destination in a sidebar, with an optional dot and count.</Lede>
+<Lede>One destination in a sidebar, with an optional icon or dot, and a count.</Lede>
 
 <Facts items={[
   ['Import', "import { NavRow } from '@terjeballestad/bob'"],
   ['Renders', '<button>, full width'],
-  ['Classes', 'nav-row  nav-row-active  nav-row-label  nav-row-count'],
+  ['Classes', 'nav-row  nav-row-active  nav-row-icon  nav-row-label  nav-row-count'],
 ]} />
 
 <Canvas of={Stories.Default} />
@@ -45,6 +45,34 @@ import { Lede, Facts, DoDont, Do, Dont, Keys, Gap } from '../docs/blocks';
 
 <Canvas of={Stories.Sidebar} />
 
+## Icon
+
+`icon` puts a 16px icon before the label, 6px from it (DD-042). Pass the app's icon component,
+such as a lucide-react icon; Bob draws it through [Icon](?path=/docs/core-icon--docs) in the
+label's colour, so it brightens with the label on hover and on the active row.
+
+```tsx
+import { Inbox } from 'lucide-react';
+
+<NavRow label="Inbox" icon={Inbox} count={12} active={view === 'inbox'} onClick={goToInbox} />
+```
+
+The active row draws its icon solid, as Notion's (DD-042), where the shape allows it. Filling a
+line icon fills its closed shapes, and an icon with lines inside a closed shape loses them.
+`iconSolid={false}` keeps the outline on the active row.
+
+<Canvas of={Stories.SolidPmBoard} />
+
+<Canvas of={Stories.SolidMakron} />
+
+<Gap>Which shapes read solid is open. Filled, Decisions, Glossary and Today read; Plans has no closed shape and does not change. Inbox, Tickets, Documents, Archive, This week, Invoice, Review and Settings lose their inner lines and read as blobs. Reports and Activity draw wrong: the chart's axis closes into a triangle and the pulse line fills into slivers. A 30% fill (the fourth column, not in Bob) keeps the inner lines on every icon but those two. Terje picks the rule.</Gap>
+
+## With a dot
+
+The 2.1 sidebar: a [StatusDot](?path=/docs/core-statusdot--docs) before the label, 8px from it.
+
+<Canvas of={Stories.WithDot} />
+
 ## Accessibility
 
 <Keys rows={[
@@ -53,5 +81,6 @@ import { Lede, Facts, DoDont, Do, Dont, Keys, Gap } from '../docs/blocks';
 ]} />
 
 - The active row carries `aria-current="page"`.
+- The icon is hidden from screen readers: the label names the row.
 
 <Gap>NavRow is a button, so it cannot open in a new tab. Views with their own address should be links.</Gap>
