@@ -48,6 +48,16 @@
   flex-shrink: 0;
   vertical-align: middle;
 }
+/* An icon's fill (DD-042). Lucide draws lines, so only its closed shapes fill. The CSS fill wins
+   over the fill="none" attribute, and the shapes inside inherit it. tint is 30%, so lines inside a
+   shape still show. */
+@utility icon-fill-solid {
+  fill: currentColor;
+}
+@utility icon-fill-tint {
+  fill: currentColor;
+  fill-opacity: 0.3;
+}
 
 /* Button. Hover changes the fill, at once; leaving fades it out in --dur (DD-039). Heights
    are the control sizes: xs 24px, sm 28px, md 32px. */

@@ -5,7 +5,9 @@ import { Button, Icon, IconButton, type IconComponent } from '@terjeballestad/bo
 
 export const lucide: IconComponent = Inbox;
 export const anyLucide = (i: LucideIcon): IconComponent => i;
-export const nav = <Icon icon={Inbox} size="md" solid />;
+export const nav = <Icon icon={Inbox} size="md" fill="tint" />;
+// @ts-expect-error fill is solid, tint or none.
+export const half = <Icon icon={Inbox} fill="half" />;
 export const named = <Icon icon={Inbox} label="Inbox" />;
 // @ts-expect-error Bob's icon sizes are sm (14px) and md (16px).
 export const big = <Icon icon={Inbox} size="lg" />;

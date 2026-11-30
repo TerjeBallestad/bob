@@ -2,8 +2,9 @@ import React from 'react';
 
 // Bob's own glyphs: the Select chevrons and check, and the × of Modal and Toast. The paths are
 // Lucide's (lucide-react 1.84.0: chevron-down, chevron-up, check, x), on its 24px grid with
-// stroke 2, so they match the icons an app passes in (DD-042). Lucide is ISC, and these four come
-// from Feather (MIT): LICENSE-lucide.txt in the package holds both notices.
+// stroke 2, so they match the icons an app passes in (DD-042). Lucide is ISC. These four, and
+// SearchInput's search glyph in forms.css, come from Feather (MIT): LICENSE-lucide.txt in the
+// package holds both notices.
 const PATHS = {
   'chevron-down': ['m6 9 6 6 6-6'],
   'chevron-up': ['m18 15-6-6-6 6'],

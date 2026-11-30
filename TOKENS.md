@@ -331,11 +331,13 @@ colour is `currentColor`.
 | Use | Size | Line | Colour |
 | --- | --- | --- | --- |
 | Button, IconButton, fields (Icon `sm`) | 14px | stroke 2 on Lucide's 24px grid | the label's colour |
-| NavRow (Icon `md`) | 16px, 6px from the label | stroke 2 | the label's colour; solid on the active row |
-| StatusDot shapes | 14px on a 14px grid | a 1.5px ring, a pie of radius 3.5 | `--text-muted`; done `--text-accent`; live `--bg-green` |
+| NavRow (Icon `md`) | 16px, 6px from the label | stroke 2 | the label's colour; the active row fills it, a 30% tint by default |
+| StatusDot shapes | 14px on a 14px grid | a 1.5px ring of radius 6, a pie of radius 4 | `--text-muted`; done `--text-accent`; live `--bg-green` |
 
 Each status shape colour is 3:1 or more on every surface level, its hover fill and the selection
-tint (WCAG 1.4.11, `test/tokens.test.ts`). The lowest: `--text-muted` 3.6:1 (on the floating
+tint, at full opacity (WCAG 1.4.11, `test/tokens.test.ts`). On a done row the mark fades to 50%
+with the row (DD-039), and the `live` shape dips under 3:1 at the low point of its pulse, as the
+2.1 live dot does; reduced motion stops the pulse. The lowest: `--text-muted` 3.6:1 (on the floating
 hover fill), `--text-accent` 3.4:1, `--bg-green` 5.0:1.
 
 ## Base styles and focus: `tokens/base.css`

@@ -17,8 +17,10 @@ listed under each. Makron and pm-board see it when they bump.
 
 - Takes an app's icon component, such as a lucide-react icon (`icon={Inbox}`), and draws it at
   `sm` 14px (the default) or `md` 16px, stroke 2, in `currentColor`. Hidden from screen readers
-  unless it has a `label`, which makes it `role="img"` with that name. `solid` fills its closed
-  shapes. Class `icon`. Types `IconProps`, `IconSize`, `IconComponent`, `IconSourceProps`.
+  unless it has a `label`, which makes it `role="img"` with that name. `fill` fills its closed
+  shapes: `solid`, `tint` (30%) or `none` (the default). Classes `icon`, `icon-fill-solid`,
+  `icon-fill-tint`. Types `IconProps`, `IconSize`, `IconFill`, `IconComponent`,
+  `IconSourceProps`.
 - Bob does not depend on lucide-react: Icon takes any component with Lucide's props (`size`,
   `strokeWidth`, `className` and the other `<svg>` attributes). The app installs lucide-react.
 
@@ -27,16 +29,20 @@ listed under each. Makron and pm-board see it when they bump.
 - Button's `icon` also takes an icon component: `icon={Plus}` draws it through Icon at 14px. An
   `<svg>` element still works, as in 2.1. The gap to the label stays 6px (DD-041).
 - IconButton has a new optional `icon` prop for an icon component, drawn at 14px. `children`
-  still takes an `<svg>`, and is now optional.
+  still takes an `<svg>`, and is now optional. With `icon` set, IconButton ignores `children`.
 
 ### NavRow
 
 - New optional `icon`: a 16px icon before the label, 6px from it, in the label's colour. A row
   with only a `dot` keeps its 8px gap. Class `nav-row-icon`.
-- The active row draws its icon solid (fill `currentColor`), as Notion's. New optional
-  `iconSolid` (default `true`): `false` keeps the outline. Lucide has no filled icons, so
-  filling works only for some shapes: the stories "Solid active icon, pm-board" and "Makron"
-  show every nav icon the two apps need, for Terje to set the rule.
+- The active row fills its icon (DD-042). New optional `iconFill`: `solid` (the label's colour),
+  `tint` (30% of it) or `none` (the outline). **The default is the 30% tint** for now, until Terje
+  rules on DD-042's solid active icon; it is one constant in NavRow.tsx. The fill is in CSS
+  (`nav-row-icon-solid`, `nav-row-icon-tint`), so it works on an `<svg>` node too. Lucide draws
+  lines, so only closed shapes fill, and Bob cannot tell an open path from a closed one: an app
+  passes `iconFill="none"` for an icon drawn with open lines, such as Activity or ChartColumn,
+  which fill into slivers. The stories "Active icon fill, pm-board" and "Makron" show every nav
+  icon the two apps need with each value.
 
 ### StatusDot
 
@@ -44,7 +50,10 @@ listed under each. Makron and pm-board see it when they bump.
   ring), `ring` (a ring with a pie that fills by the new `progress`, 0 to 1), `done` (a filled
   disc with a cut-out check), `canceled` (a disc with a cut-out x) and `live` (a full pie that
   pulses under motion-safe). The colour comes from the state: the meta grey, the accent for
-  done, green for live; `color` wins. Each is 3:1 or more on every surface. Classes
+  done, green for live; `color` wins. Each is 3:1 or more on every surface at full opacity; on a
+  done row the mark fades to 50% with the row (DD-039). The `live` shape dips under 3:1 at the
+  low point of its pulse, as the 2.1 live dot does; reduced motion stops the pulse. The pie's
+  outer radius is 4, as Linear's. Classes
   `status-shape`, `status-shape-dashed`, `-ring`, `-done`, `-canceled`, `-live`. Type
   `StatusShape`.
 - New optional `label`: a name for screen readers, on a dot or a shape. A shape with no label is
@@ -56,7 +65,11 @@ listed under each. Makron and pm-board see it when they bump.
 - New optional `status`: a StatusDot shape before the id, in the new `list-row-status` slot.
 - A done row shows the done shape in the accent before its id, named Done for screen readers,
   fades to 50% as before, and has no strike line (DD-041's done mark, settled by DD-042). `status`
-  sets another shape. An open row with no status renders as in 2.1.
+  sets another shape; only a `status` left out takes the done mark, and `status={null}` or
+  `status={false}` shows none. An open row with no status renders as in 2.1.
+- The status slot moves the id 22px right (14px and the 8px gap), so in a list where some rows
+  are done, their ids no longer line up with the open rows'. Pass `status` on every row of a list
+  to keep the ids in line.
 
 ### Glyphs
 
@@ -64,13 +77,14 @@ listed under each. Makron and pm-board see it when they bump.
   chevron-up, check and x at 14px, stroke 2. The Select chevron and check were 12px at 1.5, and
   the closes a text ×.
 - SearchInput's background glyph is Lucide's search, stroke 2, in the meta grey.
+- Toast's close centres its glyph (`toast-close` is now `inline-flex`).
 - The package ships Lucide's licence notice, LICENSE-lucide.txt (ISC, and Feather's MIT for the
-  four glyphs above).
+  five glyphs above, which come from Feather).
 
 ### Docs
 
 - A new page, Foundations, Icons: how an app fills the wrapper with lucide-react, the sizes, the
-  colour rule, the solid nav icon and the status shapes. A page for Icon, and stories for each
+  colour rule, the active nav icon's fill and the status shapes. A page for Icon, and stories for each
   new prop. The stories use lucide-react's icons in place of Bob's placeholder glyphs.
 
 ### Tokens

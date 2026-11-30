@@ -3,6 +3,13 @@ import React from 'react';
 /** Bob's icon sizes (DD-042): `sm` 14px in buttons, IconButton and fields, `md` 16px in nav rows. */
 export type IconSize = 'sm' | 'md';
 
+/** How an icon fills its closed shapes (DD-042): `solid` in its colour, `tint` at 30% of it, so
+ *  lines inside a shape still show, `none` an outline. The level is in CSS (icon-fill-*). */
+export type IconFill = 'solid' | 'tint' | 'none';
+
+// Whole class names, so Tailwind finds them when it scans this file.
+const FILL_CLASS: Record<IconFill, string> = { solid: 'icon-fill-solid', tint: 'icon-fill-tint', none: '' };
+
 /** The pixel size of each Icon size. */
 export const ICON_SIZE: Record<IconSize, number> = { sm: 14, md: 16 };
 
@@ -27,8 +34,10 @@ export interface IconProps {
    *  with that name; without one it is hidden from screen readers, and the text next to it
    *  names the control. */
   label?: string;
-  /** Fills the icon's closed shapes in its colour, as the active nav item (DD-042). */
-  solid?: boolean;
+  /** Fills the icon's closed shapes: `solid` in its colour, `tint` at 30%, `none` (the default)
+   *  an outline. Lucide draws lines, so only closed shapes fill: an open path such as Activity's
+   *  pulse or ChartColumn's axis fills into slivers, and takes `none`. */
+  fill?: IconFill;
   /** Goes on the `<svg>`, after Bob's class: `className="text-accent"`. */
   className?: string;
   style?: React.CSSProperties;
@@ -36,8 +45,9 @@ export interface IconProps {
 
 /** An app's icon at Bob's size and line: stroke 2, Lucide's default, in the colour of the text
  *  around it (currentColor), as Linear's icons take the colour of their label (DD-042). */
-export function Icon({ icon: Source, size = 'sm', label, solid = false, className, style }: IconProps) {
+export function Icon({ icon: Source, size = 'sm', label, fill = 'none', className, style }: IconProps) {
   const px = ICON_SIZE[size];
+  const cls = ['icon', FILL_CLASS[fill], className].filter(Boolean).join(' ');
   return (
     <Source
       size={px}
@@ -45,8 +55,8 @@ export function Icon({ icon: Source, size = 'sm', label, solid = false, classNam
       height={px}
       strokeWidth={2}
       stroke="currentColor"
-      fill={solid ? 'currentColor' : 'none'}
-      className={className ? `icon ${className}` : 'icon'}
+      fill="none"
+      className={cls}
       style={style}
       focusable="false"
       {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
@@ -66,6 +76,6 @@ export function isIconComponent(x: unknown): x is IconComponent {
 }
 
 /** Renders an icon prop: a component through Icon at `size`, a node as it is. */
-export function renderIcon(icon: IconInput, size: IconSize, solid = false): React.ReactNode {
-  return isIconComponent(icon) ? <Icon icon={icon} size={size} solid={solid} /> : (icon as React.ReactNode);
+export function renderIcon(icon: IconInput, size: IconSize): React.ReactNode {
+  return isIconComponent(icon) ? <Icon icon={icon} size={size} /> : (icon as React.ReactNode);
 }

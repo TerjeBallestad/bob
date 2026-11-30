@@ -28,14 +28,19 @@ describe('Icon (DD-042)', () => {
     expect(svg.querySelectorAll('path').length).toBeGreaterThan(0);
   });
 
-  it('md is 16px; a label makes it an image with that name; solid fills it; className comes after Bob\'s', () => {
-    const svg = host(<Bob.Icon icon={Inbox} size="md" label="Inbox" solid className="text-accent" />).querySelector('svg')!;
+  it('md is 16px; a label makes it an image with that name; fill sets a class; className comes after Bob\'s', () => {
+    const svg = host(<Bob.Icon icon={Inbox} size="md" label="Inbox" fill="tint" className="text-accent" />).querySelector('svg')!;
     expect(svg.getAttribute('width')).toBe('16');
     expect(svg.getAttribute('role')).toBe('img');
     expect(svg.getAttribute('aria-label')).toBe('Inbox');
     expect(svg.hasAttribute('aria-hidden')).toBe(false);
-    expect(svg.getAttribute('fill')).toBe('currentColor');
-    expect(svg.getAttribute('class')).toMatch(/(^| )icon text-accent$/);
+    // The attribute stays none; the class fills it, and CSS wins over the attribute.
+    expect(svg.getAttribute('fill')).toBe('none');
+    expect(svg.getAttribute('class')).toMatch(/(^| )icon icon-fill-tint text-accent$/);
+    expect(host(<Bob.Icon icon={Inbox} fill="solid" />).querySelector('svg')!.getAttribute('class')).toMatch(/(^| )icon icon-fill-solid$/);
+    expect(host(<Bob.Icon icon={Inbox} fill="none" />).querySelector('svg')!.getAttribute('class')).toMatch(/(^| )icon$/);
+    expect(declarations('.icon-fill-solid')).toBe('fill:currentColor');
+    expect(declarations('.icon-fill-tint')).toBe('fill:currentColor;fill-opacity:.3');
   });
 
   it('takes any <svg> component with the same props, so Bob does not need lucide-react', () => {
@@ -90,7 +95,7 @@ describe('NavRow icon (DD-042)', () => {
   it('draws icon={Inbox} at 16px before the label, 6px from it, hidden from screen readers', () => {
     const row = host(<Bob.NavRow icon={Inbox} label="Inbox" count={3} />).querySelector('button')!;
     const slot = row.firstElementChild!;
-    expect(slot.className).toBe('nav-row-icon');
+    expect(slot.className).toBe('nav-row-icon nav-row-icon-tint');
     expect(slot.getAttribute('aria-hidden')).toBe('true');
     const svg = slot.querySelector('svg')!;
     expect(svg.getAttribute('width')).toBe('16');
@@ -103,9 +108,15 @@ describe('NavRow icon (DD-042)', () => {
     expect(host(<Bob.NavRow label="Inbox" />).querySelector('.nav-row-icon')).toBeNull();
   });
 
-  it('the active row draws its icon solid; iconSolid={false} keeps the outline', () => {
-    expect(host(<Bob.NavRow icon={Inbox} label="Inbox" active />).querySelector('svg')!.getAttribute('fill')).toBe('currentColor');
-    expect(host(<Bob.NavRow icon={Activity} iconSolid={false} label="Activity" active />).querySelector('svg')!.getAttribute('fill')).toBe('none');
+  it('iconFill sets the active row\'s fill in CSS: tint by default, solid, or none', () => {
+    const slot = (el: JSX.Element) => host(el).querySelector('.nav-row > span')!.className;
+    expect(slot(<Bob.NavRow icon={Inbox} label="Inbox" active />)).toBe('nav-row-icon nav-row-icon-tint');
+    expect(slot(<Bob.NavRow icon={Inbox} iconFill="solid" label="Inbox" active />)).toBe('nav-row-icon nav-row-icon-solid');
+    expect(slot(<Bob.NavRow icon={Activity} iconFill="none" label="Activity" active />)).toBe('nav-row-icon');
+    // Only the active row fills; the icon itself keeps the outline attribute.
+    expect(declarations('.nav-row-icon-tint:where(.nav-row-active>*)>svg')).toBe('fill:currentColor;fill-opacity:.3');
+    expect(declarations('.nav-row-icon-solid:where(.nav-row-active>*)>svg')).toBe('fill:currentColor');
+    expect(host(<Bob.NavRow icon={Inbox} label="Inbox" active />).querySelector('svg')!.getAttribute('fill')).toBe('none');
   });
 });
 
@@ -125,6 +136,11 @@ describe('StatusDot drawn shapes (DD-042)', () => {
     expect(half / c).toBeCloseTo(0.5, 3);
     expect(dash(0.75)[0] / c).toBeCloseTo(0.75, 3);
     expect(dash(1)[0]).toBeCloseTo(c, 3);
+    // The pie's outer radius is 4, as Linear's: a circle of radius 2 with a 4px line.
+    const pie = shape(<Bob.StatusDot shape="ring" progress={0.5} />).querySelectorAll('circle')[1];
+    expect([pie.getAttribute('r'), pie.getAttribute('stroke-width')]).toEqual(['2', '4']);
+    // NaN draws no pie, as 0 does.
+    expect(shape(<Bob.StatusDot shape="ring" progress={NaN} />).querySelectorAll('circle').length).toBe(1);
     // Out of range is clamped.
     expect(dash(7)[0]).toBeCloseTo(c, 3);
     expect(shape(<Bob.StatusDot shape="ring" progress={-1} />).querySelectorAll('circle').length).toBe(1);
@@ -202,6 +218,15 @@ describe('ListRow done mark and status (DD-042)', () => {
     expect(done.querySelectorAll('svg').length).toBe(1);
     expect(done.querySelector('svg')!.getAttribute('class')).toContain('status-shape-canceled');
     expect(host(<Bob.ListRow id="SB-042" title="A ticket" />).querySelector('.list-row-status')).toBeNull();
+  });
+
+  it('status={null} or status={false} hides the done mark; only undefined takes it', () => {
+    for (const status of [null, false]) {
+      const row = host(<Bob.ListRow status={status} id="SB-042" title="A ticket" done />).querySelector('.list-row')!;
+      expect(row.querySelector('.list-row-status'), String(status)).toBeNull();
+      expect(row.className).toBe('list-row list-row-done');
+    }
+    expect(host(<Bob.ListRow status={undefined} id="SB-042" title="A ticket" done />).querySelector('.list-row-status svg')).not.toBeNull();
   });
 });
 

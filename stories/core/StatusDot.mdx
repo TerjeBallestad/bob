@@ -53,7 +53,7 @@ is a shape Bob draws, never an icon from the app's set, so a status never looks 
 
 <Canvas of={Stories.Shapes} />
 
-A shape is 14px, on a 14px grid: a ring of radius 6 with a 1.5px line, and a pie of radius 3.5.
+A shape is 14px, on a 14px grid: a ring of radius 6 with a 1.5px line, and a pie of radius 4, 1.25px inside the ring.
 The check and the x follow Lucide's geometry, and a mask cuts them out of the disc, so the surface
 shows through. The names are general: an app maps its own states to them.
 
@@ -69,8 +69,10 @@ is for a state that needs you (DD-039), so an app colours one with `color`:
 
 <Canvas of={Stories.ShapeColours} />
 
-Each default colour is 3:1 or more on every surface level, its hover fill and the selection tint
-(WCAG 1.4.11, `test/tokens.test.ts`):
+Each default colour is 3:1 or more on every surface level, its hover fill and the selection tint,
+at full opacity (WCAG 1.4.11, `test/tokens.test.ts`). On a done row the mark fades to 50% with the
+row (DD-039). The `live` shape dips under 3:1 at the low point of its pulse, as the `live` dot
+does; reduced motion stops the pulse.
 
 <Canvas of={Stories.OnSurfaces} />
 

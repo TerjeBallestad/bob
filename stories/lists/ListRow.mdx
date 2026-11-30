@@ -60,8 +60,12 @@ The second row is selected, and the third is done.
 
 `status` puts a [StatusDot](?path=/docs/core-statusdot--docs) shape before the id, 14px, as
 Linear's rows. A done row with no `status` shows the done shape; `status` sets another, such as
-`canceled`. A row with no status and not done has no slot, as in 2.1, so its id lines up with
-other rows without one.
+`canceled`. Only a `status` left out takes the done mark: `status={null}` or `status={false}`
+shows no status, also on a done row. A row with no status and not done has no slot, as in 2.1.
+
+The slot moves the id 22px right (the 14px shape and the 8px gap). A list where only the done rows
+have a mark shows their ids out of line with the open rows'. Pass `status` on every row of a list
+to keep the ids in line, as the story below does for the open rows.
 
 ```tsx
 <ListRow status={<StatusDot shape="ring" progress={0.5} label="Half done" />} id="PLAN-091" title="Port the read side" />

@@ -67,20 +67,24 @@ on the active row. Colour marks only a kind or a state (DD-039), so:
 
 ## The active nav item
 
-The active nav row draws its icon solid, as Notion's, where the shape allows it.
+The active nav row fills its icon, as Notion's (DD-042): NavRow's `iconFill` is `solid`, `tint`
+(30%, the default for now) or `none`. Bob cannot tell an open path from a closed one, so an app
+passes `iconFill="none"` for an icon drawn with open lines, such as Activity or ChartColumn.
 
 <Canvas of={NavStories.SolidPmBoard} />
 
 <Canvas of={NavStories.SolidMakron} />
 
-<Gap>Lucide has no filled icons. Filling a line icon fills its closed shapes: Decisions, Glossary and Today read; eight icons lose their inner lines; Reports and Activity draw wrong. The rule is open. `iconSolid={false}` keeps the outline on a row.</Gap>
+<Gap>Lucide has no filled icons. Filled solid, Decisions, Glossary and Today read and eight icons lose their inner lines; the tint keeps them. Reports and Activity draw wrong with either fill. The rule is open.</Gap>
 
 ## Status shapes
 
 [StatusDot](?path=/docs/core-statusdot--docs) draws them, as Linear's: a 14px ring with a pie that
 fills by progress, a dashed ring for not started, and a filled disc with a cut-out check for done.
 The colour comes from the state: the meta grey, the accent for done, green for live. Each is 3:1
-or more on every surface (WCAG 1.4.11).
+or more on every surface at full opacity (WCAG 1.4.11). On a done row the mark fades to 50% with
+the row (DD-039). The `live` shape dips under 3:1 at the low point of its pulse, as the 2.1 live
+dot does; reduced motion stops the pulse.
 
 <Canvas of={StatusStories.Shapes} />
 

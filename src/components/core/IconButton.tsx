@@ -11,7 +11,7 @@ export interface IconButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLBut
   /** A square: `xs` 24px (inside a dense row), `sm` 28px (toolbars, headers). */
   size?: IconButtonSize;
   /** The app's icon component (`icon={X}` from lucide-react), drawn by Icon at 14px (DD-042).
-   *  Pass `icon` or `children`. */
+   *  Pass `icon` or `children`: with `icon` set, IconButton ignores `children`. */
   icon?: IconComponent;
   /** The icon as a node: an `<svg>`, sized to 14px, as in 2.1. */
   children?: React.ReactNode;

@@ -137,6 +137,19 @@
     height: 100%;
   }
 }
+/* The active row's icon fill (DD-042): solid, or a 30% tint. A row at rest shows the outline. The
+   level is here, so the default and the tint are one change. */
+@utility nav-row-icon-solid {
+  &:where(.nav-row-active > *) > svg {
+    fill: currentColor;
+  }
+}
+@utility nav-row-icon-tint {
+  &:where(.nav-row-active > *) > svg {
+    fill: currentColor;
+    fill-opacity: 0.3;
+  }
+}
 @utility nav-row-label {
   white-space: nowrap;
   overflow: hidden;

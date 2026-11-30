@@ -82,7 +82,7 @@ export function StatusDot({
 }
 
 // The shapes on a 14px grid, as Linear's status icons: a ring of radius 6 with a 1.5px line, a
-// pie of radius 3.5 inside it, and a disc of radius 6.75 (the ring's outer edge) for done and
+// pie of radius 4 inside it, and a disc of radius 6.75 (the ring's outer edge) for done and
 // canceled. The check and the x follow Lucide's geometry at half size, and a mask cuts them out
 // of the disc, so the surface shows through on any background.
 const SHAPE_CLASS: Record<StatusShape, string> = {
@@ -92,7 +92,7 @@ const SHAPE_CLASS: Record<StatusShape, string> = {
   canceled: 'status-shape status-shape-canceled',
   live: 'status-shape status-shape-live',
 };
-const PIE_R = 1.75; // a circle of radius 1.75 with a 3.5px line draws a pie of radius 3.5
+const PIE_R = 2; // a circle of radius 2 with a 4px line draws a pie of radius 4, as Linear's
 const PIE_C = 2 * Math.PI * PIE_R;
 const CHECK = 'M11 4.25 5.5 9.75 3 7.25'; // Lucide's check (M20 6 9 17l-5-5), at half size
 const CROSS = 'M10 4 4 10M4 4l6 6'; // Lucide's x (M18 6 6 18m0-12 12 12), at half size

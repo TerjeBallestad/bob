@@ -36,7 +36,7 @@ export const Rows: StoryObj = {
   ),
 };
 
-// With an icon, the active row draws it solid (DD-042).
+// With an icon, the active row fills it with the 30% tint, the default for now (DD-042).
 const NAV_ROWS = ['nav-row', 'active', 'icon', 'icon-active'] as const;
 export const NavRows: StoryObj = {
   name: 'NavRow',

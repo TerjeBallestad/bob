@@ -16,7 +16,7 @@ import {
   SquareKanban,
   Sun,
 } from 'lucide-react';
-import { Icon, NavRow, StatusDot, type IconComponent } from '../../src';
+import { Icon, NavRow, StatusDot, type IconComponent, type IconFill } from '../../src';
 
 export default {
   title: 'Lists/NavRow',
@@ -26,7 +26,7 @@ export default {
     count: { control: 'number', description: 'A count on the right. `null` or left out shows none; 0 shows 0.' },
     active: { control: 'boolean', description: 'The current destination: a lighter background and brighter text.' },
     icon: { control: false, description: "A 16px icon before the label, 6px from it: the app's icon component, such as a lucide-react icon (`icon={Inbox}`), or an `<svg>`." },
-    iconSolid: { control: 'boolean', description: 'The active row draws its icon solid (DD-042). `false` keeps the outline. Default `true`.' },
+    iconFill: { control: 'inline-radio', options: ['tint', 'solid', 'none'], description: "The active row's icon fill (DD-042): `tint` 30% (the default for now), `solid`, or `none`, the outline. Pass `none` for an open-path icon such as Activity." },
     dot: { control: false, description: 'A StatusDot before the label.' },
     onClick: { description: 'Called on a click or on Enter and Space: NavRow is a button.' },
     style: { control: false, description: 'Inline styles, merged last.' },
@@ -49,7 +49,7 @@ export const Sidebar: StoryObj = {
       <NavRow label="Inbox" count={12} active icon={Inbox} />
       <NavRow label="Tickets" count={4} icon={SquareKanban} />
       <NavRow label="Documents" icon={FileText} />
-      <NavRow label="Activity" count={2} icon={Activity} />
+      <NavRow label="Activity" count={2} icon={Activity} iconFill="none" />
     </div>
   ),
 };
@@ -66,11 +66,9 @@ export const WithDot: StoryObj = {
   ),
 };
 
-// The solid active icon on every nav item pm-board and Makron need (DD-042, map.mjs). For each
-// icon: the row at rest, the active row with the icon solid (Bob's default), the active row with
-// the outline (iconSolid={false}), the active row with a 30% fill (a proposal, drawn by this
-// story's CSS only), then the outline, solid and 30% fill at 3x so each shape reads. Terje picks
-// the rule by eye.
+// The active icon's fill on every nav item pm-board and Makron need (DD-042, map.mjs). For each
+// icon: the row at rest, then the active row with each iconFill (solid, tint, none), then the
+// three at 3x so each shape reads. Terje picks the rule by eye; the default is tint for now.
 const PM_NAV: [string, IconComponent][] = [
   ['Inbox', Inbox],
   ['Tickets', SquareKanban],
@@ -90,19 +88,16 @@ const MAKRON_NAV: [string, IconComponent][] = [
   ['Settings', Settings],
 ];
 const HEAD: React.CSSProperties = { fontSize: 'var(--fs-11)', color: 'var(--text-secondary)', fontFamily: 'var(--sans)' };
-// The 30% fill: the proposal column only.
-const TINT_CSS = '.nav-solid-tint .nav-row-icon > svg, .nav-solid-tint > svg { fill-opacity: 0.3 }';
 
 function SolidStudy({ items }: { items: [string, IconComponent][] }) {
-  const big = (icon: IconComponent, solid: boolean, tint = false) => (
-    <span className={tint ? 'nav-solid-tint text-primary' : 'text-primary'} style={{ zoom: 3, display: 'inline-flex' }}>
-      <Icon icon={icon} size="md" solid={solid} />
+  const big = (icon: IconComponent, fill: IconFill) => (
+    <span className="text-primary" style={{ zoom: 3, display: 'inline-flex' }}>
+      <Icon icon={icon} size="md" fill={fill} />
     </span>
   );
   return (
     <div className="surface-app p-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 132px) repeat(3, 48px)', gap: '6px 10px', alignItems: 'center' }}>
-      <style>{TINT_CSS}</style>
-      {['rest', 'active, solid', 'active, outline', 'active, 30% fill', 'outline', 'solid', '30%'].map((h) => (
+      {['rest', 'active, solid', 'active, tint', 'active, none', 'solid', 'tint', 'none'].map((h) => (
         <span key={h} style={HEAD}>
           {h}
         </span>
@@ -110,14 +105,12 @@ function SolidStudy({ items }: { items: [string, IconComponent][] }) {
       {items.map(([label, icon]) => (
         <React.Fragment key={label}>
           <NavRow label={label} icon={icon} />
-          <NavRow label={label} icon={icon} active />
-          <NavRow label={label} icon={icon} active iconSolid={false} />
-          <div className="nav-solid-tint">
-            <NavRow label={label} icon={icon} active />
-          </div>
-          {big(icon, false)}
-          {big(icon, true)}
-          {big(icon, true, true)}
+          <NavRow label={label} icon={icon} active iconFill="solid" />
+          <NavRow label={label} icon={icon} active iconFill="tint" />
+          <NavRow label={label} icon={icon} active iconFill="none" />
+          {big(icon, 'solid')}
+          {big(icon, 'tint')}
+          {big(icon, 'none')}
         </React.Fragment>
       ))}
     </div>
@@ -125,11 +118,11 @@ function SolidStudy({ items }: { items: [string, IconComponent][] }) {
 }
 
 export const SolidPmBoard: StoryObj = {
-  name: 'Solid active icon, pm-board',
+  name: 'Active icon fill, pm-board',
   render: () => <SolidStudy items={PM_NAV} />,
 };
 
 export const SolidMakron: StoryObj = {
-  name: 'Solid active icon, Makron',
+  name: 'Active icon fill, Makron',
   render: () => <SolidStudy items={MAKRON_NAV} />,
 };
