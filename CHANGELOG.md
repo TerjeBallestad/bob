@@ -21,6 +21,15 @@ class, what replaces it, and what an app sees with no edit.
   Terje chose L* 58.8; that is 4.4:1 on a floating surface, so 2.0 lifts it to 60.
 - `--border-input` is L* 22, a visible 1px border. `--border-strong` is `#3c3d40`, the border of
   a floating surface. `--border-focus` is the one accent, indigo 9.
+- `--border-subtle` is a translucent hairline (new scale step `--ivory-1-a8`, Notion's warm white
+  at 8%), so it reads on every level. New `--border-translucent`, the same value, for the floating
+  detail panel's edge.
+- New `--bg-fill-hover` (gray 6): a filled control under the pointer, on a floating surface.
+- New classes `surface-app`, `surface-panel`, `surface-card` and `surface-floating`. Each sets a
+  surface's background and the fills its controls read (`--surface-hover`, `--surface-raised`,
+  `--surface-raised-hover`), so each level has one hover fill. TicketCard, Modal, Toast and the
+  Select list set them too. Secondary Button, ghost Button, the SearchInput key hint and ListRow
+  read them.
 - New `--text-accent-strong` (indigo 10). Chip accent uses it, and Chip danger uses
   `--text-danger-soft`: both pass AA on a card now.
 - Gone: `--bg-nav-hover`, the hover borders (`--border-input-focus`, `--border-card-hover`,
@@ -60,7 +69,9 @@ class, what replaces it, and what an app sees with no edit.
   24px target. `--topbar-h` is 44px.
 - New space tokens `--space-2` to `--space-32` (2, 4, 6, 8, 12, 16, 24, 32), and structure tokens
   `--panel-inset` 8px, `--column-w` 272px, `--column-gap` 12px.
-- The focus ring is 1px, 2px outside, on `:focus-visible` only.
+- The focus ring is 1px, 2px outside, on `:focus-visible` only. A focused field keeps its border,
+  so it shows one accent line: Input, Textarea, SearchInput and the Select trigger no longer turn
+  their border indigo on focus. The Select trigger keeps the accent border while its list is open.
 - Hover changes the fill, not the border. It appears at once, and fades out in 150ms on buttons
   and cards. Rows and nav items have no transition.
 - Modal fades in over 150ms from 98% scale. The Select list opens with no animation. New
@@ -70,9 +81,24 @@ class, what replaces it, and what an app sees with no edit.
 
 ### Components
 
-No prop changes. ListRow's and TicketCard's ids are grey by default. TicketCard shows no kind
+No prop changes. `emphasis`, `idColor` and `label.color` are deprecated: ids and labels are grey.
+The SearchInput key hint text is `--text-secondary` (the meta grey is 3.9:1 on the fill).
+ListRow's and TicketCard's ids are grey by default. TicketCard shows no kind
 colour: its kind and priority are grey words, and only critical priority keeps a colour.
 `emphasis` no longer changes the card. The kind marks wait for the item model (SB-027).
+
+### Where 2.0 differs from the accepted set
+
+Terje chose values by eye on live pm-board (the TASK-035 accepted set). Bob follows DD-039 where
+the two differ:
+
+- Button `md` is 13px, not the set's 12px: DD-039 makes buttons UI text, which is 13px. `sm` and
+  `xs` are 12px, as in the set.
+- Labels (`text-label`, SectionLabel, FormRow, the Select group label) are 500, not the set's 450:
+  DD-039 says section labels are 500.
+- `--radius` (`rounded-md`) is 6px and `--radius-lg` 10px, not the set's 4px and 4px. Buttons and
+  inputs take 6px, and floating surfaces 10 to 12px. Cards and rows move to `rounded-sm` (4px).
+- The meta grey is L* 60, not 58.8, to pass AA on the floating level.
 
 ### Tests
 
@@ -83,10 +109,15 @@ colour: its kind and priority are grey words, and only critical priority keeps a
 - New visual/sizes.visual.ts measures rows, nav items and controls. visual/motion.visual.ts
   checks the hover and transition timing, reduced motion, the Select list and the Modal.
 - visual/axe.ts drops its entries for `--text-muted`, `--text-faint` and Chip danger: they pass now.
+- test/type.test.ts also scans `@apply` lines and `className` strings in src and stories for
+  `font-bold`, `font-black`, `uppercase`, `tracking-*` and arbitrary sizes (`text-[…]`).
+- New story Core / States / Buttons on surfaces: secondary and ghost Buttons on each level, at rest
+  and under the pointer.
 
 ### Screenshots
 
-Every baseline changes: the look changes on purpose.
+57 of 60 baselines change on purpose, and one new baseline for Buttons on surfaces. ProgressBar
+and both StatusDot stories look the same.
 
 ## 1.4.0
 

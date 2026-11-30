@@ -60,11 +60,14 @@ property falls back to its initial value (no colour, no shadow, 16px text).
 The text style classes keep their names. They change value (the type table below).
 
 **New.** `--bg-panel`, `--bg-floating`, `--bg-app-hover`, `--bg-panel-hover`,
-`--bg-floating-hover`, `--bg-selected`, `--text-accent-strong`, `--black-a12`, `--shadow-card`,
+`--bg-floating-hover`, `--bg-selected`, `--bg-fill-hover`, `--border-translucent`,
+`--text-accent-strong`, `--ivory-1`, `--ivory-1-a8`, `--black-a12`, `--shadow-card`,
 `--shadow-floating`, `--fw-book` (450), `--fs-20`, `--panel-inset`, `--column-w`, `--column-gap`,
 `--row-h`, `--nav-h`, `--control-xs`, `--control-sm`, `--control-md`, `--space-2` to
 `--space-32`, and the animations `animate-slide-out` and `animate-modal-in`. Each role makes its
-class: `bg-panel`, `bg-selected`, `shadow-card`, ...
+class: `bg-panel`, `bg-selected`, `shadow-card`, ... New classes `surface-app`, `surface-panel`,
+`surface-card` and `surface-floating` set a surface's background and the fills its controls read
+(TOKENS.md, "A control on any surface").
 
 `bg-panel` and `bg-panel-hover` are 2.0's panel level. In 0.x a token of that name was the card
 colour; 1.0 removed it, and 2.0 gives the name its new meaning.
@@ -89,7 +92,7 @@ The scale has 11 steps at hue 275, near-neutral. The step numbers now name other
 | gray-11 | `#191b21` | `--bg-input` | gray-2 `#18181a` |
 | gray-12 | `#1b1d24` | `--bg-card-hover` | gray-4 `#28292b` |
 | gray-13 | `#1d1f27` | `--bg-toast` | gray-4 `#28292b` |
-| gray-14 | `#1f222b` | `--border-subtle` | gray-3 `#202123` |
+| gray-14 | `#1f222b` | `--border-subtle` | `--ivory-1-a8`, a translucent hairline |
 | gray-15 | `#22252f` | `--border-input`, `--bg-fill` | gray-5 `#343537` |
 | gray-16 | `#262933` | `--border-strong`, the scrollbar | gray-6 `#3c3d40`; the scrollbar gray-5 |
 | gray-17 | `#2b2f3d` | `--border-input-focus` | Gone: a hover fill |
@@ -119,10 +122,10 @@ Every role keeps its name unless the "Gone" table names it. These change value:
 | `--bg-modal`, `--bg-toast` | `#16171d`, `#1d1f27` | `#28292b`, the floating level |
 | `--bg-fill` | `#22252f` | `#343537` |
 | `--bg-scrim` | `rgba(5,6,9,.55)` | `rgba(0,0,0,.55)` |
-| `--border-subtle` | `#1f222b` | `#202123` |
+| `--border-subtle` | `#1f222b` | `rgba(255,255,243,.08)`: translucent, a little lighter than the level it sits on, so it reads on a card and in a floating surface too |
 | `--border-input` | `#22252f` | `#343537`, L* 22 |
 | `--border-strong` | `#262933` | `#3c3d40`: now the border of a floating surface |
-| `--border-focus` | indigo 8 `#4c56c0` | indigo 9 `#7b83eb`, the one accent |
+| `--border-focus` | indigo 8 `#4c56c0` | indigo 9 `#7b83eb`, the one accent. Only the open Select trigger uses it: a focused field shows the focus ring and keeps its border |
 | `--text-muted` | `#62667a`, 2.9 to 3.4:1 | `#909193`, AA on every surface it sits on |
 | `--text-faint` | `#4a4e5e` | `#4e4e51`. For placeholders and disabled text only |
 | `--text-secondary`, `--text-reading`, `--text-primary` | `#9b9fad`, `#c9cbd4`, `#e6e7ec` | `#9e9fa2`, `#cacbce`, `#e6e7ea` |
@@ -183,13 +186,13 @@ No prop changes. Each component looks different:
 
 | Component | 2.0 |
 | --- | --- |
-| Button | 32px (`md`), 28px (`sm`), 24px (`xs`, was about 16px). Weight 500. Ghost, secondary and danger-ghost hover with a fill, not a border. Hover appears at once and fades out in 150ms |
+| Button | 32px (`md`), 28px (`sm`), 24px (`xs`, was about 16px). Weight 500. Ghost, secondary and danger-ghost hover with a fill, not a border. Hover appears at once and fades out in 150ms. Secondary and ghost read the surface they sit on: secondary rests one level above it, ghost hovers to its hover fill. Inside Modal, Toast, a TicketCard or a `surface-*` element that works with no edit; on an app's own panel or card, add `surface-panel` or `surface-card` |
 | Chip | 12px, 450. Neutral sits on `--bg-fill`. Accent text is `--text-accent-strong`, danger text `--text-danger-soft`: both pass AA on a card |
 | Kbd, mono Chip | 11px |
 | Avatar | 11px text under 24px, 12px at 24px and over, at 600. The square radius is 6px |
 | SegToggle | A pill, 28px. The pressed segment takes `--bg-selected`, and its weight stays 500 |
-| Input, Select trigger | 32px, 13px text, 12px side padding |
-| SearchInput | 28px, 12px text. The key-hint button hovers with a fill |
+| Input, Select trigger, Textarea, SearchInput | 32px (SearchInput 28px), 13px text (SearchInput 12px), 12px side padding. Focus shows the 1px ring only; the border no longer turns indigo |
+| SearchInput key hint | A filled button, one level above its surface. The hint text is `--text-secondary`: the meta grey fails AA on the fill |
 | Select list | Radius 12, `--border-strong`, `--shadow-floating`. It opens with no animation. The selected item takes `--bg-selected`, the highlighted one `--bg-floating-hover` |
 | FormRow label, Select group label | Sentence case, 12px, 500, no letter spacing |
 | Modal | Radius 12, `--border-strong`, `--shadow-floating`, 24px padding. Fades in over 150ms from 98% scale. The × is a 24px button |
@@ -208,31 +211,60 @@ No prop changes. Each component looks different:
 4. Move cards and rows from `rounded-md` and `rounded-lg` to `rounded-sm`. Keep `rounded-md` for
    buttons and inputs, and `rounded-xl` for floating surfaces.
 5. Remove a border from a card. Give it `shadow-card` instead.
-6. Build the layout DD-039 asks for. Bob 2.0 has the tokens, and the app owns the layout: the
+6. Put `surface-panel`, `surface-card` or `surface-floating` on the app's own panel, cards and
+   popovers, so Bob's buttons in them lift and hover one level above them.
+7. Move text off `text-faint`. It fails AA (2.3:1 at best), so it is for placeholders and disabled
+   text only. Ages, times and hints take `text-muted`.
+8. Drop kind colours on ids and labels (`idColor`, `label.color`, a `style={{ color }}` on an id):
+   ids and kinds are grey. `idColor`, `label.color` and `emphasis` are deprecated.
+9. Build the layout DD-039 asks for. Bob 2.0 has the tokens, and the app owns the layout: the
    frame at `bg-app`, the content on a `bg-panel` panel inset `--panel-inset` (8px), radius 12,
    with no divider between sidebar and content. No rail that stays open. Kanban columns
    `--column-w` (272px) with a `--column-gap` (12px) gap. The detail panel floats inset 8px,
-   radius 12, slides in with `animate-slide-in` and out with `animate-slide-out`. Quick open fades
-   in with `animate-modal-in`.
+   radius 12, with a `border-translucent` 1px border; it slides in with `animate-slide-in` and out
+   with `animate-slide-out`. Quick open fades in with `animate-modal-in`.
 
-### pm-board (client/src, at 1.4.0)
+### pm-board (client/src at 3c09e11, Bob 1.4.0)
+
+Read from pm-board's main at 3c09e11 (`git show 3c09e11:client/src/...`).
 
 | File | 1.4 | 2.0 |
 | --- | --- | --- |
 | `components/Frame.tsx:22`, `:23`, `views/Lists.tsx:127`, `views/Project.tsx:123` | `var(--gray-23)` | `var(--text-muted)` |
 | `components/Frame.tsx:28`, `:54`, `:89`, `views/Lists.tsx:232` | `var(--gray-22)` | `var(--text-faint)` |
-| `components/Detail.tsx:50` | `border-l border-strong bg-sidebar shadow-overlay` | `bg-overlay shadow-floating`, with the panel inset and radius of step 6 |
-| `components/QuickOpen.tsx:64` | `shadow-modal` | `shadow-floating` (and `motion-safe:animate-modal-in`) |
-| `classes.ts:30`, `components/Detail.tsx:275` | `text-micro uppercase` | `text-micro` |
+| `classes.ts:10` (`age`), `components/Frame.tsx:216` | ages and times in `text-faint` (fails AA) | `text-muted` |
+| `components/Detail.tsx:50` | `border-l border-strong bg-sidebar shadow-overlay` | `surface-panel border border-translucent shadow-floating rounded-xl`, inset 8px (`--panel-inset`), with `animate-slide-in` and `animate-slide-out` |
+| `components/QuickOpen.tsx:64` | `border-strong bg-modal shadow-modal` | `surface-floating border-strong shadow-floating` (and `motion-safe:animate-modal-in`) |
+| `components/QuickOpen.tsx:81` | the selected row `bg-card-hover` | `bg-selected`: selection tints the fill |
+| `classes.ts:30` | `text-micro uppercase` | `text-micro` |
+| `components/Detail.tsx:268`, `:273`, `:275` | the frontier row tinted with the kind colour (`${c}0a`), its id and the `FRONTIER` label in it, uppercase | grey id and a sentence-case `text-micro text-muted` label; the kind colour only as a small mark (SB-027) |
 | `views/Lists.tsx:26`, `views/Project.tsx:25`, `components/Frame.tsx:195` | `text-label … uppercase` | `text-label …` |
-| `classes.ts:32` (`pcard`) | `rounded-lg border border-subtle` | `rounded-sm bg-card shadow-card` |
-| `classes.ts:48` (`hoverRow`), and the `rounded-md` rows and cards in `Detail.tsx`, `Frame.tsx`, `QuickOpen.tsx`, `views/Project.tsx` | `rounded-md` (8px) | `rounded-sm` (4px) |
-| `app.css:24` | a grid column for `var(--rail-w)` | No rail that stays open (DD-039) |
+| `views/Lists.tsx:83`-`85`, `:98`-`100` | `idColor`, `label={{ color }}` and `emphasis` with the design and plan colours | Drop all three: ids and labels are grey, and `emphasis` does nothing |
+| `views/Lists.tsx:159`, `:168`, `:196`, `:219`, `:359` | ids and kind words in `kindColor(kind)`, `DESIGN_COLOR` or `PLAN_COLOR` | Drop `idColor` and the colour style: grey |
+| `views/Project.tsx:26` (`exec`) | `rounded-md border border-strong bg-card … hover:border-indigo-9` | `rounded-sm bg-card shadow-card hover:bg-card-hover`: hover changes the fill |
+| `classes.ts:32` (`pcard`), `classes.ts:40` (`featured`) | `rounded-lg border border-subtle` | `surface-card rounded-sm shadow-card` |
+| `classes.ts:48` (`hoverRow`), and the `rounded-md` rows and cards in `Detail.tsx:180`, `:306`, `Frame.tsx`, `QuickOpen.tsx:81` | `rounded-md` (8px) | `rounded-sm` (4px) |
+| `components/Frame.tsx:47` | the sidebar's `border-r border-subtle` | No divider: the sidebar sits on the frame, the content on the inset panel |
+| `components/Frame.tsx:192`, `app.css:24` | the rail: `aside` with `border-l border-subtle bg-rail`, and a grid column for `var(--rail-w)` | No rail that stays open (DD-039): activity opens as a panel or a view |
+| `components/Frame.tsx:194` | the needs box in `border-orange-9/35 bg-orange-9/6` | moves with the rail |
 
 `hover:bg-card-hover` on a row that sits on the panel goes to `#28292b` with no edit. A row on the
 panel takes `hover:bg-panel-hover`.
 
-### Makron
+### Makron (client/src on origin/main, Bob 1.4.0)
 
-Makron's main checkout pins Bob 0.1.1. When it moves to 2.0, it takes docs/migration-1.0.md and
-docs/migration-1.2.md first, then the greps above.
+Read from the local `origin/main` ref of ~/dev/makron (5bb5a3b, `git show origin/main:client/...`),
+not from its checkout, which is behind it.
+
+| File | 1.4 | 2.0 |
+| --- | --- | --- |
+| `components/grid/TaskCell.tsx:131` | the task picker: `rounded-md border border-strong bg-overlay p-1 shadow-popup` | `surface-floating rounded-xl border border-strong shadow-floating`. The comment at `:129`-`130` names 1.x values and goes |
+| `components/grid/TaskCell.tsx:19`, `:144`, `:165`, comment `:18` | picker option `rounded-md`, highlighted `bg-card-hover` | `rounded-sm`, highlighted `bg-floating-hover` |
+| `components/views/ReviewView.tsx:239`, `components/views/WeekView.tsx:85` | `var(--gray-22)` | `var(--text-faint)` |
+| `projectColor.ts:17` | `'var(--gray-23)': 'text-gray-23'` | `'var(--text-muted)': 'text-muted'` |
+| `components/grid/TimeGrid.tsx:18`, `components/settings/section.ts:13`, `components/views/page.ts:25` | `text-label text-muted uppercase` | `text-label text-muted` |
+| `components/views/ReviewView.tsx:208` | `text-body text-muted uppercase` (the month) | `text-body text-muted` |
+| `components/views/ReviewView.tsx:282` | `text-tiny text-faint uppercase` (column heads) | `text-label text-muted`: faint fails AA on text |
+| `app.css:27`, `components/Sidebar.tsx:113`, `:120`, `components/grid/BillCell.tsx:29`, `components/grid/EntryRow.tsx:57`, `:92`, `components/grid/NewRow.tsx:62`, `components/grid/TimeGrid.tsx:105`, `components/settings/section.ts:29`, `components/views/ProjectPage.tsx:76`, `components/views/ReviewView.tsx:18`, `:330`, `components/views/WeekView.tsx:119` | `text-faint` or `var(--text-faint)` on text, glyphs and hints | `text-muted`, unless it is a placeholder or disabled |
+| `components/FirstRun.tsx:49` | `rounded-lg border border-strong bg-white/4 … hover:border-indigo-9` | `surface-card rounded-sm shadow-card hover:bg-card-hover` |
+| `components/views/ReviewView.tsx:257`, `components/views/page.ts:20`, `components/settings/UsersSection.tsx:125` | `rounded-md border border-subtle` on a card or a table | `rounded-sm shadow-card` on a card. A table keeps its `border-subtle` lines, which now read on any level |

@@ -62,6 +62,9 @@ AA, so Bob 2.0 lifts it to L* 60 (`#909193`, 4.6:1).
 | red | 9 `#e5484d` · 11 `#d47f82` · 12 `#f4a6a8` | 9-a12 · 9-a50 |
 | gold | 9 `#d3b078` | 9-a18 |
 
+**ivory**, one step: `--ivory-1` `#fffff3`, Notion's warm white, and `--ivory-1-a8` at 8%. It is the
+translucent hairline, which reads on every level. Notion draws it at 8.2%; Bob rounds to 8%.
+
 Also `--white` `#ffffff` and `--black-a12` / `-a40` / `-a50` / `-a55` / `-a75` (shadows and the
 scrim). In Tailwind, a step is a class with every colour utility: `bg-gray-3`, `text-indigo-9`,
 `border-red-9-a50`. Bob's theme clears Tailwind's default palette, so `gray-500` does not exist.
@@ -99,7 +102,8 @@ The other background roles are a level, named for a use:
 | `--bg-input` | gray-2 | Input, Select trigger, Textarea, secondary Button |
 | `--bg-modal` | gray-4 | Modal, Select list |
 | `--bg-toast` | gray-4 | Toast |
-| `--bg-fill` | gray-5 | Kbd, neutral Chip, progress track, neutral Avatar |
+| `--bg-fill` | gray-5 | Kbd, neutral Chip, progress track, neutral Avatar, the SearchInput key hint |
+| `--bg-fill-hover` | gray-6 | A filled control under the pointer, on a floating surface |
 | `--bg-selected` | indigo-9-a18 | A selected item: NavRow active, SegToggle pressed, Select item selected |
 | `--bg-accent` | indigo-9 | Primary button, accent fills |
 | `--bg-accent-strong` | indigo-8 | Accent button |
@@ -107,7 +111,23 @@ The other background roles are a level, named for a use:
 | `--bg-green` | green-9 | Live dot, progress fill |
 | `--bg-scrim` | black-a55 | Modal backdrop (no `backdrop-filter`) |
 
-Selection tints the fill with the accent. It does not change the weight.
+Selection tints the fill with the accent. It does not change the weight. The tint is 18%;
+`--indigo-9-a10` is the quieter option, and Terje decides by eye.
+
+**A control on any surface.** A control does not know which level it sits on. So each surface
+sets three variables, and Bob's controls read them:
+
+| Variable | What it is | frame | panel | card | floating |
+| --- | --- | --- | --- | --- | --- |
+| `--surface-hover` | A ghost control's hover fill | gray-2 | gray-3 | gray-4 | gray-5 |
+| `--surface-raised` | A filled control at rest: secondary Button, SearchInput key hint | gray-2 | gray-3 | gray-4 | gray-5 |
+| `--surface-raised-hover` | That control under the pointer | gray-3 | gray-4 | gray-5 | gray-6 |
+
+The classes `surface-app`, `surface-panel`, `surface-card` and `surface-floating` set the
+background and the three variables. TicketCard, Modal, Toast and the Select list set them for
+their own level. An app puts the class on its own panel, cards and popovers. With none set, a
+control takes the frame's values. ListRow hovers to `--surface-hover`, and to the panel's hover
+with none set, since rows sit on the panel.
 
 Tints, `bg-*-tint`: `--bg-accent-tint` indigo-9-a10 · `--bg-accent-tint-strong` indigo-9-a18 ·
 `--bg-blue-tint` blue-9-a8 · `--bg-green-tint` green-9-a10 · `--bg-green-tint-strong` green-9-a18 ·
@@ -120,10 +140,11 @@ fill, never the border.
 
 | Role | Step | Use |
 | --- | --- | --- |
-| `--border-subtle` | gray-3 | A hairline on the frame or the panel |
+| `--border-subtle` | ivory-1-a8 | A hairline. It is translucent, so it reads a little lighter than any level it sits on |
+| `--border-translucent` | ivory-1-a8 | The floating detail panel's edge (Notion's translucent 1px border) |
 | `--border-input` | gray-5 | Inputs, Select trigger, SegToggle, outlined Buttons |
 | `--border-strong` | gray-6 | Floating surfaces: Modal, Toast, Select list, menus |
-| `--border-focus` | indigo-9 | A focused field |
+| `--border-focus` | indigo-9 | The Select trigger while its list is open. A focused field shows the focus ring only |
 | `--border-invalid` | red-9 | A field with `aria-invalid` |
 | `--border-danger` | red-9-a50 | Error toast |
 
@@ -166,8 +187,9 @@ text is under 18px, so the 3:1 large-text limit does not apply. The token test c
 - `--text-primary`, `--text-reading` and `--text-secondary` pass AA on every surface
   (`--text-secondary`: 4.6 on `--bg-floating-hover` to 7.2 on the frame).
 - `--text-muted`, the meta grey, passes AA on every surface it sits on: 4.6 on a floating
-  surface to 6.1 on the frame. A hover inside a floating surface (3.9) shows primary or secondary
-  text only.
+  surface to 6.1 on the frame. Two surfaces carry no meta text: a hover inside a floating surface
+  and `--bg-fill` (both 3.9). They show primary or secondary text only, so the SearchInput key
+  hint is `--text-secondary` (4.6). `--bg-fill-hover` shows primary text only.
 - `--text-faint` fails AA on every surface (1.5 to 2.3), so it is for placeholders and disabled
   text only.
 - `--text-danger` is 4.1 on a card, under AA. On a card or a tint, danger text is
@@ -304,7 +326,8 @@ and popovers open with no animation. Under `prefers-reduced-motion` every transi
 
 Carries the reset, `body` defaults, the link and scrollbar styling, the one focus style and
 reduced motion. On keyboard focus (`:focus-visible`) every control gets a `--focus-ring-width`
-(1px) ring in `--outline-focus`, `--focus-ring-offset` (2px) outside it. SegToggle draws it inside,
+(1px) ring in `--outline-focus`, `--focus-ring-offset` (2px) outside it. A field keeps its border
+on focus, so it shows one accent line, the ring. SegToggle draws it inside,
 because it clips. Under `prefers-reduced-motion: reduce`, every transition takes 0s.
 
 ## Animations: `tailwind/theme.css`
