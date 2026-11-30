@@ -204,3 +204,45 @@ describe('ListRow done mark and status (DD-042)', () => {
     expect(host(<Bob.ListRow id="SB-042" title="A ticket" />).querySelector('.list-row-status')).toBeNull();
   });
 });
+
+describe("Bob's own glyphs follow Lucide (DD-042)", () => {
+  const paths = (root: Element) => [...root.querySelectorAll('path')].map((p) => p.getAttribute('d'));
+  const lucide = (svg: Element) => [svg.getAttribute('viewBox'), svg.getAttribute('stroke-width'), svg.getAttribute('width')];
+
+  it("Modal's close is Lucide's x at 14px, stroke 2, inside the button named Close", () => {
+    const close = host(<Bob.Modal open title="Title">Body</Bob.Modal>).querySelector('.modal-close')!;
+    expect(close.getAttribute('aria-label')).toBe('Close');
+    expect(close.textContent).toBe('');
+    const svg = close.querySelector('svg')!;
+    expect(lucide(svg)).toEqual(['0 0 24 24', '2', '14']);
+    expect(paths(svg)).toEqual(['M18 6 6 18', 'm6 6 12 12']);
+    expect(svg.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it("Select's chevron and check are Lucide's, at 14px", () => {
+    const div = host(
+      <Bob.Select items={[{ value: 'a', label: 'A' }]} defaultValue="a" defaultOpen>
+        <Bob.SelectTrigger aria-label="Letter"><Bob.SelectValue /></Bob.SelectTrigger>
+        <Bob.SelectContent><Bob.SelectItem value="a">A</Bob.SelectItem></Bob.SelectContent>
+      </Bob.Select>,
+    );
+    const chevron = div.querySelector('.select-icon svg')!;
+    expect(lucide(chevron)).toEqual(['0 0 24 24', '2', '14']);
+    expect(paths(chevron)).toEqual(['m6 9 6 6 6-6']);
+    expect(paths(div.querySelector('.select-item-indicator svg')!)).toEqual(['M20 6 9 17l-5-5']);
+  });
+
+  it("SearchInput's glyph is Lucide's search, stroke 2, in the meta grey", () => {
+    const search = declarations('.search');
+    expect(search).toContain("viewBox='0 0 24 24'");
+    expect(search).toContain("stroke-width='2'");
+    expect(search).toContain("d='m21 21-4.34-4.34'");
+    expect(search).toContain("cx='11' cy='11' r='8'");
+  });
+
+  it("the package ships Lucide's licence notice", async () => {
+    const { readFileSync } = await import('node:fs');
+    expect(JSON.parse(readFileSync('package.json', 'utf8')).files).toContain('LICENSE-lucide.txt');
+    expect(readFileSync('LICENSE-lucide.txt', 'utf8')).toMatch(/^ISC License\n\nCopyright \(c\) 2026 Lucide Icons and Contributors/);
+  });
+});

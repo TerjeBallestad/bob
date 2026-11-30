@@ -16,7 +16,8 @@ test.describe('Modal', () => {
   const focusedButtonInDialog = (page: Page) =>
     page.evaluate(() => {
       const el = document.activeElement;
-      return el?.tagName === 'BUTTON' && el.closest('[role="dialog"]') ? el.textContent : null;
+      // A button's name: its aria-label (the × close, an icon), or its text.
+      return el?.tagName === 'BUTTON' && el.closest('[role="dialog"]') ? el.getAttribute('aria-label') ?? el.textContent : null;
     });
 
   test.beforeEach(async ({ page }) => {
@@ -49,7 +50,7 @@ test.describe('Modal', () => {
     await page.keyboard.press('Shift+Tab');
     await expect(page.getByRole('dialog').getByRole('button', { name: 'Archive' })).toBeFocused({ timeout: 1000 });
     // Two full rounds: Close, Cancel, Archive, and back to Close.
-    for (const name of ['×', 'Cancel', 'Archive', '×', 'Cancel', 'Archive']) {
+    for (const name of ['Close', 'Cancel', 'Archive', 'Close', 'Cancel', 'Archive']) {
       await page.keyboard.press('Tab');
       await expect.poll(() => focusedButtonInDialog(page), { timeout: 1000 }).toBe(name);
     }
@@ -287,8 +288,9 @@ test.describe('Toast', () => {
     const error = page.getByRole('dialog', { name: 'Could not save' });
     await expect(error).toHaveClass(/toast-error/);
     await expect(error.getByRole('button', { name: 'Close' })).toBeVisible();
-    // Nothing a screen reader cannot see takes focus (WCAG 4.1.2).
-    await expect(page.locator('.toast-stack [aria-hidden="true"]')).toHaveCount(0);
+    // Nothing a screen reader cannot see takes focus (WCAG 4.1.2). The × glyph is an <svg> hidden
+    // on purpose inside the button named Close, and takes no focus.
+    await expect(page.locator('.toast-stack [aria-hidden="true"]:not(svg)')).toHaveCount(0);
   });
 
   test.describe('keys, timers and swipe', () => {

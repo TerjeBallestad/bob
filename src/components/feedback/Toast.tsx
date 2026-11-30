@@ -1,5 +1,6 @@
 import React from 'react';
 import { Toast as BaseToast } from '@base-ui/react/toast';
+import { Glyph } from '../glyphs';
 import type {
   ToastManager as BaseToastManager,
   ToastManagerAddOptions,
@@ -132,7 +133,7 @@ function ToastList() {
           so a live region does not read "Close". Bob's viewport is not a live region, and a
           hidden button that Tab reaches fails WCAG 4.1.2 (axe aria-hidden-focus). */}
       <BaseToast.Close className="toast-close" aria-label="Close" aria-hidden={undefined}>
-        &times;
+        <Glyph name="x" />
       </BaseToast.Close>
     </BaseToast.Root>
   ));

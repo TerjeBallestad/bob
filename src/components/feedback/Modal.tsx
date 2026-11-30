@@ -1,5 +1,6 @@
 import React from 'react';
 import { Dialog } from '@base-ui/react/dialog';
+import { Glyph } from '../glyphs';
 
 export type ModalSize = 'sm' | 'md' | 'lg';
 
@@ -36,7 +37,7 @@ export function Modal({ title, onClose, children, footer, open = true, size = 'm
             <div className="modal-header">
               <Dialog.Title className="modal-title">{title}</Dialog.Title>
               <Dialog.Close className="modal-close" aria-label="Close">
-                &times;
+                <Glyph name="x" />
               </Dialog.Close>
             </div>
             {children}

@@ -10,6 +10,7 @@
   },
   "files": [
     "CHANGELOG.md",
+    "LICENSE-lucide.txt",
     "README.md",
     "TOKENS.md",
     "dist"

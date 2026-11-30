@@ -1,5 +1,6 @@
 import React from 'react';
 import { Select as SelectPrimitive } from '@base-ui/react/select';
+import { Glyph } from '../glyphs';
 
 // Built on Base UI's Select, from shadcn/ui's Base UI select (DD-034, DD-036). Base UI does the
 // behaviour: the trigger is a combobox button, the list is a listbox, and Base UI gives it its
@@ -29,7 +30,7 @@ function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
     <SelectPrimitive.Trigger className={join('select-trigger', className)} {...props}>
       {children}
       <SelectPrimitive.Icon className="select-icon">
-        <Chevron />
+        <Glyph name="chevron-down" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );
@@ -71,11 +72,11 @@ function SelectContent({
       >
         <SelectPrimitive.Popup className={join('select-popup', className)} {...props}>
           <SelectPrimitive.ScrollUpArrow className="select-scroll-arrow select-scroll-up">
-            <Chevron up />
+            <Glyph name="chevron-up" />
           </SelectPrimitive.ScrollUpArrow>
           <SelectPrimitive.List className="select-list">{children}</SelectPrimitive.List>
           <SelectPrimitive.ScrollDownArrow className="select-scroll-arrow select-scroll-down">
-            <Chevron />
+            <Glyph name="chevron-down" />
           </SelectPrimitive.ScrollDownArrow>
         </SelectPrimitive.Popup>
       </SelectPrimitive.Positioner>
@@ -91,7 +92,7 @@ function SelectItem({ className, children, ...props }: SelectItemProps) {
     <SelectPrimitive.Item className={join('select-item', className)} {...props}>
       <SelectPrimitive.ItemText className="select-item-text">{children}</SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator className="select-item-indicator">
-        <Check />
+        <Glyph name="check" />
       </SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>
   );
@@ -123,22 +124,6 @@ function SelectSeparator({ className, ...props }: SelectSeparatorProps) {
 function join<S>(bob: string, className: string | ((state: S) => string | undefined) | undefined) {
   if (typeof className === 'function') return (state: S) => [bob, className(state)].filter(Boolean).join(' ');
   return className ? `${bob} ${className}` : bob;
-}
-
-function Chevron({ up = false }: { up?: boolean }) {
-  return (
-    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-      <path d={up ? 'M4 10l4-4 4 4' : 'M4 6l4 4 4-4'} strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function Check() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
-      <path d="M3 8.5l3.5 3.5L13 4.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
 }
 
 export { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue };

@@ -93,10 +93,11 @@ TOKENS.md                what each CSS custom property means
   `Textarea`, `SearchInput`) take `className` and forward every other attribute of that element.
   Select's parts take `className` and Base UI's props. The other components take a `style` prop.
 - **One dark theme.** There is no light mode and no theme switcher yet.
-- **No icon set yet.** Iconography is colored dots (`StatusDot`), mono text chips (`Chip mono`)
-  and unicode characters. Button's `icon` slot and IconButton take an app's own `<svg>`. The two
-  glyphs Bob draws (SearchInput's search glyph, and the stories' glyphs) are placeholders until the
-  icon set pass (SB-028) picks a set.
+- **Icons come from the app** (DD-042). The app installs lucide-react and passes its icons to
+  `Icon`, Button's and NavRow's `icon` and IconButton's `icon`; Bob draws them at 14 or 16px,
+  stroke 2, in the text's colour. Bob does not depend on lucide-react. Bob draws the status shapes
+  itself (`StatusDot shape`), and its own glyphs (search, chevron, check, close) follow Lucide's
+  geometry; LICENSE-lucide.txt holds Lucide's notice.
 - **Fonts** come from Google Fonts through an `@import` in `tokens/fonts.css`: Schibsted Grotesk
   and JetBrains Mono.
 

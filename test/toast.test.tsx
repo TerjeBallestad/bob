@@ -16,12 +16,13 @@ function mount(element: JSX.Element) {
 }
 
 // What a screen reader would get twice with Base UI's priority 'high': the toast hidden from it
-// (aria-hidden) and a second role=alert copy outside the stack.
+// (aria-hidden) and a second role=alert copy outside the stack. The close button's × glyph is an
+// <svg> hidden on purpose (the button is named Close), so the check leaves out svg.
 function highPriorityTraces(host: HTMLElement) {
   return {
     alertdialog: host.querySelectorAll('[role="alertdialog"]').length,
     alert: host.querySelectorAll('[role="alert"]').length,
-    hidden: host.querySelectorAll('.toast-stack [aria-hidden="true"], .toast[aria-hidden="true"]').length,
+    hidden: host.querySelectorAll('.toast-stack [aria-hidden="true"]:not(svg), .toast[aria-hidden="true"]').length,
   };
 }
 

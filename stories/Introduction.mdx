@@ -110,9 +110,8 @@ behaviour. A **Gap** note says where it falls short today.
 - **Little state.** Bob's components keep no state, with two exceptions from Base UI: Select
   keeps its value when the app passes `defaultValue`, and ToastStack keeps the list of toasts that
   `toast.add` fills.
-- **No icon set yet.** Bob shows state with dots, mono chips and a few unicode characters. Button's
-  icon slot and IconButton take an app's own `<svg>`; Bob's glyphs are placeholders until the icon
-  set pass (SB-028).
+- **Icons come from the app.** The app passes its lucide-react icons to Icon, Button, IconButton
+  and NavRow; Bob draws the status shapes itself (DD-042). See Foundations, Icons.
 - **Tests.** Every story has a screenshot test with no pixel tolerance. The stories marked
   *(test)* are interaction tests, which CI plays in the built Storybook.
 
