@@ -371,11 +371,54 @@ test.describe('ListRow and Card with onClick', () => {
       const first = page.getByRole('button', { name }).first();
       await page.keyboard.press('Tab');
       await expect(first).toBeFocused();
-      await expect(first).toHaveCSS('outline-style', 'solid');
       await page.keyboard.press('Enter');
       expect(await clicks()).toBe(1);
       await page.keyboard.press(' ');
       expect(await clicks()).toBe(2);
+    });
+  }
+});
+
+test.describe('ListRow and Card focus (DD-041)', () => {
+  test('a focused row shows the hover fill and a 1px accent line inside it, no ring', async ({ page }) => {
+    await openStory(page, 'lists-states--rows');
+    await page.keyboard.press('Tab');
+    const row = page.locator(':focus');
+    await expect(row).toHaveClass('list-row');
+    await expect(row).toHaveCSS('outline-style', 'none');
+    await expect(row).toHaveCSS('box-shadow', 'rgb(123, 131, 235) 0px 0px 0px 1px inset');
+    await expect(row).toHaveCSS('background-color', 'rgb(32, 33, 35)');
+  });
+
+  test('a focused done row is at full opacity, as under the pointer', async ({ page }) => {
+    await openStory(page, 'lists-states--rows');
+    const done = page.locator('#done-rest .list-row');
+    await expect(done).toHaveCSS('opacity', '0.5');
+    await done.focus();
+    await expect(done).toHaveCSS('opacity', '1');
+  });
+
+  test('a focused card shows the ring on its edge, offset 0', async ({ page }) => {
+    await openStory(page, 'core-states--cards');
+    await page.keyboard.press('Tab');
+    const card = page.locator(':focus');
+    await expect(card).toHaveCSS('outline-style', 'solid');
+    await expect(card).toHaveCSS('outline-width', '1px');
+    await expect(card).toHaveCSS('outline-offset', '0px');
+  });
+
+  for (const [story, selector] of [
+    ['lists-states--rows', '#selected-rest .list-row'],
+    ['core-states--cards', '#selected-rest .card'],
+  ] as const) {
+    test(`${story}: a selected item is aria-current and keeps its tint under the pointer`, async ({ page }) => {
+      await openStory(page, story);
+      const el = page.locator(selector);
+      await expect(el).toHaveAttribute('aria-current', 'true');
+      const rest = await el.evaluate((e) => getComputedStyle(e).backgroundColor);
+      await el.hover();
+      await expect(el).toHaveCSS('background-color', rest);
+      await expect(el).toHaveCSS('background-image', /linear-gradient/);
     });
   }
 });

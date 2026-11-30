@@ -11,7 +11,7 @@ import { Lede, Facts, DoDont, Do, Dont, Gap } from '../docs/blocks';
 <Facts items={[
   ['Import', "import { ListRow } from '@terjeballestad/bob'"],
   ['Renders', '<div> with spans for id, title, meta and age'],
-  ['Classes', 'list-row  list-row-done  list-row-id  list-row-title  list-row-title-done  list-row-meta  list-row-age'],
+  ['Classes', 'list-row  list-row-done  list-row-selected  list-row-id  list-row-title  list-row-title-done  list-row-meta  list-row-age'],
 ]} />
 
 <Canvas of={Stories.Default} />
@@ -44,7 +44,15 @@ import { Lede, Facts, DoDont, Do, Dont, Gap } from '../docs/blocks';
 
 ## In a list
 
-A done row is struck through and dimmed.
+The second row is selected, and the third is done.
+
+- **Selected** marks the row whose record is open, for example in the detail panel. It takes the
+  18% selection tint, as the active NavRow, and keeps it under the pointer and on focus (DD-041).
+  On the tint the meta grey would fall under AA, so inside a selected row the id, meta and age
+  take the secondary grey.
+- **Done** strikes the title through and dims the row to 50%. DD-041 gives a done row a done mark
+  in place of the strike line, but the mark waits for the icon set pass (SB-028), so the row keeps
+  its strike line and fade until then.
 
 <Canvas of={Stories.Rows} />
 
@@ -52,7 +60,12 @@ A done row is struck through and dimmed.
 
 - The row is a `<div>`: a screen reader reads id, title, meta and age in that order.
 
-- With `onClick` the row is a button (`role="button"`): Tab reaches it, Enter and Space click it,
-  and it shows the focus ring. Without `onClick` it stays a plain `<div>`.
+- With `onClick` the row is a button (`role="button"`): Tab reaches it, Enter and Space click it.
+  Without `onClick` it stays a plain `<div>`.
+- Keyboard focus is the hover fill and a 1px accent line inside the row, not a ring around it: a
+  ring 2px outside a full-width row runs into the rows next to it (DD-041, as Linear's rows). The
+  line is 4.4:1 or more on a row's hover fill on the panel or a card, above the 3:1 WCAG asks. A
+  done row comes back to full opacity on focus, as under the pointer.
+- A selected row has `aria-current="true"`.
 
 <Gap>With `onClick` the row is a button, so it cannot open in a new tab. A row for a record with its own address should be a link.</Gap>

@@ -14,17 +14,23 @@ const noop = () => {
 const ROW_STATES = ['rest', 'hover', 'focus'] as const;
 
 // The grids are test fixtures, so each code block shows the control as an app writes it.
+// Focus is the hover fill and a 1px accent line inside the row. A selected row (the record open in
+// the detail panel) keeps its tint under the pointer and on focus (DD-041). A done row keeps its
+// strike line and fade until the icon set pass (SB-028).
+const ROWS = ['row', 'selected', 'done'] as const;
 export const Rows: StoryObj = {
   parameters: {
-    pseudo: { hover: cells(['row', 'done'], 'hover'), focusVisible: cells(['row', 'done'], 'focus') },
-    docs: { source: { code: '<ListRow id="SB-042" title="The id counter" meta={<Chip mono>task</Chip>} onClick={open} />' } },
+    pseudo: { hover: cells(ROWS, 'hover'), focusVisible: cells(ROWS, 'focus') },
+    docs: { source: { code: '<ListRow id="SB-042" title="The id counter" meta={<Chip mono>task</Chip>} onClick={open} />\n<ListRow id="SB-042" title="The id counter" selected onClick={open} />' } },
   },
   render: () => (
     <StateGrid
       states={ROW_STATES}
-      rows={['row', 'done']}
+      rows={ROWS}
       width={210}
-      cell={(r) => <ListRow id="SB-042" title="The id counter" meta={<Chip mono>task</Chip>} done={r === 'done'} onClick={noop} />}
+      cell={(r) => (
+        <ListRow id="SB-042" title="The id counter" meta={<Chip mono>task</Chip>} done={r === 'done'} selected={r === 'selected'} onClick={noop} />
+      )}
     />
   ),
 };

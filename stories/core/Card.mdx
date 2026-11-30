@@ -11,7 +11,7 @@ import { Lede, Facts, DoDont, Do, Dont } from '../docs/blocks';
 <Facts items={[
   ['Import', "import { Card } from '@terjeballestad/bob'"],
   ['Renders', '<div>, a button (role="button") with onClick'],
-  ['Classes', 'card  card-action'],
+  ['Classes', 'card  card-action  card-selected'],
 ]} />
 
 <Canvas of={Stories.Default} />
@@ -21,6 +21,10 @@ import { Lede, Facts, DoDont, Do, Dont } from '../docs/blocks';
 Card is a general part (DD-040). It gives the card surface, 12px padding, DD-039's soft shadow
 for its edge (no border), and radius 4. It sets the card's surface fills, so a Button inside
 lifts and hovers one level above the card. With `onClick` it hovers to `--bg-card-hover`.
+
+`selected` marks the card whose record is open, for example in the detail panel. It takes the
+18% selection tint, as the active NavRow, and keeps it under the pointer (DD-041). On the tint the
+meta grey would fall under AA, so inside a selected card `--text-muted` takes the secondary grey.
 
 ## When to use
 
@@ -53,10 +57,14 @@ lifts and hovers one level above the card. With `onClick` it hovers to `--bg-car
 
 <Canvas of={Stories.Clickable} />
 
+<Canvas of={Stories.Selected} />
+
 <Canvas of={Stories.Composed} />
 
 ## Accessibility
 
 - With `onClick` the card is a button (`role="button"`): Tab reaches it, Enter and Space click it,
-  and it shows the focus ring. Without `onClick` it is a plain `<div>`.
+  and it shows the focus ring on its edge (offset 0), as Linear's board cards (DD-041). Without
+  `onClick` it is a plain `<div>`.
+- A selected card has `aria-current="true"`, so a screen reader says which card is open.
 - A clickable card is one button. Do not put another button inside it.

@@ -144,6 +144,41 @@ describe('fields (DD-041)', () => {
   });
 });
 
+describe('Card and ListRow: focus and selected (DD-041)', () => {
+  const host = (el: JSX.Element) => {
+    const div = document.createElement('div');
+    div.innerHTML = renderHtml(el);
+    return div;
+  };
+
+  it('a selected Card takes card-selected and aria-current; the focus ring sits on its edge', () => {
+    const card = host(<Bob.Card selected onClick={() => {}}>A card</Bob.Card>).querySelector('.card')!;
+    expect(card.className).toBe('card card-action card-selected');
+    expect(card.getAttribute('aria-current')).toBe('true');
+    expect(host(<Bob.Card>A card</Bob.Card>).querySelector('.card')!.hasAttribute('aria-current')).toBe(false);
+    expect(declarations('.card:focus-visible')).toBe('outline-offset:0');
+    expect(declarations('.card-selected')).toBe('background-image:linear-gradient(var(--bg-selected),var(--bg-selected));--text-muted:var(--text-secondary)');
+    // Hover keeps the selected fill, as on the active NavRow.
+    expect(declarations('.card-action:hover:not(.card-selected)')).toContain('background-color:var(--bg-card-hover)');
+    expect(declarations('.card')).not.toMatch(/(^|;)background:/);
+  });
+
+  it('a selected ListRow takes list-row-selected and aria-current', () => {
+    const row = host(<Bob.ListRow id="SB-042" title="A ticket" selected onClick={() => {}} />).querySelector('.list-row')!;
+    expect(row.className).toBe('list-row list-row-selected');
+    expect(row.getAttribute('aria-current')).toBe('true');
+    expect(host(<Bob.ListRow id="SB-042" title="A ticket" done />).querySelector('.list-row')!.className).toBe('list-row list-row-done');
+    expect(declarations('.list-row-selected')).toBe('background-image:linear-gradient(var(--bg-selected),var(--bg-selected));--text-muted:var(--text-secondary)');
+    expect(declarations('.list-row')).not.toMatch(/(^|;)background:/);
+  });
+
+  it('ListRow focus is the hover fill and a 1px inset accent line, not a ring; a done row comes back to full opacity', () => {
+    expect(declarations('.list-row:focus-visible')).toBe('box-shadow:inset 0 0 0 var(--focus-ring-width) var(--outline-focus);outline:none');
+    expect(declarations('.list-row:focus-visible:not(.list-row-selected)')).toBe('background-color:var(--surface-hover,var(--bg-panel-hover))');
+    expect(declarations('.list-row-done:focus-visible')).toBe('opacity:1');
+  });
+});
+
 describe('className on Modal, SectionLabel and StatusDot', () => {
   const host = (el: JSX.Element) => {
     const div = document.createElement('div');

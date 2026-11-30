@@ -7,6 +7,7 @@ export default {
   argTypes: {
     children: { control: false, description: 'What the card holds. An app builds it from Bob\'s text styles and parts.' },
     onClick: { control: false, description: 'Makes the card a control: role button, Tab, Enter and Space, a hover fill and the focus ring.' },
+    selected: { control: 'boolean', description: 'The selected card, such as the record open in the detail panel: the selection tint and `aria-current`.' },
     className: { control: 'text', description: 'Goes on the card, after Bob\'s classes: `className="w-68"`.' },
     style: { control: false, description: 'Inline styles, merged last.' },
   },
@@ -28,6 +29,22 @@ export const Clickable: StoryObj<typeof Card> = {
       <div className="text-item">Open the weekly review</div>
       <div className="mt-1 text-caption text-muted">A clickable card is a button</div>
     </Card>
+  ),
+};
+
+// The card whose record is open in the detail panel takes the selection tint.
+export const Selected: StoryObj = {
+  render: () => (
+    <div className="grid w-68 gap-3">
+      <Card onClick={() => {}}>
+        <div className="font-mono text-id text-muted">SB-041</div>
+        <div className="mt-1 text-item">Weekly review notes</div>
+      </Card>
+      <Card selected onClick={() => {}}>
+        <div className="font-mono text-id text-muted">SB-042</div>
+        <div className="mt-1 text-item">The id counter refuses a second SB-042</div>
+      </Card>
+    </div>
   ),
 };
 

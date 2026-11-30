@@ -131,19 +131,21 @@ const countClick = () => {
   const w = window as unknown as { bobClicks?: number };
   w.bobClicks = (w.bobClicks ?? 0) + 1;
 };
-const CARDS = ['card'] as const;
+// A card and a selected card (the record open in the detail panel). Focus is the ring on the
+// card's edge; a selected card keeps its tint under the pointer (DD-041).
+const CARDS = ['card', 'selected'] as const;
 export const Cards: StoryObj = {
   parameters: {
     pseudo: { hover: cells(CARDS, 'hover'), focusVisible: cells(CARDS, 'focus') },
-    docs: { source: { code: '<Card onClick={open}>…</Card>' } },
+    docs: { source: { code: '<Card onClick={open}>…</Card>\n<Card selected onClick={open}>…</Card>' } },
   },
   render: () => (
     <StateGrid
       states={['rest', 'hover', 'focus']}
       rows={CARDS}
       width={200}
-      cell={() => (
-        <Card onClick={countClick}>
+      cell={(r) => (
+        <Card onClick={countClick} selected={r === 'selected'}>
           <div className="text-item">Weekly review</div>
           <div className="mt-1 text-caption text-muted">Fridays at 15:00</div>
         </Card>

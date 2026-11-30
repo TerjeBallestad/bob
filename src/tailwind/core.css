@@ -195,10 +195,11 @@
 
 /* Card: a general card (DD-040). The card surface, so controls inside read it, 12px padding,
    DD-039's soft shadow for its edge (no border), radius 4. card-action makes it clickable: the
-   hover fill is the card's hover, at once, and fades back in --dur. */
+   hover fill is the card's hover, at once, and fades back in --dur. Keyboard focus is the ring
+   on the card's edge (offset 0), as Linear's board cards (DD-041). */
 @utility card {
   display: block;
-  background: var(--bg-card);
+  background-color: var(--bg-card);
   --surface-hover: var(--bg-card-hover);
   --surface-raised: var(--bg-floating);
   --surface-raised-hover: var(--bg-floating-hover);
@@ -207,14 +208,24 @@
   padding: 12px;
   font-family: var(--sans);
   color: var(--text-primary);
+  &:focus-visible {
+    outline-offset: 0;
+  }
 }
 @utility card-action {
   cursor: pointer;
   transition: background-color var(--dur) var(--ease);
-  &:hover {
-    background: var(--bg-card-hover);
+  &:hover:not(.card-selected) {
+    background-color: var(--bg-card-hover);
     transition-duration: 0s;
   }
+}
+/* A selected card, such as the record open in the detail panel: the 18% selection tint over the
+   card (DD-041). Hover keeps it, as on the active NavRow. On the tint the meta grey falls under
+   AA (4.0:1), so inside a selected card --text-muted takes the secondary grey (4.7:1). */
+@utility card-selected {
+  background-image: linear-gradient(var(--bg-selected), var(--bg-selected));
+  --text-muted: var(--text-secondary);
 }
 
 /* Chip */
