@@ -222,6 +222,7 @@
   --radius-kbd: var(--radius-kbd);
   --shadow-card: var(--shadow-card);
   --shadow-floating: var(--shadow-floating);
+  --shadow-button: var(--shadow-button);
   --shadow-panel: var(--shadow-panel);
 }
 

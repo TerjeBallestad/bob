@@ -7,8 +7,8 @@ export default {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['primary', 'secondary', 'ghost', 'accent', 'danger', 'danger-ghost', 'danger-tint', 'text'],
-      description: 'How much the button stands out. One `primary` per view; `danger` only for an action that destroys data; `text` for an action that reads as text.',
+      options: ['primary', 'secondary', 'ghost', 'danger', 'danger-ghost', 'danger-tint', 'text'],
+      description: 'How much the button stands out. One `primary` per view; `danger` only for an action that destroys data; `text` for an action that reads as text. `accent` is deprecated: it renders as `primary`, and 3.0 removes it.',
     },
     size: { control: 'inline-radio', options: ['md', 'sm', 'xs'], description: '`sm` for toolbars, rows and dense forms; `xs` for a button inside a dense row; `md` everywhere else. `text` ignores it.' },
     disabled: { control: 'boolean', description: 'The native attribute. The button leaves the tab order.' },
@@ -29,7 +29,6 @@ export const Variants: StoryObj = {
         <Button variant="primary">primary</Button>
         <Button variant="secondary">secondary</Button>
         <Button variant="ghost">ghost</Button>
-        <Button variant="accent">accent</Button>
         <Button variant="danger">danger</Button>
         <Button variant="danger-ghost">danger-ghost</Button>
         <Button variant="danger-tint">danger-tint</Button>
@@ -39,7 +38,6 @@ export const Variants: StoryObj = {
         <Button variant="primary" size="sm">primary</Button>
         <Button variant="secondary" size="sm">secondary</Button>
         <Button variant="ghost" size="sm">ghost</Button>
-        <Button variant="accent" size="sm">accent</Button>
         <Button variant="danger" size="sm">danger</Button>
         <Button variant="danger-ghost" size="sm">danger-ghost</Button>
         <Button variant="danger-tint" size="sm">danger-tint</Button>
@@ -49,7 +47,6 @@ export const Variants: StoryObj = {
         <Button variant="primary" size="xs">primary</Button>
         <Button variant="secondary" size="xs">secondary</Button>
         <Button variant="ghost" size="xs">ghost</Button>
-        <Button variant="accent" size="xs">accent</Button>
         <Button variant="danger" size="xs">danger</Button>
         <Button variant="danger-ghost" size="xs">danger-ghost</Button>
         <Button variant="danger-tint" size="xs">danger-tint</Button>

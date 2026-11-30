@@ -77,19 +77,22 @@
   padding: 0 12px;
 }
 
+/* Primary: indigo 8 with white text (6.2:1) and Linear's 0.5px shadow (DD-041). The accent
+   indigo 9 stays for focus and selection. Pressed looks the same as hover (Linear). */
 @utility btn-primary {
-  background: var(--bg-accent);
-  color: var(--text-on-accent);
+  background: var(--bg-accent-strong);
+  color: var(--text-on-solid);
+  box-shadow: var(--shadow-button);
   &:hover:not(:disabled) {
     filter: brightness(1.12);
   }
 }
-/* Secondary: a filled button, one level above its surface. Ghost: no fill until hover, which is
-   the surface's hover fill. Both read the surface variables above. */
+/* Secondary: a filled button, one level above its surface, with no border (DD-041). Ghost: no
+   border and no fill until hover, which is the surface's hover fill. Both read the surface
+   variables above. */
 @utility btn-secondary {
   background: var(--surface-raised, var(--bg-panel));
   color: var(--text-secondary);
-  border: 1px solid var(--border-input);
   &:hover:not(:disabled) {
     background: var(--surface-raised-hover, var(--bg-card));
     color: var(--text-primary);
@@ -98,15 +101,17 @@
 @utility btn-ghost {
   background: transparent;
   color: var(--text-secondary);
-  border: 1px solid var(--border-input);
   &:hover:not(:disabled) {
     background: var(--surface-hover, var(--bg-app-hover));
     color: var(--text-primary);
   }
 }
+/* Deprecated in 2.1: the accent button became the primary button (DD-041). The class stays, the
+   same as btn-primary, until 3.0 removes it. */
 @utility btn-accent {
   background: var(--bg-accent-strong);
   color: var(--text-on-solid);
+  box-shadow: var(--shadow-button);
   &:hover:not(:disabled) {
     filter: brightness(1.12);
   }
@@ -118,10 +123,10 @@
     filter: brightness(1.12);
   }
 }
+/* Danger-ghost: a ghost button with no border (DD-041), in the danger text colour. */
 @utility btn-danger-ghost {
   background: transparent;
   color: var(--text-danger-soft);
-  border: 1px solid var(--border-input);
   &:hover:not(:disabled) {
     background: var(--bg-danger-tint);
     color: var(--text-danger-strong);

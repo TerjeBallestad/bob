@@ -5,6 +5,15 @@ import * as Bob from '@terjeballestad/bob';
 import { renderHtml, samples } from './samples';
 const css = readFileSync('dist/bob.css', 'utf8');
 
+/** The declarations of every rule in the built bob.css whose selector list holds `selector`
+ *  exactly. The minifier may merge two rules with the same body into one selector list. */
+export function declarations(selector: string): string {
+  return [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .filter((m) => m[1].split(',').map((s) => s.trim()).includes(selector))
+    .map((m) => m[2])
+    .join(';');
+}
+
 
 describe('render', () => {
   const components = Object.keys(Bob).filter((k) => /^[A-Z]/.test(k));
@@ -57,6 +66,23 @@ describe('Button', () => {
     expect(save.getAttribute('type')).toBe('button');
     expect(button(<Bob.Button>Save</Bob.Button>).getAttribute('type')).toBe('button');
     expect(button(<Bob.Button type="submit">Save</Bob.Button>).getAttribute('type')).toBe('submit');
+  });
+});
+
+describe('Button look (DD-041)', () => {
+  it('secondary, ghost and danger-ghost draw no border of their own: only btn\'s transparent one', () => {
+    for (const v of ['secondary', 'ghost', 'danger-ghost']) expect(declarations(`.btn-${v}`), v).not.toMatch(/border/);
+    expect(declarations('.btn')).toContain('border:1px solid #0000');
+  });
+
+  it('primary is indigo 8 with white text and the button shadow, and the deprecated accent looks the same', () => {
+    expect(declarations('.btn-primary')).toBe('background:var(--bg-accent-strong);color:var(--text-on-solid);box-shadow:var(--shadow-button)');
+    expect(declarations('.btn-accent')).toBe(declarations('.btn-primary'));
+    expect(declarations('.btn-accent:hover:not(:disabled)')).toBe(declarations('.btn-primary:hover:not(:disabled)'));
+  });
+
+  it('no Button variant has a pressed style: pressed looks the same as hover', () => {
+    expect(css).not.toMatch(/\.btn[a-z-]*:active/);
   });
 });
 

@@ -176,8 +176,7 @@ export const NO_META = ['--bg-floating-hover', '--bg-fill'];
 
 /** Colour pairs the components use: text colour, background, and what renders it. */
 export const PAIRS: { fg: string; bg: string; tint?: string; use: string }[] = [
-  { fg: '--text-on-accent', bg: '--bg-accent', use: 'Button primary' },
-  { fg: '--text-on-solid', bg: '--bg-accent-strong', use: 'Button accent' },
+  { fg: '--text-on-solid', bg: '--bg-accent-strong', use: 'Button primary, and the deprecated accent' },
   { fg: '--text-on-solid', bg: '--bg-danger', use: 'Button danger' },
   { fg: '--text-danger-soft', bg: '--bg-app', use: 'Button danger-ghost' },
   { fg: '--text-danger-strong', bg: '--bg-app', tint: '--bg-danger-tint', use: 'Button danger-ghost hover' },

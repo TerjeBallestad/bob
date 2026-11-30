@@ -175,9 +175,8 @@ export function HueScales() {
       </div>
       <div style={{ display: 'flex', gap: 24, marginTop: 22, fontSize: 'var(--fs-12)', color: 'var(--text-secondary)' }}>
         {[
-          ['white', 'text on a solid fill (Button accent, danger)'],
-          ['black-a40 · a45 · a50 · a55 · a75', 'shadows'],
-          ['gray-1-a55', 'the modal scrim'],
+          ['white', 'text on a solid fill (Button primary, danger)'],
+          ['black-a12 · a30 · a40 · a50 · a55 · a75', 'shadows and the scrim'],
         ].map(([n, use]) => (
           <div key={n}>
             <span style={{ ...mono, color: 'var(--text-primary)' }}>{n}</span> <span style={{ color: 'var(--text-muted)' }}>{use}</span>

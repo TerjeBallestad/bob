@@ -11,7 +11,7 @@ import { Lede, Facts, DoDont, Do, Dont, Keys, Gap } from '../docs/blocks';
 <Facts items={[
   ['Import', "import { Button } from '@terjeballestad/bob'"],
   ['Renders', '<button>, with every native attribute passed on'],
-  ['Classes', 'btn  btn-md | btn-sm | btn-xs  btn-primary | btn-secondary | btn-ghost | btn-accent | btn-danger | btn-danger-ghost | btn-danger-tint | btn-text (no size class)'],
+  ['Classes', 'btn  btn-md | btn-sm | btn-xs  btn-primary | btn-secondary | btn-ghost | btn-danger | btn-danger-ghost | btn-danger-tint | btn-text (no size class)'],
 ]} />
 
 <Canvas of={Stories.Default} />
@@ -59,11 +59,18 @@ button that submits a form says `type="submit"`.
 | `primary` | The main action of a view. One per view. |
 | `secondary` | Other actions of the same weight, beside a primary. |
 | `ghost` | Quiet actions: Cancel, toolbar actions, actions in a row. |
-| `accent` | An action that starts something new, in the indigo accent. |
 | `danger` | An action that destroys data: Delete, Archive for good. |
 | `danger-ghost` | The first step to a destructive action, which then asks in a modal. |
 | `danger-tint` | A quiet destructive action inside a row, such as a running timer's stop. |
 | `text` | An action that reads as text: "stop" in a top bar, "sign out", a row's delete `×`. |
+
+`primary` is indigo 8 (`--bg-accent-strong`) with white text, 6.2:1, and Linear's 0.5px shadow
+(`--shadow-button`). The lighter accent, indigo 9, stays for focus and selection (DD-041).
+`secondary` and `ghost` have no border: `secondary` is a fill one level above its surface, and
+`ghost` has no fill until hover.
+
+`accent` is deprecated since 2.1. It renders as `primary` (class `btn-accent`, the same look), and
+3.0 removes it. Use `primary`.
 
 The sizes are the control heights (DD-039): `md` 32px, the default; `sm` 28px, for toolbars,
 rows and dense forms; `xs` 24px, for a button inside a dense row. 24px is the target size of
@@ -72,6 +79,11 @@ WCAG 2.2 (2.5.8), so no Button is smaller.
 ```tsx
 <Button variant="danger-tint" size="xs" className="font-mono">stop</Button>
 ```
+
+## States
+
+Hover changes the fill at once, and the fill fades back in 150ms. Pressed looks the same as hover,
+as in Linear: no Button has a pressed style of its own. Disabled is half opacity.
 
 ## Text
 

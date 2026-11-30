@@ -65,8 +65,8 @@ AA, so Bob 2.0 lifts it to L* 60 (`#909193`, 4.6:1).
 **ivory**, one step: `--ivory-1` `#fffff3`, Notion's warm white, and `--ivory-1-a8` at 8%. It is the
 translucent hairline, which reads on every level. Notion draws it at 8.2%; Bob rounds to 8%.
 
-Also `--white` `#ffffff` and `--black-a12` / `-a40` / `-a50` / `-a55` / `-a75` (shadows and the
-scrim). In Tailwind, a step is a class with every colour utility: `bg-gray-3`, `text-indigo-9`,
+Also `--white` `#ffffff` and `--black-a12` / `-a30` / `-a40` / `-a50` / `-a55` / `-a75` (shadows and
+the scrim). In Tailwind, a step is a class with every colour utility: `bg-gray-3`, `text-indigo-9`,
 `border-red-9-a50`. Bob's theme clears Tailwind's default palette, so `gray-500` does not exist.
 
 ### Roles
@@ -105,8 +105,8 @@ The other background roles are a level, named for a use:
 | `--bg-fill` | gray-5 | Kbd, neutral Chip, progress track, neutral Avatar, the SearchInput key hint |
 | `--bg-fill-hover` | gray-6 | A filled control under the pointer, on a floating surface |
 | `--bg-selected` | indigo-9-a18 | A selected item: NavRow active, SegToggle pressed, Select item selected |
-| `--bg-accent` | indigo-9 | Primary button, accent fills |
-| `--bg-accent-strong` | indigo-8 | Accent button |
+| `--bg-accent` | indigo-9 | Accent fills: a ProgressBar's default fill, a dot |
+| `--bg-accent-strong` | indigo-8 | Primary button (DD-041), with `--shadow-button` |
 | `--bg-danger` | red-9 | Danger button |
 | `--bg-green` | green-9 | Live dot, progress fill |
 | `--bg-scrim` | black-a55 | Modal backdrop (no `backdrop-filter`) |
@@ -142,7 +142,7 @@ fill, never the border.
 | --- | --- | --- |
 | `--border-subtle` | ivory-1-a8 | A hairline. It is translucent, so it reads a little lighter than any level it sits on |
 | `--border-translucent` | ivory-1-a8 | The floating detail panel's edge (Notion's translucent 1px border) |
-| `--border-input` | gray-5 | Inputs, Select trigger, SegToggle, outlined Buttons |
+| `--border-input` | gray-5 | Inputs, Select trigger, SegToggle |
 | `--border-strong` | gray-6 | Floating surfaces: Modal, Toast, Select list, menus |
 | `--border-focus` | indigo-9 | The Select trigger while its list is open. A focused field shows the focus ring only |
 | `--border-invalid` | red-9 | A field with `aria-invalid` |
@@ -158,8 +158,8 @@ fill, never the border.
 | `--text-secondary` | gray-9 | Secondary, button labels |
 | `--text-muted` | gray-8 | Meta, ids, counts, ages, section labels |
 | `--text-faint` | gray-7 | Placeholders and disabled text only |
-| `--text-on-accent` | gray-1 | Text on `--bg-accent` |
-| `--text-on-solid` | white | Text on `--bg-accent-strong` and `--bg-danger` |
+| `--text-on-accent` | gray-1 | Text on `--bg-accent`. No Bob component uses it since 2.1 |
+| `--text-on-solid` | white | Text on `--bg-accent-strong` (Button primary) and `--bg-danger` |
 | `--text-accent` | indigo-9 | The interface accent |
 | `--text-accent-strong` | indigo-10 | Accent text on an accent tint: Chip accent |
 | `--text-blue` | blue-9 | Docs, references |
@@ -195,8 +195,8 @@ text is under 18px, so the 3:1 large-text limit does not apply. The token test c
 - `--text-danger` is 4.1 on a card, under AA. On a card or a tint, danger text is
   `--text-danger-soft` (5.5 on a card).
 - The one pair in use that fails AA: `--text-on-solid` on `--bg-danger` (Button danger, 3.9).
-  Every other pair passes: Button primary 5.7, Chip accent 5.9, Chip danger 4.9, Chip neutral and
-  Kbd 4.6, the rest above 5.
+  Every other pair passes: Button primary 6.2 (white on indigo 8), Chip accent 5.9, Chip danger
+  4.9, Chip neutral and Kbd 4.6, the rest above 5.
 
 ## Typography: `tokens/typography.css`
 
@@ -293,6 +293,7 @@ same name (`shadow-card`):
 | --- | --- | --- |
 | `--shadow-card` | `0 1px 3px` black-a50, `0 0 0 .5px` black-a40 | Card, any card |
 | `--shadow-floating` | `0 3px 8px`, `0 2px 5px`, `0 1px 1px`, each black-a12 | Modal, Toast, Select list, menus, the detail panel |
+| `--shadow-button` | `0 .5px 1px 1px` black-a30 | Button primary: Linear's 0.5px shadow (DD-041) |
 | `--shadow-panel` | `0 28px 64px -22px` black-a75 | A panel alone over a picture (Makron's login card) |
 
 Tailwind's `shadow-sm` to `shadow-2xl` stay; Bob's components do not use them. `--glow-green`
