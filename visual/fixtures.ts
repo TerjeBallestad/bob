@@ -38,14 +38,15 @@ export { stories } from './story';
 
 // Open a story (visual/story.ts: rendered, and its play function run), then wait until every
 // webfont family and weight Bob uses has loaded. fonts.ready alone resolves before a font the
-// page has not asked for yet, such as an input's placeholder.
+// page has not asked for yet, such as an input's placeholder. Both families are variable fonts
+// (400 to 700), one file per script, so one load covers every weight in the range.
 export async function openStory(page: Page, id: string) {
   const finished = await openStoryOnly(page, id);
   await page.locator('#storybook-root > *').first().waitFor();
   await page.evaluate(() =>
     Promise.all([
-      ...[400, 500, 600, 700].map((w) => document.fonts.load(`${w} 13px "Schibsted Grotesk"`)),
-      ...[400, 500, 600].map((w) => document.fonts.load(`${w} 13px "JetBrains Mono"`)),
+      ...[400, 450, 500, 600].map((w) => document.fonts.load(`${w} 13px "Schibsted Grotesk"`)),
+      ...[400, 450, 500, 600].map((w) => document.fonts.load(`${w} 13px "JetBrains Mono"`)),
     ]).then(() => document.fonts.ready),
   );
   return finished;
