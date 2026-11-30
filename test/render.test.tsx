@@ -123,24 +123,28 @@ describe('fields (DD-041)', () => {
       expect(declarations(`.${f}:focus-visible`), f).toBe('outline-offset:calc(-1 * var(--focus-ring-width))');
   });
 
-  it('a disabled Input, Textarea or SearchInput is at half opacity, as Button and Select', () => {
-    for (const f of ['input', 'textarea', 'search']) expect(declarations(`.${f}:disabled`), f).toBe('opacity:.5;cursor:not-allowed');
-    expect(declarations('.search-field:has(>.search:disabled)>.search-icon')).toBe('opacity:.5');
+  it('with an error, the ring stays 2px outside, so the red border still shows', () => {
+    for (const f of ['input', 'textarea', 'search', 'select-trigger'])
+      expect(declarations(`.${f}[aria-invalid=true]:focus-visible`), f).toBe('outline-offset:var(--focus-ring-offset)');
   });
 
-  it('SearchInput is 13px, with a 14px search glyph before the text; its props stay on the input', () => {
+  it('a disabled Input, Textarea or SearchInput is at half opacity, as Button and Select', () => {
+    for (const f of ['input', 'textarea', 'search']) expect(declarations(`.${f}:disabled`), f).toBe('opacity:.5;cursor:not-allowed');
+  });
+
+  it('SearchInput is 13px, with a 14px search glyph drawn on the input; it renders the one <input> as in 2.0', () => {
     const div = document.createElement('div');
     div.innerHTML = renderHtml(<Bob.SearchInput placeholder="Filter" className="w-50" aria-label="Filter tickets" />);
-    const field = div.querySelector('.search-field')!;
-    expect(field.tagName).toBe('SPAN');
-    const [glyph, input] = [...field.children];
-    expect(glyph.getAttribute('class')).toBe('search-icon');
-    expect(glyph.getAttribute('aria-hidden')).toBe('true');
-    expect([glyph.getAttribute('width'), glyph.getAttribute('height')]).toEqual(['14', '14']);
+    const input = div.querySelector('.search')!;
+    expect(input.tagName).toBe('INPUT');
+    expect(div.querySelectorAll('span, svg').length).toBe(0);
     expect(input.className).toBe('search w-50');
-    expect(input.getAttribute('aria-label')).toBe('Filter tickets');
-    expect(declarations('.search')).toContain('font-size:var(--fs-13)');
-    expect(declarations('.search')).toContain('padding:0 8px 0 28px');
+    const search = declarations('.search');
+    expect(search).toContain('font-size:var(--fs-13)');
+    expect(search).toContain('padding:0 8px 0 28px');
+    expect(search).toMatch(/background-image:url\("data:image\/svg\+xml,[^"]*stroke='%23909193'/);
+    expect(search).toContain('background-position:8px');
+    expect(search).toContain('background-size:14px 14px');
   });
 });
 

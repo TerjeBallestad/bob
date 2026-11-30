@@ -51,6 +51,8 @@ Input takes every attribute of `<input>`: `value` and `onChange` for a controlle
 
 - **Focus:** Bob's focus ring, 1px in the accent, on the border (offset -1px), as Linear's
   fields. A focused field shows one line. Other controls keep the ring 2px outside (DD-041).
+- **Error:** set `aria-invalid="true"`. The border turns `danger`. On focus the ring stays 2px
+  outside, so the red border still shows.
 - **Disabled:** the native attribute, at half opacity, as Button and Select. The field leaves the
   tab order.
 
@@ -62,6 +64,7 @@ Input takes every attribute of `<input>`: `value` and `onChange` for a controlle
 
 - The field needs a name. A `<label>` linked by `htmlFor` and `id`, or an `aria-label`.
 
-- Focus shows Bob's focus ring (1px, in the accent), on the field's border.
+- Focus shows Bob's focus ring (1px, in the accent), on the field's border, or 2px outside it when
+  the field has an error.
 - Error state: set `aria-invalid="true"`. The border turns `danger`, and a screen reader says the
   field is invalid. Put the message in text next to it.

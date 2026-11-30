@@ -33,12 +33,11 @@ with no code edit, as listed under each part. Makron and pm-board see it when th
 
 - The focus ring of Input, Textarea, SearchInput and the Select trigger sits on the field's
   border (offset -1px), so a focused field shows one line. This amends DD-039 for fields only:
-  every other control keeps the ring 2px outside.
+  every other control keeps the ring 2px outside. A field with an error keeps the ring 2px outside, so its
+  red border still shows.
 - A disabled Input, Textarea or SearchInput is at 50% opacity, as Button and Select.
-- SearchInput's text is 13px, not 12px, after a 14px search glyph. The `<input>` now sits in a
-  `<span class="search-field">` that holds the glyph (`search-icon`). `className`, `style` and
-  every other prop stay on the `<input>`. In a flex row the span is the flex item, so a layout
-  utility such as `ml-auto` on the field moves to a wrapper of the app's own.
+- SearchInput's text is 13px, not 12px, after a 14px search glyph in the meta grey. The glyph is
+  a background image of `.search`, so SearchInput renders the same `<input>` as in 2.0.
 
 ### Card and ListRow
 

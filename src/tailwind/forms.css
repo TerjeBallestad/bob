@@ -33,6 +33,10 @@
   &:focus-visible {
     outline-offset: calc(-1 * var(--focus-ring-width));
   }
+  /* With an error, the ring stays 2px outside, so the red border still shows. */
+  &[aria-invalid='true']:focus-visible {
+    outline-offset: var(--focus-ring-offset);
+  }
   /* Disabled: half opacity, as Button and Select (DD-041). */
   &:disabled {
     opacity: 0.5;
@@ -40,31 +44,19 @@
   }
 }
 
-/* SearchInput: a live input (search, search-expand) in a box (search-field) that holds the search
-   glyph, or a button with a key hint (search-kbd). The field's text is 13px and starts after a
-   14px glyph, 8px in from the border (DD-041). */
-@utility search-field {
-  position: relative;
-  display: block;
-  &:has(> .search:disabled) > .search-icon {
-    opacity: 0.5;
-  }
-}
-@utility search-icon {
-  position: absolute;
-  top: 50%;
-  left: 9px;
-  width: 14px;
-  height: 14px;
-  transform: translateY(-50%);
-  color: var(--text-muted);
-  pointer-events: none;
-}
+/* SearchInput: a live input (search, search-expand), or a button with a key hint (search-kbd).
+   The field's text is 13px and starts after a 14px search glyph, 8px in from the border, drawn as
+   a background image in the meta grey (gray-8) (DD-041). The glyph is a placeholder until the icon
+   set pass (SB-028). Disabled fades it with the field. */
 @utility search {
   width: 100%;
   height: var(--control-sm);
   padding: 0 8px 0 28px;
-  background: var(--bg-input);
+  background-color: var(--bg-input);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23909193' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='4.5'/%3E%3Cpath d='M10.5 10.5 14 14'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 8px center;
+  background-size: 14px 14px;
   border: 1px solid var(--border-input);
   border-radius: var(--radius-btn);
   color: var(--text-primary);
@@ -79,6 +71,10 @@
      controls keep it 2px outside. */
   &:focus-visible {
     outline-offset: calc(-1 * var(--focus-ring-width));
+  }
+  /* With an error, the ring stays 2px outside, so the red border still shows. */
+  &[aria-invalid='true']:focus-visible {
+    outline-offset: var(--focus-ring-offset);
   }
   /* Disabled: half opacity, as Button and Select (DD-041). */
   &:disabled {
@@ -155,6 +151,10 @@
      controls keep it 2px outside. */
   &:focus-visible {
     outline-offset: calc(-1 * var(--focus-ring-width));
+  }
+  /* With an error, the ring stays 2px outside, so the red border still shows. */
+  &[aria-invalid='true']:focus-visible {
+    outline-offset: var(--focus-ring-offset);
   }
   /* Error: an app sets aria-invalid, which also tells a screen reader. */
   &[aria-invalid='true'] {
@@ -300,6 +300,10 @@
      controls keep it 2px outside. */
   &:focus-visible {
     outline-offset: calc(-1 * var(--focus-ring-width));
+  }
+  /* With an error, the ring stays 2px outside, so the red border still shows. */
+  &[aria-invalid='true']:focus-visible {
+    outline-offset: var(--focus-ring-offset);
   }
   /* Disabled: half opacity, as Button and Select (DD-041). */
   &:disabled {

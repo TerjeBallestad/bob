@@ -328,7 +328,8 @@ Carries the reset, `body` defaults, the link and scrollbar styling, the one focu
 reduced motion. On keyboard focus (`:focus-visible`) every control gets a `--focus-ring-width`
 (1px) ring in `--outline-focus`, `--focus-ring-offset` (2px) outside it. A field (Input,
 Textarea, SearchInput, the Select trigger) draws the ring on its border instead, offset -1px, so it
-shows one line (DD-041). SegToggle draws it inside, because it clips. Under `prefers-reduced-motion: reduce`, every transition takes 0s.
+shows one line (DD-041). A field with an error (`aria-invalid="true"`) keeps the ring 2px outside,
+so its red border still shows. SegToggle draws it inside, because it clips. Under `prefers-reduced-motion: reduce`, every transition takes 0s.
 
 ## Animations: `tailwind/theme.css`
 

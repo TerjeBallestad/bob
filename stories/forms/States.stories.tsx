@@ -4,17 +4,17 @@ import { StateGrid, cells } from '../shared/StateGrid';
 
 // Each field in each state, in one screenshot. Focus is forced with
 // storybook-addon-pseudo-states; error is aria-invalid="true". Focus sits on the border and
-// disabled is half opacity (DD-041).
+// disabled is half opacity (DD-041). A field with an error keeps the ring 2px outside, so its red
+// border still shows.
 export default { title: 'Forms/States', tags: ['!autodocs'] } satisfies Meta;
 
 const FIELDS = ['input', 'select', 'textarea', 'search'] as const;
 
-const FOCUSED = [...cells(['input', 'select', 'textarea'], 'focus'), '#search-focus .search'];
+const FOCUSED = [...cells(FIELDS, 'focus'), ...cells(FIELDS, 'error-focus')];
 
 // The grid is a test fixture, so the code block shows the states as an app writes them.
 export const Fields: StoryObj = {
   parameters: {
-    // SearchInput's field sits in a box with its glyph, so its cell forces focus on the input.
     pseudo: { focus: FOCUSED, focusVisible: FOCUSED },
     docs: {
       source: {
@@ -26,11 +26,11 @@ export const Fields: StoryObj = {
   },
   render: () => (
     <StateGrid
-      states={['rest', 'focus', 'error', 'disabled']}
+      states={['rest', 'focus', 'error', 'error-focus', 'disabled']}
       rows={FIELDS}
-      width={150}
+      width={120}
       cell={(f, s) => {
-        const p = { 'aria-label': `${f} ${s}`, 'aria-invalid': s === 'error' || undefined, disabled: s === 'disabled' };
+        const p = { 'aria-label': `${f} ${s}`, 'aria-invalid': s.startsWith('error') || undefined, disabled: s === 'disabled' };
         if (f === 'input') return <Input {...p} placeholder="Project name" />;
         if (f === 'select')
           return (

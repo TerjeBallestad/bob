@@ -183,7 +183,7 @@ test.describe('Select', () => {
 
   test('aria-invalid on the trigger shows the error border', async ({ page }) => {
     await openStory(page, 'forms-states--fields');
-    const invalid = page.getByRole('combobox', { name: 'select error' });
+    const invalid = page.getByRole('combobox', { name: 'select error', exact: true });
     await expect(invalid).toHaveAttribute('aria-invalid', 'true');
     await expect(invalid).toHaveCSS('border-top-color', 'rgb(229, 72, 77)');
   });
@@ -436,6 +436,19 @@ test.describe('focus ring', () => {
       if (story !== 'core-segtoggle--default') await expect(el).toHaveCSS('outline-offset', '2px');
     });
   }
+  // A field with an error keeps the ring 2px outside, so its red border still shows.
+  for (const field of ['input', 'select', 'textarea', 'search']) {
+    test(`forms-states--fields: a ${field} with an error keeps its red border and the ring 2px outside`, async ({ page }) => {
+      await openStory(page, 'forms-states--fields');
+      const target = page.getByLabel(`${field} error`, { exact: true });
+      for (let i = 0; i < 40 && !(await target.evaluate((e) => e === document.activeElement)); i++) await page.keyboard.press('Tab');
+      await expect(target).toBeFocused();
+      await expect(target).toHaveCSS('outline-style', 'solid');
+      await expect(target).toHaveCSS('outline-offset', '2px');
+      await expect(target).toHaveCSS('border-top-color', 'rgb(229, 72, 77)');
+    });
+  }
+
   // A field's ring sits on its border, offset -1px (DD-041): one line round the field.
   for (const story of ['forms-input--default', 'forms-textarea--default', 'forms-searchinput--live', 'forms-select--default']) {
     test(`${story}: a field's ring sits on its border (DD-041)`, async ({ page }) => {
