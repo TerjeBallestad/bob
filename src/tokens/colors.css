@@ -19,6 +19,9 @@
   --gray-10: #cacbce;
   --gray-11: #e6e7ea;
   --white: #ffffff;
+  /* ivory: Notion's warm white, for a translucent line that reads on every surface. */
+  --ivory-1: #fffff3;
+  --ivory-1-a8: rgba(255, 255, 243, 0.08);
   --black-a12: rgba(0, 0, 0, 0.12);
   --black-a40: rgba(0, 0, 0, 0.4);
   --black-a50: rgba(0, 0, 0, 0.5);
@@ -85,6 +88,7 @@
   --bg-modal: var(--gray-4);
   --bg-toast: var(--gray-4);
   --bg-fill: var(--gray-5); /* Kbd, progress track, neutral Avatar */
+  --bg-fill-hover: var(--gray-6); /* a filled control under the pointer, on a floating surface */
   --bg-selected: var(--indigo-9-a18); /* a selected item: the accent tints its fill */
   --bg-accent: var(--indigo-9);
   --bg-accent-strong: var(--indigo-8);
@@ -103,7 +107,8 @@
   --bg-scrim: var(--black-a55); /* modal backdrop */
 
   /* Borders: border-<key>. A card has no border: its edge is --shadow-card (DD-039). */
-  --border-subtle: var(--gray-3); /* a hairline */
+  --border-subtle: var(--ivory-1-a8); /* a hairline: translucent, so it reads on every level */
+  --border-translucent: var(--ivory-1-a8); /* the floating detail panel's edge (DD-039) */
   --border-input: var(--gray-5); /* inputs and outlined buttons: a visible 1px border */
   --border-strong: var(--gray-6); /* floating surfaces: a little lighter than the surface */
   --border-focus: var(--indigo-9);

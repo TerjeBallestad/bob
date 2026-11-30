@@ -49,6 +49,39 @@ export const TextButton: StoryObj = {
   ),
 };
 
+// Secondary and ghost Buttons on each surface level (DD-039). Each surface sets the hover and
+// raised fills its controls read (surface-app, surface-panel, surface-card, surface-floating), so
+// a button lifts one level above whatever it sits on.
+const SURFACES = ['app', 'panel', 'card', 'floating'] as const;
+const SURFACE_CLASS: Record<string, string> = {
+  app: 'surface-app',
+  panel: 'surface-panel rounded-xl',
+  card: 'surface-card rounded-sm shadow-card',
+  floating: 'surface-floating rounded-xl border border-strong shadow-floating',
+};
+export const ButtonsOnSurfaces: StoryObj = {
+  name: 'Buttons on surfaces',
+  parameters: {
+    pseudo: { hover: SURFACES.map((r) => `#${r}-hover .btn`) },
+    docs: { source: { code: '<div className="surface-card rounded-sm shadow-card">\n  <Button variant="secondary">Cancel</Button>\n  <Button variant="ghost">Edit</Button>\n</div>' } },
+  },
+  render: () => (
+    <div className="surface-app p-4">
+      <StateGrid
+        states={['rest', 'hover']}
+        rows={SURFACES}
+        width={240}
+        cell={(r) => (
+          <div className={`flex gap-2 p-4 ${SURFACE_CLASS[r]}`}>
+            <Button variant="secondary" size="sm">Cancel</Button>
+            <Button variant="ghost" size="sm">Edit</Button>
+          </div>
+        )}
+      />
+    </div>
+  ),
+};
+
 export const SegToggleFocus: StoryObj = {
   name: 'SegToggle focus',
   parameters: { pseudo: { focusVisible: ['#seg-focus button:first-child', '#seg-focus-active button:nth-child(2)'] } },

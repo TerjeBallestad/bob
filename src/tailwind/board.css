@@ -13,8 +13,9 @@
   min-width: 0;
   background: transparent;
   font-family: var(--sans);
+  /* Rows sit on the panel: with no surface set, the panel's hover fill. */
   &:hover {
-    background: var(--bg-panel-hover);
+    background: var(--surface-hover, var(--bg-panel-hover));
   }
 }
 @utility list-row-done {
@@ -118,6 +119,9 @@
    at once, and fades back in --dur. --animate-live is a theme key in src/tailwind/theme.css. */
 @utility ticket-card {
   background: var(--bg-card);
+  --surface-hover: var(--bg-card-hover);
+  --surface-raised: var(--bg-floating);
+  --surface-raised-hover: var(--bg-floating-hover);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-card);
   padding: 12px;

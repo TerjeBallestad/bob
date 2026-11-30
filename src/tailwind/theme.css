@@ -27,6 +27,8 @@
   --color-gray-10: var(--gray-10);
   --color-gray-11: var(--gray-11);
   --color-white: var(--white);
+  --color-ivory-1: var(--ivory-1);
+  --color-ivory-1-a8: var(--ivory-1-a8);
   --color-black-a12: var(--black-a12);
   --color-black-a40: var(--black-a40);
   --color-black-a50: var(--black-a50);
@@ -75,6 +77,7 @@
   --background-color-modal: var(--bg-modal);
   --background-color-toast: var(--bg-toast);
   --background-color-fill: var(--bg-fill);
+  --background-color-fill-hover: var(--bg-fill-hover);
   --background-color-selected: var(--bg-selected);
   --background-color-accent: var(--bg-accent);
   --background-color-accent-strong: var(--bg-accent-strong);
@@ -93,6 +96,7 @@
   --background-color-scrim: var(--bg-scrim);
 
   --border-color-subtle: var(--border-subtle);
+  --border-color-translucent: var(--border-translucent);
   --border-color-input: var(--border-input);
   --border-color-strong: var(--border-strong);
   --border-color-focus: var(--border-focus);

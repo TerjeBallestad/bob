@@ -15,7 +15,7 @@ export function parseDecls(css: string): Decl[] {
 
 /** A scale step: `--gray-12`, `--indigo-9`, an alpha step `--red-9-a40` or `--black-a50`, or `--white`. */
 export const STEP = /^--([a-z]+)(?:-(\d+))?(?:-a(\d+))?$/;
-export const SCALES = ['gray', 'indigo', 'blue', 'green', 'orange', 'purple', 'yellow', 'red', 'gold', 'white', 'black'];
+export const SCALES = ['gray', 'ivory', 'indigo', 'blue', 'green', 'orange', 'purple', 'yellow', 'red', 'gold', 'white', 'black'];
 
 export type Step = { name: string; scale: string; step?: number; alpha?: number; value: string };
 
@@ -158,6 +158,7 @@ export const SURFACES = [
   '--bg-panel-hover',
   '--bg-card-hover',
   '--bg-floating-hover',
+  '--bg-fill',
   '--bg-sunken',
   '--bg-sidebar',
   '--bg-rail',
@@ -167,9 +168,11 @@ export const SURFACES = [
   '--bg-modal',
   '--bg-toast',
 ];
-/** The one surface that carries no meta text: a hover inside a floating surface shows primary
- * or secondary text only. */
-export const NO_META = ['--bg-floating-hover'];
+/** Surfaces that carry no meta text. A hover inside a floating surface shows primary or secondary
+ * text only. A fill (Kbd, neutral Chip, the SearchInput key hint, a secondary Button in a floating
+ * surface) carries secondary text. --bg-fill-hover is no text surface: under the pointer the text
+ * is primary (PAIRS). */
+export const NO_META = ['--bg-floating-hover', '--bg-fill'];
 
 /** Colour pairs the components use: text colour, background, and what renders it. */
 export const PAIRS: { fg: string; bg: string; tint?: string; use: string }[] = [
@@ -181,6 +184,9 @@ export const PAIRS: { fg: string; bg: string; tint?: string; use: string }[] = [
   { fg: '--text-secondary', bg: '--bg-input', use: 'Button secondary' },
   { fg: '--text-danger-soft', bg: '--bg-card', tint: '--bg-danger-tint', use: 'Button danger-tint' },
   { fg: '--text-secondary', bg: '--bg-fill', use: 'Chip neutral, Kbd' },
+  { fg: '--text-secondary', bg: '--bg-fill', use: 'SearchInput key hint' },
+  { fg: '--text-secondary', bg: '--bg-floating-hover', use: 'Button secondary in a floating surface' },
+  { fg: '--text-primary', bg: '--bg-fill-hover', use: 'Button secondary hover in a floating surface' },
   { fg: '--text-accent-strong', bg: '--bg-card', tint: '--bg-accent-tint', use: 'Chip accent' },
   { fg: '--text-blue', bg: '--bg-card', tint: '--bg-blue-tint', use: 'Chip blue' },
   { fg: '--text-green', bg: '--bg-card', tint: '--bg-green-tint', use: 'Chip green' },
@@ -215,12 +221,12 @@ export const ROLE_GROUPS: { title: string; roles: string[] }[] = [
     title: 'Backgrounds',
     roles: [
       '--bg-sunken', '--bg-sidebar', '--bg-rail', '--bg-overlay', '--bg-card-dim', '--bg-input', '--bg-modal', '--bg-toast',
-      '--bg-fill', '--bg-accent', '--bg-accent-strong', '--bg-green', '--bg-danger',
+      '--bg-fill', '--bg-fill-hover', '--bg-accent', '--bg-accent-strong', '--bg-green', '--bg-danger',
     ],
   },
   {
     title: 'Borders',
-    roles: ['--border-subtle', '--border-input', '--border-strong', '--border-focus', '--border-invalid', '--border-danger'],
+    roles: ['--border-subtle', '--border-translucent', '--border-input', '--border-strong', '--border-focus', '--border-invalid', '--border-danger'],
   },
   {
     title: 'Text',

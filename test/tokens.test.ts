@@ -116,7 +116,7 @@ describe('contrast', () => {
 
   it('text-muted, the meta grey, passes AA on every surface it sits on (DD-039)', () => {
     for (const bg of SURFACES.filter((b) => !NO_META.includes(b))) expect(failsAA('--text-muted', bg), `--text-muted on ${bg}`).toBe(false);
-    expect(NO_META).toEqual(['--bg-floating-hover']);
+    expect(NO_META).toEqual(['--bg-floating-hover', '--bg-fill']);
   });
 
   it('text-faint fails AA on every surface: it is for placeholders and disabled text only', () => {

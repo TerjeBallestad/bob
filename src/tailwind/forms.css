@@ -24,9 +24,6 @@
   font-size: var(--fs-13);
   padding: 0 12px;
   font-family: var(--sans);
-  &:focus {
-    border-color: var(--border-focus);
-  }
   /* Error: an app sets aria-invalid, which also tells a screen reader. */
   &[aria-invalid='true'] {
     border-color: var(--border-invalid);
@@ -45,9 +42,6 @@
   font-size: var(--fs-12);
   transition: width var(--dur) var(--ease);
   font-family: var(--sans);
-  &:focus {
-    border-color: var(--border-focus);
-  }
   /* Error: an app sets aria-invalid, which also tells a screen reader. */
   &[aria-invalid='true'] {
     border-color: var(--border-invalid);
@@ -59,14 +53,15 @@
     width: 210px;
   }
 }
-/* Hover changes the fill, not the border (DD-039). */
+/* A filled button that looks like a field. Hover changes the fill, not the border (DD-039): it
+   reads the surface variables, as a secondary Button does (core.css). */
 @utility search-kbd {
   display: flex;
   align-items: center;
   gap: 8px;
   height: var(--control-sm);
   padding: 0 8px;
-  background: var(--bg-input);
+  background: var(--surface-raised, var(--bg-input));
   border: 1px solid var(--border-input);
   border-radius: var(--radius-btn);
   color: var(--text-muted);
@@ -76,14 +71,16 @@
   font-family: var(--sans);
   cursor: pointer;
   &:hover {
-    background: var(--bg-panel-hover);
-    color: var(--text-secondary);
+    background: var(--surface-raised-hover, var(--bg-card));
+    color: var(--text-primary);
   }
 }
 @utility search-kbd-hint {
   margin-left: auto;
   font-family: var(--mono);
   font-size: var(--fs-11);
+  /* Secondary text, as on Kbd: the meta grey is 3.9:1 on the fill. */
+  color: var(--text-secondary);
   background: var(--bg-fill);
   padding: 2px 4px;
   border-radius: var(--radius-kbd);
@@ -111,7 +108,7 @@
   text-align: left;
   white-space: nowrap;
   cursor: pointer;
-  &:focus,
+  /* Open, the trigger keeps an accent border. Keyboard focus is the one ring (base.css). */
   &[data-popup-open] {
     border-color: var(--border-focus);
   }
@@ -147,6 +144,9 @@
   box-sizing: border-box;
   min-width: var(--anchor-width);
   background: var(--bg-modal);
+  --surface-hover: var(--bg-floating-hover);
+  --surface-raised: var(--bg-floating-hover);
+  --surface-raised-hover: var(--bg-fill-hover);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-floating);
@@ -248,9 +248,6 @@
   resize: vertical;
   line-height: 1.5;
   font-family: var(--sans);
-  &:focus {
-    border-color: var(--border-focus);
-  }
   /* Error: an app sets aria-invalid, which also tells a screen reader. */
   &[aria-invalid='true'] {
     border-color: var(--border-invalid);
