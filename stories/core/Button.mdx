@@ -65,10 +65,9 @@ button that submits a form says `type="submit"`.
 | `danger-tint` | A quiet destructive action inside a row, such as a running timer's stop. |
 | `text` | An action that reads as text: "stop" in a top bar, "sign out", a row's delete `×`. |
 
-`sm` is for toolbars, rows and dense forms. `md` is the default. `xs` is for a button inside a
-dense row: a 10.5px label, 1px by 6px around it (the padding of a mono chip), the Kbd radius.
-It is about 16px high, under the 24px target size of WCAG 2.2 (2.5.8); the design pass decides
-whether rows that use it need more room around it.
+The sizes are the control heights (DD-039): `md` 32px, the default; `sm` 28px, for toolbars,
+rows and dense forms; `xs` 24px, for a button inside a dense row. 24px is the target size of
+WCAG 2.2 (2.5.8), so no Button is smaller.
 
 ```tsx
 <Button variant="danger-tint" size="xs" className="font-mono">stop</Button>
@@ -83,7 +82,7 @@ whether rows that use it need more room around it.
 
 ```tsx
 <Button variant="text" className="text-caption text-muted hover:text-primary">sign out</Button>
-<Button variant="text" aria-label="Delete entry" className="text-base text-faint hover:text-danger">×</Button>
+<Button variant="text" aria-label="Delete entry" className="text-base text-muted hover:text-danger-soft">×</Button>
 ```
 
 - It has no hover style of its own. Give it one with a class, as above.

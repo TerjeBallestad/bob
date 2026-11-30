@@ -17,10 +17,10 @@ export default {
     blocked: { control: 'text', description: 'The id of the record that blocks this one, in orange in the foot.' },
     progress: { control: 'object', description: '`{ done, total }`: a bar and a count in the foot, for plans.' },
     live: { control: 'boolean', description: 'A pulsing green dot: an agent works on it now.' },
-    emphasis: { control: 'inline-radio', options: [undefined, 'sdd', 'plan'], description: 'An indigo glow (sdd) or a green border (plan), for the records a board is built around.' },
+    emphasis: { control: 'inline-radio', options: [undefined, 'sdd', 'plan'], description: 'Kept for 1.x callers. Since 2.0 it changes nothing: a card has no border (DD-039).' },
     label: { control: 'object', description: 'A type label for a record with no kind, for example MAP or PLAN. A kind wins over it.' },
     note: { control: 'text', description: 'Small grey text in the foot: "3 comments", "4 linked".' },
-    idColor: { control: 'text', description: 'The id\'s colour when the card has no kind.' },
+    idColor: { control: 'text', description: 'The id\'s colour. Ids are grey: the default is `var(--text-muted)`.' },
     onClick: { description: 'Called on a click anywhere on the card.' },
     style: { control: false, description: 'Inline styles, merged last.' },
   },
@@ -44,8 +44,8 @@ export const States: StoryObj = {
       <TicketCard id="SB-043" kind="task" title="A task ticket" age="4d" />
       <TicketCard id="SB-044" kind="gap" title="A gap ticket" age="5d" />
       <TicketCard id="SB-050" title="Critical and blocked" priority="critical" blocked="SB-049" />
-      <TicketCard id="PLAN-001" title="A plan with progress" progress={{ done: 3, total: 7 }} live emphasis="plan" />
-      <TicketCard id="SDD-004" title="An SDD" emphasis="sdd" />
+      <TicketCard id="PLAN-001" title="A plan with progress" progress={{ done: 3, total: 7 }} live />
+      <TicketCard id="SDD-004" title="An SDD" />
     </div>
   ),
 };
@@ -54,8 +54,8 @@ export const LabelsAndNotes: StoryObj = {
   name: 'Labels and notes',
   render: () => (
     <div className="grid w-70 gap-2">
-      <TicketCard id="SDD-005" idColor="#7b83eb" label={{ text: 'map', color: '#7b83eb' }} title="A map with a label and a note" emphasis="sdd" note="4 linked" age="2d" />
-      <TicketCard id="PLAN-002" idColor="#46c288" label={{ text: 'plan', color: '#46c288' }} title="A plan with a note and progress" emphasis="plan" note="1 comment" progress={{ done: 1, total: 4 }} />
+      <TicketCard id="SDD-005" label={{ text: 'map' }} title="A map with a label and a note" note="4 linked" age="2d" />
+      <TicketCard id="PLAN-002" label={{ text: 'plan' }} title="A plan with a note and progress" note="1 comment" progress={{ done: 1, total: 4 }} />
       <TicketCard id="SB-051" kind="task" title="A kind wins over a label" label={{ text: 'ignored' }} note="3 comments" />
       <TicketCard id="SB-052" kind="grill" title="Blocked, with a note" blocked="SB-049" note="1 comment" />
     </div>

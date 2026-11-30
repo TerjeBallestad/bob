@@ -10,7 +10,7 @@ export default {
       options: ['dashed', 'outline', 'staged', 'live', 'solid'],
       description: 'dashed: inbox or unset. outline: in progress. staged: staged. solid: done. live: an agent works on it now (pulses).',
     },
-    color: { control: 'text', description: 'The dot\'s colour, a role such as `var(--bg-green)`. `dashed` ignores it and uses `--gray-23`.' },
+    color: { control: 'text', description: 'The dot\'s colour, a role such as `var(--bg-green)`. `dashed` ignores it and uses `--text-muted`.' },
     size: { control: 'number', description: 'Diameter in px.' },
     square: { control: 'boolean', description: 'A rounded square instead of a circle.' },
     className: { control: false, description: "Classes for the dot, after Bob's: `className=\"self-center\"`." },

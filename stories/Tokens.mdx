@@ -6,16 +6,17 @@ import * as TokenStories from './tokens.stories';
 # Tokens
 
 Bob's look lives in CSS custom properties on `:root`, in `src/tokens/*.css`. One dark theme.
-The values come from the source dashboard, exact. Everything on this page is computed from those
-files, so it cannot drift from them. TOKENS.md in the package says the same in text.
+Bob 2.0 sets the values from DD-039, the design principles of the TASK-035 design pass.
+Everything on this page is computed from those files, so it cannot drift from them. TOKENS.md in
+the package says the same in text.
 
 ## Colour: scales, then roles
 
 Colour has two layers.
 
-- A **scale** holds the values. Each step is a token: `--gray-12`, `--indigo-9`. An alpha step is a
+- A **scale** holds the values. Each step is a token: `--gray-3`, `--indigo-9`. An alpha step is a
   solid step at an opacity: `--indigo-9-a10` is indigo 9 at 10%.
-- A **role** says what a colour is for and points at a step: `--bg-card` is `--gray-8`. Each role
+- A **role** says what a colour is for and points at a step: `--bg-card` is `--gray-3`. Each role
   is one token, named like its Tailwind class (`bg-card`), and is for one property: a background,
   a border or a text colour. Components use roles, never steps.
 
@@ -23,9 +24,9 @@ A colour literal appears only in a scale step. The token test fails on any other
 
 <Story of={TokenStories.Gray} />
 
-Gray holds every neutral Bob uses, 26 steps. Some steps differ by one level in one channel, for
-example gray 6 and gray 7. They stay apart for now so that no pixel moves; the design pass merges
-them into a 12-step ramp.
+Gray holds every neutral Bob uses, 11 steps, near-neutral at hue 275. Steps 1 to 4 are
+the four surface levels: frame, panel, card and floating, 4 L* apart. Each level has one hover
+fill, the next level up; the hover on a floating surface is step 5.
 
 <Story of={TokenStories.Hues} />
 
@@ -40,26 +41,24 @@ before the ratio is taken.
 
 <Story of={TokenStories.ContrastTextOnSurfaces} />
 
-`--text-muted` (placeholders, section labels) and `--text-faint` (timestamps, ages) fail AA everywhere. They
-are kept as they are until the design pass, which decides each use: lift the colour, or accept the
-text as decorative.
+`--text-muted`, the meta grey, passes AA on every surface it sits on: 4.6:1 on a floating surface
+to 6.1:1 on the frame. A hover inside a floating surface shows primary or secondary text only.
+`--text-faint` fails AA everywhere, so it is for placeholders and disabled text only.
 
 <Story of={TokenStories.ContrastPairsInUse} />
 
-White on `--bg-danger` (Button danger, 3.9:1) and `--text-danger` on `--bg-danger-tint` (Chip danger, 4.1:1)
-fail AA.
+White on `--bg-danger` (Button danger, 3.9:1) fails AA. Every other pair in use passes.
 
 ## Type
 
 <Story of={TokenStories.Type} />
 
 In a Tailwind app Bob's type is a set of text styles (DD-038). One class sets the font size, the
-line height, and where the style needs them the letter spacing and the weight: `text-label`, not
-`text-tiny font-semibold tracking-label`. The ramp names (`text-micro` to `text-display`) are each
-size's plain style; `text-id`, `text-label`, `text-note`, `text-figure`, `text-subhead`, `text-item` and `text-heading` are
-second styles at a size, named by role. An app adds no `leading-*`, `tracking-*` or font weight
-next to a style. A style cannot set case or family, so a label adds `uppercase` and an id adds
-`font-mono`. `text-base` is Bob's 13px, not Tailwind's 1rem.
+line height, and where the style needs them the letter spacing and the weight. A style is a role,
+as a colour role is: several styles share a size on the ramp (DD-039), 11, 12, 13, 15, 18, 20
+and 24px. Meta styles are 450, rows and labels 500, headings 600, and nothing is 700. An app adds
+no `leading-*`, `tracking-*` or font weight next to a style. Labels are sentence case, and an id
+adds `font-mono`. `text-base` is Bob's 13px, not Tailwind's 1rem.
 
 <Story of={TokenStories.TypeClasses} />
 
@@ -67,5 +66,7 @@ next to a style. A style cannot set case or family, so a label adds `uppercase` 
 
 <Story of={TokenStories.RadiusShadowSpace} />
 
-Structure: `--sidebar-w` 226px, `--rail-w` 290px, `--topbar-h` 48px. Motion: `--dur-fast` .1s,
-`--dur` .12s, `--dur-slow` .18s, all `--ease`.
+Structure: `--sidebar-w` 226px, `--rail-w` 290px, `--topbar-h` 44px, `--panel-inset` 8px,
+`--column-w` 272px, `--column-gap` 12px. Sizes: `--row-h` 33px, `--nav-h` 28px, controls
+`--control-xs` 24px, `--control-sm` 28px, `--control-md` 32px. Motion: `--dur-fast` .12s,
+`--dur` .15s, `--dur-slow` .18s, all `--ease`.

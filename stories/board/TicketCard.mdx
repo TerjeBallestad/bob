@@ -30,8 +30,7 @@ import { Lede, Facts, DoDont, Do, Dont, Gap } from '../docs/blocks';
 <DoDont>
 <Do>
 
-- Set `kind` for tickets; it colours the id and names the kind.
-- Use `emphasis` for the few records a board is built around: an SDD, a plan.
+- Set `kind` for tickets; it names the kind in grey next to the id.
 - Leave `priority` out for normal priority. Only high and critical earn the space.
 
 </Do>
@@ -49,17 +48,17 @@ import { Lede, Facts, DoDont, Do, Dont, Gap } from '../docs/blocks';
 
 | Prop | What changes |
 | --- | --- |
-| `kind` | The id and kind label take the kind's colour: research blue, probe purple, grill orange, task green, gap yellow. Grill and probe also tint the border. |
-| `priority` | `critical` in red, any other value in orange, in the head. |
+| `kind` | The kind's name, in grey, after the id. Since 2.0 the card shows no kind colour (DD-039): a kind's colour comes back as a small mark with SB-027. |
+| `priority` | `critical` in red, any other value in grey, in the head. |
 | `blocked` | The blocking id in orange on an orange tint, in the foot. |
 | `progress` | A bar and a count, `3/7`, in the foot. |
 | `live` | A pulsing green dot before the id. |
-| `emphasis` | `sdd`: indigo border and glow. `plan`: green border. |
+| `emphasis` | Nothing since 2.0. A card has no border, and colour names only a kind or a state (DD-039). |
 
 <Canvas of={Stories.LabelsAndNotes} />
 
-A record with no kind (a map, a plan) takes a `label` and an `idColor`. `note` puts small grey
-text in the foot.
+A record with no kind (a map, a plan) takes a `label`. `note` puts small grey text in the foot.
+The id is grey; `idColor` overrides it.
 
 ## Accessibility
 

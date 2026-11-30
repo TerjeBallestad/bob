@@ -4,16 +4,14 @@ import { Kbd } from '../../src';
 // Small building blocks for the docs pages. They use Bob's tokens, so the pages look like Bob.
 
 const label: React.CSSProperties = {
-  fontSize: 'var(--fs-tiny)',
-  fontWeight: 600,
-  letterSpacing: 'var(--ls-label)',
-  textTransform: 'uppercase',
+  fontSize: 'var(--fs-12)',
+  fontWeight: 500,
   color: 'var(--text-muted)',
 };
 
 /** The sentence under a page title: what the component is for. */
 export function Lede({ children }: { children: React.ReactNode }) {
-  return <p style={{ fontSize: 16, lineHeight: 1.55, color: 'var(--text-secondary)', margin: '4px 0 24px', maxWidth: 640 }}>{children}</p>;
+  return <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--text-secondary)', margin: '4px 0 24px', maxWidth: 640 }}>{children}</p>;
 }
 
 /** Facts about a component in one strip: how to import it, what it renders, its classes. */
@@ -88,7 +86,7 @@ export function Keys({ rows }: { rows: [string, React.ReactNode][] }) {
             gap: 16,
             alignItems: 'center',
             padding: '9px 16px',
-            fontSize: 13.5,
+            fontSize: 13,
             color: 'var(--text-secondary)',
             borderTop: i ? '1px solid var(--border-subtle)' : undefined,
             background: 'var(--bg-card)',
