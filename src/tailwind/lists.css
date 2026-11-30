@@ -126,7 +126,8 @@
   }
 }
 /* NavRow's icon: 16px, 6px from the label (DD-042). A row with an icon has a 6px gap; a row
-   with only a dot keeps 8px. The icon takes the label's colour. */
+   with only a dot keeps 8px. The icon takes the label's colour, and the active row keeps the
+   outline icon. */
 @utility nav-row-icon {
   display: inline-flex;
   flex-shrink: 0;
@@ -135,19 +136,6 @@
   & > svg {
     width: 100%;
     height: 100%;
-  }
-}
-/* The active row's icon fill (DD-042): solid, or a 30% tint. A row at rest shows the outline. The
-   level is here, so the default and the tint are one change. */
-@utility nav-row-icon-solid {
-  &:where(.nav-row-active > *) > svg {
-    fill: currentColor;
-  }
-}
-@utility nav-row-icon-tint {
-  &:where(.nav-row-active > *) > svg {
-    fill: currentColor;
-    fill-opacity: 0.3;
   }
 }
 @utility nav-row-label {

@@ -331,7 +331,7 @@ colour is `currentColor`.
 | Use | Size | Line | Colour |
 | --- | --- | --- | --- |
 | Button, IconButton, fields (Icon `sm`) | 14px | stroke 2 on Lucide's 24px grid | the label's colour |
-| NavRow (Icon `md`) | 16px, 6px from the label | stroke 2 | the label's colour; the active row fills it, a 30% tint by default |
+| NavRow (Icon `md`) | 16px, 6px from the label | stroke 2 | the label's colour; the active row keeps the outline |
 | StatusDot shapes | 14px on a 14px grid | a 1.5px ring of radius 6, a pie of radius 4 | `--text-muted`; done `--text-accent`; live `--bg-green` |
 
 Each status shape colour is 3:1 or more on every surface level, its hover fill and the selection

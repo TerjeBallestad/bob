@@ -57,21 +57,7 @@ import { Inbox } from 'lucide-react';
 <NavRow label="Inbox" icon={Inbox} count={12} active={view === 'inbox'} onClick={goToInbox} />
 ```
 
-The active row fills its icon (DD-042) with `iconFill`: `solid` in the label's colour, `tint` at
-30% of it, or `none`, the outline. The default is `tint` for now: Terje has not ruled on the
-solid active icon. Lucide draws lines, so a fill fills only closed shapes, and Bob cannot tell
-an open path from a closed one. Pass `iconFill="none"` for an icon drawn with open lines, such as
-Activity or ChartColumn: filled, they draw slivers.
-
-```tsx
-<NavRow label="Activity" icon={Activity} iconFill="none" active />
-```
-
-<Canvas of={Stories.SolidPmBoard} />
-
-<Canvas of={Stories.SolidMakron} />
-
-<Gap>Which fill to use is open. Solid: Decisions, Glossary and Today read; Plans has no closed shape and does not change; Inbox, Tickets, Documents, Archive, This week, Invoice, Review and Settings lose their inner lines and read as blobs. The tint keeps the inner lines on every icon. Reports and Activity draw wrong with either fill: the chart's axis closes into a triangle and the pulse line fills into slivers, so they take none. Terje picks the rule.</Gap>
+The active row keeps the outline icon (DD-042). Its selection tint marks it.
 
 ## With a dot
 

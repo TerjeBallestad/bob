@@ -9,7 +9,6 @@ export default {
     icon: { control: false, description: "The app's icon component, such as a lucide-react icon: `icon={Inbox}`." },
     size: { control: 'inline-radio', options: ['sm', 'md'], description: '`sm` 14px, the default, in buttons and fields; `md` 16px, in nav rows.' },
     label: { control: 'text', description: 'A name, for an icon that means something on its own. Without one the icon is hidden from screen readers.' },
-    fill: { control: 'inline-radio', options: ['none', 'tint', 'solid'], description: "Fills the icon's closed shapes: `solid`, `tint` (30%) or `none`, the default. An open path takes `none`." },
     className: { control: 'text', description: "Classes on the `<svg>`, after Bob's: a colour such as `text-accent`." },
   },
 } satisfies Meta<typeof Icon>;

@@ -67,8 +67,8 @@ const inbox: IconComponent = Inbox;
 const shapes: StatusShape[] = ['dashed', 'ring', 'done', 'canceled', 'live'];
 export const icons = (
   <>
-    <Icon icon={inbox} size="md" label="Inbox" fill="solid" />
-    <NavRow label="Inbox" icon={Inbox} count={3} active iconFill="none" />
+    <Icon icon={inbox} size="md" label="Inbox" />
+    <NavRow label="Inbox" icon={Inbox} count={3} active />
     <Button variant="secondary" icon={Play}>Start</Button>
     <IconButton aria-label="Close" icon={X} size="xs" />
     {shapes.map((s) => <StatusDot key={s} shape={s} progress={0.5} label={s} />)}

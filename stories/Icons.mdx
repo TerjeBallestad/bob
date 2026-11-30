@@ -1,5 +1,5 @@
 import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import { Lede, Facts, DoDont, Do, Dont, Gap } from './docs/blocks';
+import { Lede, Facts, DoDont, Do, Dont } from './docs/blocks';
 import * as IconStories from './core/Icon.stories';
 import * as ButtonStories from './core/Button.stories';
 import * as StatusStories from './core/StatusDot.stories';
@@ -67,15 +67,10 @@ on the active row. Colour marks only a kind or a state (DD-039), so:
 
 ## The active nav item
 
-The active nav row fills its icon, as Notion's (DD-042): NavRow's `iconFill` is `solid`, `tint`
-(30%, the default for now) or `none`. Bob cannot tell an open path from a closed one, so an app
-passes `iconFill="none"` for an icon drawn with open lines, such as Activity or ChartColumn.
+The active nav row keeps the outline icon (DD-042). Its selection tint marks it. Lucide has no
+filled icons, and a filled line icon looks patched.
 
-<Canvas of={NavStories.SolidPmBoard} />
-
-<Canvas of={NavStories.SolidMakron} />
-
-<Gap>Lucide has no filled icons. Filled solid, Decisions, Glossary and Today read and eight icons lose their inner lines; the tint keeps them. Reports and Activity draw wrong with either fill. The rule is open.</Gap>
+<Canvas of={NavStories.Sidebar} />
 
 ## Status shapes
 

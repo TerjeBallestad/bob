@@ -17,10 +17,9 @@ listed under each. Makron and pm-board see it when they bump.
 
 - Takes an app's icon component, such as a lucide-react icon (`icon={Inbox}`), and draws it at
   `sm` 14px (the default) or `md` 16px, stroke 2, in `currentColor`. Hidden from screen readers
-  unless it has a `label`, which makes it `role="img"` with that name. `fill` fills its closed
-  shapes: `solid`, `tint` (30%) or `none` (the default). Classes `icon`, `icon-fill-solid`,
-  `icon-fill-tint`. Types `IconProps`, `IconSize`, `IconFill`, `IconComponent`,
-  `IconSourceProps`.
+  unless it has a `label`, which makes it `role="img"` with that name. Class `icon`. Types
+  `IconProps`, `IconSize`, `IconComponent`, `IconSourceProps`.
+- Icons are outlines. Lucide has no filled set, and Bob does not fill line icons (DD-042).
 - Bob does not depend on lucide-react: Icon takes any component with Lucide's props (`size`,
   `strokeWidth`, `className` and the other `<svg>` attributes). The app installs lucide-react.
 
@@ -35,14 +34,7 @@ listed under each. Makron and pm-board see it when they bump.
 
 - New optional `icon`: a 16px icon before the label, 6px from it, in the label's colour. A row
   with only a `dot` keeps its 8px gap. Class `nav-row-icon`.
-- The active row fills its icon (DD-042). New optional `iconFill`: `solid` (the label's colour),
-  `tint` (30% of it) or `none` (the outline). **The default is the 30% tint** for now, until Terje
-  rules on DD-042's solid active icon; it is one constant in NavRow.tsx. The fill is in CSS
-  (`nav-row-icon-solid`, `nav-row-icon-tint`), so it works on an `<svg>` node too. Lucide draws
-  lines, so only closed shapes fill, and Bob cannot tell an open path from a closed one: an app
-  passes `iconFill="none"` for an icon drawn with open lines, such as Activity or ChartColumn,
-  which fill into slivers. The stories "Active icon fill, pm-board" and "Makron" show every nav
-  icon the two apps need with each value.
+- The active row keeps the outline icon (DD-042). Its selection tint marks it.
 
 ### StatusDot
 
@@ -84,7 +76,7 @@ listed under each. Makron and pm-board see it when they bump.
 ### Docs
 
 - A new page, Foundations, Icons: how an app fills the wrapper with lucide-react, the sizes, the
-  colour rule, the active nav icon's fill and the status shapes. A page for Icon, and stories for each
+  colour rule, the active nav icon and the status shapes. A page for Icon, and stories for each
   new prop. The stories use lucide-react's icons in place of Bob's placeholder glyphs.
 
 ### Tokens

@@ -28,19 +28,15 @@ describe('Icon (DD-042)', () => {
     expect(svg.querySelectorAll('path').length).toBeGreaterThan(0);
   });
 
-  it('md is 16px; a label makes it an image with that name; fill sets a class; className comes after Bob\'s', () => {
-    const svg = host(<Bob.Icon icon={Inbox} size="md" label="Inbox" fill="tint" className="text-accent" />).querySelector('svg')!;
+  it('md is 16px; a label makes it an image with that name; className comes after Bob\'s', () => {
+    const svg = host(<Bob.Icon icon={Inbox} size="md" label="Inbox" className="text-accent" />).querySelector('svg')!;
     expect(svg.getAttribute('width')).toBe('16');
     expect(svg.getAttribute('role')).toBe('img');
     expect(svg.getAttribute('aria-label')).toBe('Inbox');
     expect(svg.hasAttribute('aria-hidden')).toBe(false);
-    // The attribute stays none; the class fills it, and CSS wins over the attribute.
+    // An outline: Bob's icons are never filled (DD-042).
     expect(svg.getAttribute('fill')).toBe('none');
-    expect(svg.getAttribute('class')).toMatch(/(^| )icon icon-fill-tint text-accent$/);
-    expect(host(<Bob.Icon icon={Inbox} fill="solid" />).querySelector('svg')!.getAttribute('class')).toMatch(/(^| )icon icon-fill-solid$/);
-    expect(host(<Bob.Icon icon={Inbox} fill="none" />).querySelector('svg')!.getAttribute('class')).toMatch(/(^| )icon$/);
-    expect(declarations('.icon-fill-solid')).toBe('fill:currentColor');
-    expect(declarations('.icon-fill-tint')).toBe('fill:currentColor;fill-opacity:.3');
+    expect(svg.getAttribute('class')).toMatch(/(^| )icon text-accent$/);
   });
 
   it('takes any <svg> component with the same props, so Bob does not need lucide-react', () => {
@@ -95,7 +91,7 @@ describe('NavRow icon (DD-042)', () => {
   it('draws icon={Inbox} at 16px before the label, 6px from it, hidden from screen readers', () => {
     const row = host(<Bob.NavRow icon={Inbox} label="Inbox" count={3} />).querySelector('button')!;
     const slot = row.firstElementChild!;
-    expect(slot.className).toBe('nav-row-icon nav-row-icon-tint');
+    expect(slot.className).toBe('nav-row-icon');
     expect(slot.getAttribute('aria-hidden')).toBe('true');
     const svg = slot.querySelector('svg')!;
     expect(svg.getAttribute('width')).toBe('16');
@@ -108,15 +104,16 @@ describe('NavRow icon (DD-042)', () => {
     expect(host(<Bob.NavRow label="Inbox" />).querySelector('.nav-row-icon')).toBeNull();
   });
 
-  it('iconFill sets the active row\'s fill in CSS: tint by default, solid, or none', () => {
-    const slot = (el: JSX.Element) => host(el).querySelector('.nav-row > span')!.className;
-    expect(slot(<Bob.NavRow icon={Inbox} label="Inbox" active />)).toBe('nav-row-icon nav-row-icon-tint');
-    expect(slot(<Bob.NavRow icon={Inbox} iconFill="solid" label="Inbox" active />)).toBe('nav-row-icon nav-row-icon-solid');
-    expect(slot(<Bob.NavRow icon={Activity} iconFill="none" label="Activity" active />)).toBe('nav-row-icon');
-    // Only the active row fills; the icon itself keeps the outline attribute.
-    expect(declarations('.nav-row-icon-tint:where(.nav-row-active>*)>svg')).toBe('fill:currentColor;fill-opacity:.3');
-    expect(declarations('.nav-row-icon-solid:where(.nav-row-active>*)>svg')).toBe('fill:currentColor');
-    expect(host(<Bob.NavRow icon={Inbox} label="Inbox" active />).querySelector('svg')!.getAttribute('fill')).toBe('none');
+  it('the active row keeps the outline icon: the plain slot, and no fill on its svg (DD-042)', () => {
+    const row = host(<Bob.NavRow icon={Activity} label="Activity" active />).querySelector('.nav-row-active')!;
+    const slot = row.querySelector('span')!;
+    expect(slot.className).toBe('nav-row-icon');
+    const svg = slot.querySelector('svg')!;
+    expect(svg.getAttribute('fill')).toBe('none');
+    expect(svg.hasAttribute('style')).toBe(false);
+    // No rule in bob.css fills an icon or anything in a nav row.
+    const fills = [...css().matchAll(/[^{}]*(?:nav-row|\.icon\b)[^{}]*\{[^}]*\bfill:[^}]*\}/g)].map((m) => m[0]);
+    expect(fills).toEqual([]);
   });
 });
 
