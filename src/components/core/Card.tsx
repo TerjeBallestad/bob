@@ -13,10 +13,19 @@ export interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'o
 
 // A general card (DD-040): the card surface, padding, DD-039's shadow edge and hover. An app
 // builds its own cards (a ticket, a project) from it with Bob's text styles and parts.
-export function Card({ children, onClick, className, ...rest }: CardProps) {
+// With onClick, Bob sets role and tabIndex. An app's own onKeyDown runs after Bob's.
+export function Card({ children, onClick, className, onKeyDown, ...rest }: CardProps) {
   const cls = ['card', onClick && 'card-action', className].filter(Boolean).join(' ');
+  const control = clickable(onClick);
+  const keyDown =
+    control.onKeyDown && onKeyDown
+      ? (e: React.KeyboardEvent<HTMLDivElement>) => {
+          control.onKeyDown!(e);
+          onKeyDown(e);
+        }
+      : (control.onKeyDown ?? onKeyDown);
   return (
-    <div {...rest} {...clickable(onClick)} className={cls}>
+    <div {...rest} {...control} onKeyDown={keyDown} className={cls}>
       {children}
     </div>
   );

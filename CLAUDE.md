@@ -2,7 +2,8 @@
 
 A design system and component library for productivity tools: `@terjeballestad/bob` on npm,
 Storybook at https://bob.godstemning.dev. The work is planned on the pm board: PLAN-002 in project SPRINT-002,
-decisions DD-007 to DD-009 (`pm plan PLAN-002`, `pm get DD-008`). `pm` works here through
+decisions DD-007 to DD-009 (`pm plan PLAN-002`, `pm get DD-008`). Bob 2.0 follows DD-039 (the look)
+and DD-040 (what Bob owns). `pm` works here through
 .pm.json, which names the pm-board-cli board on the pm server.
 
 ## Checks before you push
@@ -38,7 +39,7 @@ A new story needs a baseline. Keep a story small enough to fit the 800x600 scree
   (DD-040, which narrows PLAN-002's rule; DD-009).
 - Semver. A new optional prop is a minor version. A changed or removed prop or token is a major one.
 - Every release gets a CHANGELOG.md entry.
-- Consumers pin an exact version (Time Turtle and pm-board), so a release reaches them only when
+- Consumers pin an exact version (Makron, pm-board and Time Turtle), so a release reaches them only when
   they bump it. Time Turtle is Terje's course project: change it only in a PR that he merges.
 
 ## Release
