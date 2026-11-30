@@ -40,7 +40,7 @@ and none is 700. A style sets no family, so an id adds `font-mono`. Labels are s
 
 Bob 2.0 applies DD-039's design principles: four surface levels, cards edged by a soft shadow
 and not a border, one accent, 13px UI text, and the motion rules. docs/migration-2.0.md lists
-what an app changes.
+what an app changes. Bob 2.1 takes DD-041's component choices (CHANGELOG.md).
 
 - **Preflight.** Bob's components and Storybook assume Bob's own reset, not Tailwind's preflight.
   With preflight, text sits at line-height 1.5. To keep Bob's look, import the theme and the
@@ -71,7 +71,7 @@ src/
                          @utility classes per group: core, forms, feedback, lists
   tokens/                colors, typography, layout, fonts, base (reset + focus ring)
   components/           clickable.ts: the keyboard props for a clickable div (Card, ListRow)
-    core/                Avatar Button Card Chip Kbd ProgressBar SegToggle StatusDot
+    core/                Avatar Button Card Chip IconButton Kbd ProgressBar SegToggle StatusDot
     forms/               FormRow Input SearchInput Select (and its parts) Textarea
     feedback/            Modal Toast (ToastStack, createToastManager, useToastManager)
     lists/               ListRow NavRow SectionLabel
@@ -89,12 +89,14 @@ TOKENS.md                what each CSS custom property means
   Tailwind finds it when it scans `dist/index.js`. Tailwind sorts utilities by the properties they
   set, so `test/tailwind.test.tsx` checks that a modifier (`btn-primary`) comes after its base
   (`btn`).
-- **Overrides.** Components that wrap a native element (`Button`, `Chip`, `Input`, `Textarea`,
-  `SearchInput`) take `className` and forward every other attribute of that element. Select's
-  parts take `className` and Base UI's props. The other components take a `style` prop.
+- **Overrides.** Components that wrap a native element (`Button`, `IconButton`, `Chip`, `Input`,
+  `Textarea`, `SearchInput`) take `className` and forward every other attribute of that element.
+  Select's parts take `className` and Base UI's props. The other components take a `style` prop.
 - **One dark theme.** There is no light mode and no theme switcher yet.
-- **No icons.** Iconography is colored dots (`StatusDot`), mono text chips (`Chip mono`) and
-  unicode characters. Do not add an icon set without a decision on the board.
+- **No icon set yet.** Iconography is colored dots (`StatusDot`), mono text chips (`Chip mono`)
+  and unicode characters. Button's `icon` slot and IconButton take an app's own `<svg>`. The two
+  glyphs Bob draws (SearchInput's search glyph, and the stories' glyphs) are placeholders until the
+  icon set pass (SB-028) picks a set.
 - **Fonts** come from Google Fonts through an `@import` in `tokens/fonts.css`: Schibsted Grotesk
   and JetBrains Mono.
 

@@ -1,5 +1,80 @@
 # Changelog
 
+## 2.1.0
+
+A minor version: Bob takes the component choices of TASK-035 step 3 (DD-041). New props, a new
+component and new tokens; no prop or token is removed or renamed. Some components look different
+with no code edit, as listed under each part. Makron and pm-board see it when they bump.
+
+### Deprecated
+
+- Button's `accent` variant. Primary is now the same button (indigo 8, white text), so `accent`
+  renders the same look as `primary` (class `btn-accent`, with the same rules as `btn-primary`).
+  3.0 removes it: use `primary`. Neither app uses it: no `variant="accent"` or `btn-accent` in
+  pm-board's client/src (origin/main 92662fe) or Makron's (origin/main a41006c).
+
+### Button
+
+- Primary is indigo 8 (`--bg-accent-strong`, `#4c56c0`) with white text, 6.2:1, and Linear's
+  0.5px shadow (new `--shadow-button`). It was the accent indigo 9 with dark text. Indigo 9 stays
+  the accent for focus and selection.
+- Secondary, ghost and danger-ghost have no border. Secondary is a fill one level above its
+  surface, as before; ghost has no fill until hover.
+- Pressed looks the same as hover, as before (Linear).
+- New optional `icon` prop: a 14px icon before the label, 6px from it, with 8px padding on that
+  side. Bob hides it from screen readers.
+
+### IconButton (new)
+
+- A square ghost Button for one 14px icon: `size` `sm` 28px (the default) or `xs` 24px.
+  `aria-label` is required in its type. Classes `icon-btn`, `icon-btn-sm`, `icon-btn-xs`.
+
+### Fields
+
+- The focus ring of Input, Textarea, SearchInput and the Select trigger sits on the field's
+  border (offset -1px), so a focused field shows one line. This amends DD-039 for fields only:
+  every other control keeps the ring 2px outside.
+- A disabled Input, Textarea or SearchInput is at 50% opacity, as Button and Select.
+- SearchInput's text is 13px, not 12px, after a 14px search glyph. The `<input>` now sits in a
+  `<span class="search-field">` that holds the glyph (`search-icon`). `className`, `style` and
+  every other prop stay on the `<input>`. In a flex row the span is the flex item, so a layout
+  utility such as `ml-auto` on the field moves to a wrapper of the app's own.
+
+### Card and ListRow
+
+- Card's focus ring sits on its edge (offset 0).
+- ListRow's keyboard focus is the hover fill and a 1px inset accent line, not a ring around the
+  row. A focused done row is at full opacity, as under the pointer.
+- New optional `selected` prop on both, for the record open in a detail panel: the 18%
+  selection tint (`card-selected`, `list-row-selected`) and `aria-current`. Hover keeps the tint,
+  as on the active NavRow. Inside a selected card or row, `--text-muted` takes the secondary grey:
+  the meta grey fails AA on the tint.
+- Card and ListRow set `background-color`, not the `background` shorthand.
+- A done row keeps its strike line and 50% fade. DD-041's done mark waits for the icon set pass
+  (SB-028).
+
+### Modal
+
+- New optional `size` prop: `sm` 400px, `md` 560px, `lg` 720px (classes `modal-box-sm`, `-md`,
+  `-lg`). `md` is the default and is 2.0's width. An app's width utility in `className` still wins.
+- Linear's five-layer modal shadow, new token `--shadow-dialog` (class `shadow-dialog`), in place
+  of `--shadow-floating`.
+- The scrim `--bg-scrim` is 40% black, not 55%. Everything that reads the role follows, such as
+  pm-board's detail panel and quick open backdrops.
+- The box fades in over 150ms from 98% scale also when an app mounts the Modal already open, as
+  Makron's task modal: CSS `@starting-style` gives the start values.
+- Footer buttons are `sm` in the stories and the guide.
+
+### Tokens
+
+- New: `--black-a10`, `--black-a30`, `--shadow-button`, `--shadow-dialog`.
+- Changed value: `--bg-scrim` points at `--black-a40`.
+
+### Glyphs
+
+- Bob has no icon set yet. SearchInput's search glyph and the glyphs in the stories are
+  placeholders until the icon set pass (SB-028) picks a set.
+
 ## 2.0.0
 
 A major version: Bob takes DD-039's token rules, the design principles of the TASK-035 design

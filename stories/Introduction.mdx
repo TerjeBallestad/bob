@@ -97,20 +97,22 @@ behaviour. A **Gap** note says where it falls short today.
 
 | Group | Components |
 | --- | --- |
-| Core | [Avatar](?path=/docs/core-avatar--docs), [Button](?path=/docs/core-button--docs), [Card](?path=/docs/core-card--docs), [Chip](?path=/docs/core-chip--docs), [Kbd](?path=/docs/core-kbd--docs), [ProgressBar](?path=/docs/core-progressbar--docs), [SegToggle](?path=/docs/core-segtoggle--docs), [StatusDot](?path=/docs/core-statusdot--docs) |
+| Core | [Avatar](?path=/docs/core-avatar--docs), [Button](?path=/docs/core-button--docs), [Card](?path=/docs/core-card--docs), [Chip](?path=/docs/core-chip--docs), [IconButton](?path=/docs/core-iconbutton--docs), [Kbd](?path=/docs/core-kbd--docs), [ProgressBar](?path=/docs/core-progressbar--docs), [SegToggle](?path=/docs/core-segtoggle--docs), [StatusDot](?path=/docs/core-statusdot--docs) |
 | Forms | [FormRow](?path=/docs/forms-formrow--docs), [Input](?path=/docs/forms-input--docs), [SearchInput](?path=/docs/forms-searchinput--docs), [Select](?path=/docs/forms-select--docs), [Textarea](?path=/docs/forms-textarea--docs) |
 | Feedback | [Modal](?path=/docs/feedback-modal--docs), [Toast](?path=/docs/feedback-toast--docs), [ToastStack](?path=/docs/feedback-toaststack--docs) |
 | Lists | [ListRow](?path=/docs/lists-listrow--docs), [NavRow](?path=/docs/lists-navrow--docs), [SectionLabel](?path=/docs/lists-sectionlabel--docs) |
 
 ## Conventions
 
-- **Overrides.** Components that wrap a native element (Button, Chip, Input, Textarea,
+- **Overrides.** Components that wrap a native element (Button, IconButton, Chip, Input, Textarea,
   SearchInput) take `className` and every attribute of that element. Select's parts take
   `className` and Base UI's props. The others take `style`.
 - **Little state.** Bob's components keep no state, with two exceptions from Base UI: Select
   keeps its value when the app passes `defaultValue`, and ToastStack keeps the list of toasts that
   `toast.add` fills.
-- **No icons.** Bob shows state with dots, mono chips and a few unicode characters.
+- **No icon set yet.** Bob shows state with dots, mono chips and a few unicode characters. Button's
+  icon slot and IconButton take an app's own `<svg>`; Bob's glyphs are placeholders until the icon
+  set pass (SB-028).
 - **Tests.** Every story has a screenshot test with no pixel tolerance. The stories marked
   *(test)* are interaction tests, which CI plays in the built Storybook.
 
