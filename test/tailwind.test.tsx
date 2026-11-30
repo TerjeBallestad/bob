@@ -99,7 +99,7 @@ describe('the Tailwind entry', () => {
       ['bg-gray-3', 'background-color: var(--gray-3)'],
       ['text-indigo-9', 'color: var(--indigo-9)'],
       ['text-indigo-10', 'color: var(--indigo-10)'],
-      ['border-red-9-a40', 'border-color: var(--red-9-a40)'],
+      ['border-red-9-a50', 'border-color: var(--red-9-a50)'],
       ['text-white', 'color: var(--white)'],
     ];
     const no = ['text-card', 'bg-primary', 'border-primary', 'bg-gray-500', 'text-text-2', 'bg-surface-card', 'border-border'];
@@ -117,29 +117,27 @@ describe('the Tailwind entry', () => {
   // DD-038: one class sets the whole style. [class, font size, line height, letter spacing, weight];
   // null leaves the property to the parent. Each value reads a Bob token, except `normal`.
   const STYLES: [string, string, string, string | null, string | null][] = [
-    ['text-micro', '--fs-micro', 'normal', '--ls-tag', '--fw-bold'],
-    ['text-tiny', '--fs-tiny', 'normal', null, null],
-    ['text-id', '--fs-tiny', 'normal', null, '--fw-semibold'],
-    ['text-label', '--fs-tiny', 'normal', '--ls-label', '--fw-semibold'],
-    ['text-caption', '--fs-caption', 'normal', null, null],
-    ['text-note', '--fs-caption', '--lh-note', null, null],
-    ['text-figure', '--fs-caption', 'normal', null, '--fw-semibold'],
-    ['text-body', '--fs-body', 'normal', null, null],
-    ['text-subhead', '--fs-body', 'normal', null, '--fw-semibold'],
-    ['text-item', '--fs-body', 'normal', null, '--fw-medium'],
-    ['text-base', '--fs-base', 'normal', null, null],
-    ['text-prose', '--fs-prose', '--lh-prose', null, null],
-    ['text-heading', '--fs-prose', 'normal', '--ls-heading', '--fw-bold'],
-    ['text-title', '--fs-title', '--lh-heading', '--ls-heading', '--fw-bold'],
-    ['text-headline', '--fs-headline', '--lh-heading', '--ls-heading', '--fw-bold'],
-    ['text-display', '--fs-display', '--lh-heading', '--ls-heading', '--fw-bold'],
-    // Deprecated in 1.2, kept through 1.x: text-doc is text-display.
-    ['text-doc', '--fs-display', '--lh-heading', '--ls-heading', '--fw-bold'],
+    ['text-micro', '--fs-11', 'normal', null, '--fw-medium'],
+    ['text-tiny', '--fs-12', 'normal', null, '--fw-book'],
+    ['text-id', '--fs-12', 'normal', null, '--fw-book'],
+    ['text-label', '--fs-12', 'normal', null, '--fw-medium'],
+    ['text-caption', '--fs-12', 'normal', null, '--fw-book'],
+    ['text-note', '--fs-12', '--lh-note', null, '--fw-book'],
+    ['text-figure', '--fs-12', 'normal', null, '--fw-semibold'],
+    ['text-body', '--fs-13', 'normal', null, null],
+    ['text-subhead', '--fs-13', 'normal', null, '--fw-semibold'],
+    ['text-item', '--fs-13', 'normal', null, '--fw-medium'],
+    ['text-base', '--fs-13', 'normal', null, null],
+    ['text-heading', '--fs-13', 'normal', null, '--fw-semibold'],
+    ['text-prose', '--fs-15', '--lh-prose', null, null],
+    ['text-title', '--fs-15', '--lh-heading', '--ls-heading', '--fw-semibold'],
+    ['text-headline', '--fs-18', '--lh-heading', '--ls-heading', '--fw-semibold'],
+    ['text-display', '--fs-24', '--lh-heading', '--ls-heading', '--fw-semibold'],
   ];
   const v = (t: string) => (t.startsWith('--') ? `var(${t})` : t);
 
   it("makes each of Bob's text styles one class that sets size, line height, letter spacing and weight (DD-038)", async () => {
-    const css = await buildApp([...STYLES.map(([c]) => c), 'tracking-heading', 'tracking-label', 'text-primary', 'text-muted']);
+    const css = await buildApp([...STYLES.map(([c]) => c), 'tracking-heading', 'tracking-label', 'text-doc', 'text-primary', 'text-muted']);
     for (const [cls, size, lh, ls, fw] of STYLES) {
       const decls = [
         `font-size: ${v(size)};`,
@@ -150,10 +148,11 @@ describe('the Tailwind entry', () => {
       const rule = css.match(new RegExp(`\\.${cls} \\{([^}]*)\\}`))?.[1] ?? '';
       expect(rule.trim().replace(/\s+/g, ' '), cls).toBe(decls.join(' '));
     }
-    // The 1.1 tracking classes stay, and a colour role next to the styles stays a colour.
+    // tracking-heading stays; 2.0 removes tracking-label and text-doc. A colour role next to the
+    // styles stays a colour.
+    for (const cls of ['tracking-label', 'text-doc']) expect(css, cls).not.toContain(`.${cls} {`);
     for (const [cls, decls] of [
       ['tracking-heading', '--tw-tracking: var(--ls-heading); letter-spacing: var(--ls-heading);'],
-      ['tracking-label', '--tw-tracking: var(--ls-label); letter-spacing: var(--ls-label);'],
       ['text-primary', 'color: var(--text-primary);'],
       ['text-muted', 'color: var(--text-muted);'],
     ]) {
@@ -178,7 +177,7 @@ describe('the Tailwind entry', () => {
   });
 
   it("sets ListRow's and TicketCard's titles with text-item, in the app build and in bob.css (1.3)", async () => {
-    const item = 'font-size: var(--fs-body); line-height: var(--tw-leading, normal); font-weight: var(--tw-font-weight, var(--fw-medium));';
+    const item = 'font-size: var(--fs-13); line-height: var(--tw-leading, normal); font-weight: var(--tw-font-weight, var(--fw-medium));';
     const flat = (r: string) => r.replace(/\s+/g, ' ').replace(/ ?([:;,]) ?/g, '$1 ').trim().replace(/;?$/, ';');
     for (const css of [await buildApp(), readFileSync('dist/bob.css', 'utf8')]) {
       const rule = (cls: string) => flat(css.match(new RegExp(`\\.${cls} ?\\{([^}]*)\\}`))?.[1] ?? '');
@@ -189,17 +188,19 @@ describe('the Tailwind entry', () => {
     }
   });
 
-  it("makes each of Bob's shadows a shadow-* class that reads its token", async () => {
-    const names = ['toast', 'popup', 'modal', 'overlay', 'panel'];
+  it("makes each of Bob's shadows a shadow-* class that reads its token, and drops 1.x's floating shadows", async () => {
+    const names = ['card', 'floating', 'panel'];
     const css = await buildApp(names.map((n) => `shadow-${n}`));
     const layout = readFileSync('src/tokens/layout.css', 'utf8');
     for (const n of names) {
       expect(layout, `--shadow-${n}`).toMatch(new RegExp(`--shadow-${n}:`));
       expect(css, `shadow-${n}`).toMatch(new RegExp(`\\.shadow-${n} \\{\\s*--tw-shadow: var\\(--shadow-${n}\\);`));
     }
+    const gone = await buildApp(['shadow-toast', 'shadow-popup', 'shadow-modal', 'shadow-overlay']);
+    for (const n of ['toast', 'popup', 'modal', 'overlay']) expect(gone, `shadow-${n}`).not.toContain(`.shadow-${n} {`);
   });
 
-  it("owns the radius scale: Tailwind's radii are cleared, and rounded-md is Bob's 8px (DD-038)", async () => {
+  it("owns the radius scale: Tailwind's radii are cleared, and rounded-md is Bob's 6px (DD-038, DD-039)", async () => {
     const yes: [string, string][] = [
       ['rounded', '--radius'],
       ['rounded-xs', '--radius-xs'],
@@ -225,8 +226,8 @@ describe('the Tailwind entry', () => {
   });
 
   it("lets an app's font, size, colour and tracking utilities win over btn-text", async () => {
-    const css = await buildApp(['text-tiny', 'text-muted', 'font-mono', 'tracking-label', 'uppercase']);
-    for (const cls of ['text-tiny', 'text-muted', 'font-mono', 'tracking-label', 'uppercase'])
+    const css = await buildApp(['text-tiny', 'text-muted', 'font-mono', 'tracking-heading', 'uppercase']);
+    for (const cls of ['text-tiny', 'text-muted', 'font-mono', 'tracking-heading', 'uppercase'])
       expect(ruleAt(css, cls), `${cls} after btn-text`).toBeGreaterThan(ruleAt(css, 'btn-text'));
   });
 
@@ -236,10 +237,9 @@ describe('the Tailwind entry', () => {
     expect(plain).toMatch(/\.ticket-card-live \{[^}]*@media \(prefers-reduced-motion: no-preference\) \{\s*animation: var\(--animate-live\)/);
     expect(plain).toContain('@keyframes live-pulse');
     expect(plain).not.toContain('@keyframes card-in');
-    const app = await buildApp(['animate-card-in', 'animate-slide-in', 'animate-pulse']);
+    const app = await buildApp(['animate-card-in', 'animate-slide-in', 'animate-slide-out', 'animate-modal-in', 'animate-pulse']);
     expect(app).toContain('.animate-card-in {');
-    expect(app).toContain('@keyframes card-in');
-    expect(app).toContain('@keyframes slide-in');
+    for (const k of ['card-in', 'slide-in', 'slide-out', 'modal-in']) expect(app).toContain(`@keyframes ${k}`);
     // Tailwind's animate-pulse keeps its own keyframe: Bob does not define one named pulse.
     expect(app.match(/@keyframes pulse \{[\s\S]*?\n {2}\}/)?.[0]).toContain('opacity: 0.5');
   });

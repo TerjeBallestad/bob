@@ -3,6 +3,7 @@ import { clickable } from './clickable';
 
 export interface ListRowProps {
   id?: React.ReactNode;
+  /** The id's colour. Ids are grey (DD-039): the default is `var(--text-muted)`. */
   idColor?: string;
   title?: React.ReactNode;
   meta?: React.ReactNode;
@@ -14,7 +15,7 @@ export interface ListRowProps {
 
 export function ListRow({
   id,
-  idColor = 'var(--text-accent)',
+  idColor = 'var(--text-muted)',
   title,
   meta,
   age,

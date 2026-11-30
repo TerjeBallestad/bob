@@ -1,31 +1,27 @@
-/* PM Board — type tokens. UI is dense: 13px body base, mono for ids/counts/timestamps. */
+/* Bob: type tokens (DD-039). Main UI text is 13px, meta 12px, nothing under 11px. Mono is for
+   ids, counts, timestamps and kbd. */
 :root {
   --sans: 'Schibsted Grotesk', system-ui, sans-serif; /* @kind font */
   --mono: 'JetBrains Mono', ui-monospace, monospace; /* @kind font */
   --font-sans: var(--sans);
   --font-mono: var(--mono);
-  /* Size ramp (exact values from source) */
-  --fs-micro: 9.5px; /* kind/priority labels, chips */
-  --fs-tiny: 10.5px; /* mono ids, counts, section titles */
-  --fs-caption: 11.5px; /* meta rows, activity lines */
-  --fs-body: 12.5px; /* card titles, rows, inputs */
-  --fs-base: 13px; /* body default */
-  --fs-prose: 13.5px; /* document body */
-  --fs-title: 15px; /* modal/featured headings */
-  --fs-headline: 18px; /* a heading inside a document (markdown h1) */
-  --fs-display: 21px; /* page and slide-over document titles */
-  --fs-doc: var(--fs-display); /* deprecated in 1.2: use --fs-display. Removed in 2.0 */
-  /* Weights */
+  /* Size ramp: whole pixels only. Each token is named by its size. */
+  --fs-11: 11px; /* tags, kbd, mono chips */
+  --fs-12: 12px; /* meta, ids, counts, section labels */
+  --fs-13: 13px; /* UI text: rows, nav, inputs, buttons */
+  --fs-15: 15px; /* reading text, modal and panel titles */
+  --fs-18: 18px; /* a heading inside a document */
+  --fs-20: 20px; /* a record title in a narrow panel */
+  --fs-24: 24px; /* page and record titles */
+  /* Weights. No 700: titles are 600. */
   --fw-regular: 400; /* @kind font */
+  --fw-book: 450; /* @kind font */
   --fw-medium: 500; /* @kind font */
   --fw-semibold: 600; /* @kind font */
-  --fw-bold: 700; /* @kind font */
-  /* Letterspacing */
+  /* Letter spacing: titles only. Labels and tags have none. */
   --ls-heading: -0.01em;
-  --ls-label: 0.08em; /* uppercase section labels */
-  --ls-tag: 0.05em; /* uppercase kind and priority tags */
   /* Line heights for text that wraps. One-line text keeps the font's own (normal). */
   --lh-heading: 1.3; /* titles */
-  --lh-note: 1.5; /* small text that wraps */
-  --lh-prose: 1.65; /* document body */
+  --lh-note: 1.5; /* small text that wraps: 12/18 */
+  --lh-prose: 1.6; /* reading text: 15/24 */
 }

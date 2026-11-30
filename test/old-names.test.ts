@@ -52,12 +52,12 @@ function files(path: string): string[] {
 }
 
 // Bob 1.1 puts the type ramp in Tailwind's font-size namespace, so the theme declares
-// --text-body and --text-prose again, as font-size keys that read --fs-*. Those lines are not 0.x
-// colour tokens. Only the theme file may declare them, only as a key that reads the --fs-* token
-// of the same name, and only alone on its line. Anything else, such as --text-body in
+// --text-body and --text-prose again, as font-size keys that read a --fs-* token. Those lines are
+// not 0.x colour tokens. Only the theme file may declare them, only as a key that reads a size
+// on the ramp (--fs-13), and only alone on its line. Anything else, such as --text-body in
 // tokens/colors.css or a var(--text-body), is still an old name.
 const THEME_FILES = new Set(['src/tailwind/theme.css', 'dist/tailwind/theme.css']);
-const FONT_SIZE_KEY = /^\s*--text-([a-z]+):\s*var\(--fs-\1\);\s*$/;
+const FONT_SIZE_KEY = /^\s*--text-[a-z]+:\s*var\(--fs-\d+\);\s*$/;
 
 /** Every old name in a text, as `file:line name`. */
 export function oldNames(file: string, text: string): string[] {
@@ -77,15 +77,17 @@ describe('no 0.x colour name is left (DD-033)', () => {
     expect(oldClasses).toContain('text-text-2');
     expect(oldClasses).toContain('bg-surface-card');
     expect(oldClasses).not.toContain('bg-card-hover');
-    expect(oldNames('x', 'a { color: var(--text-2); } <b className="bg-panel">')).toEqual(['x:1 --text-2', 'x:1 bg-panel']);
+    expect(oldNames('x', 'a { color: var(--text-2); } <b className="bg-surface-card">')).toEqual(['x:1 --text-2', 'x:1 bg-surface-card']);
+    // 2.0 names the panel level bg-panel (DD-039). 0.x's --panel was the card colour; the class is 2.0's now.
+    expect(oldNames('x', '<b className="bg-panel bg-panel-hover">')).toEqual([]);
     expect(oldNames('x', 'var(--text-primary) var(--bg-card) bg-card text-muted border-subtle')).toEqual([]);
     const theme = 'src/tailwind/theme.css';
-    expect(oldNames(theme, '  --text-body: var(--fs-body);')).toEqual([]);
-    expect(oldNames('src/tokens/colors.css', '  --text-body: var(--fs-body);')).toEqual([
+    expect(oldNames(theme, '  --text-body: var(--fs-13);')).toEqual([]);
+    expect(oldNames('src/tokens/colors.css', '  --text-body: var(--fs-13);')).toEqual([
       'src/tokens/colors.css:1 --text-body',
     ]);
-    expect(oldNames(theme, '  --text-body: var(--fs-tiny);')).toEqual([`${theme}:1 --text-body`]);
-    expect(oldNames(theme, '  --text-body: var(--fs-body); color: var(--text-2);')).toEqual([
+    expect(oldNames(theme, '  --text-body: var(--text-2);')).toEqual([`${theme}:1 --text-body`, `${theme}:1 --text-2`]);
+    expect(oldNames(theme, '  --text-body: var(--fs-13); color: var(--text-2);')).toEqual([
       `${theme}:1 --text-body`,
       `${theme}:1 --text-2`,
     ]);

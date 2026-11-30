@@ -1,6 +1,6 @@
 import React from 'react';
 
-/** The uppercase 10.5px label pattern — an intentional addition, see readme.md. */
+/** A section label: sentence case, 12px, 500, in the meta grey (DD-039). */
 export interface SectionLabelProps {
   children?: React.ReactNode;
   action?: React.ReactNode;

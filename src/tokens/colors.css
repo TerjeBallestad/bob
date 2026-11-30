@@ -2,41 +2,25 @@
    Scales hold every colour value Bob has. A step is `--<scale>-<n>`; an alpha step is
    `--<scale>-<n>-a<percent>`, the solid step at that opacity.
    Roles say what a colour is for, and point at a step. Components use roles, never steps.
-   The values are the source dashboard's, exact (TOKENS.md, "Colours"). */
+   Bob 2.0 sets the values from DD-039 (TOKENS.md, "Colours"). */
 :root {
-  /* gray: Bob's neutral ramp, numbered from dark to light. 1–13 surfaces, 14–21 borders,
-     22–26 text. Several steps differ by one level in one channel; they stay apart so that
-     nothing moves a pixel until the design pass merges them. */
-  --gray-1: #050609;
-  --gray-2: #0d0e12;
-  --gray-3: #0f1014;
-  --gray-4: #111218;
-  --gray-5: #121318;
-  --gray-6: #131419;
-  --gray-7: #13141a;
-  --gray-8: #15161b;
-  --gray-9: #16171d;
-  --gray-10: #16181f;
-  --gray-11: #191b21;
-  --gray-12: #1b1d24;
-  --gray-13: #1d1f27;
-  --gray-14: #1f222b;
-  --gray-15: #22252f;
-  --gray-16: #262933;
-  --gray-17: #2b2f3d;
-  --gray-18: #2e3342;
-  --gray-19: #33374a;
-  --gray-20: #333849;
-  --gray-21: #3b3e4d;
-  --gray-22: #4a4e5e;
-  --gray-23: #62667a;
-  --gray-24: #9b9fad;
-  --gray-25: #c9cbd4;
-  --gray-26: #e6e7ec;
-  --gray-1-a55: rgba(5, 6, 9, 0.55);
+  /* gray: Bob's neutral ramp, numbered from dark to light, near-neutral at hue 275 (chroma
+     about 1.5, DD-039). 1-4 are the four surface levels, at L* 4.5, 8.5, 12.5 and 16.5: frame, panel,
+     card and floating. 5-7 are fills and borders, 8-11 text. */
+  --gray-1: #0f0f12; /* L* 4.5: frame */
+  --gray-2: #18181a; /* L* 8.5: panel */
+  --gray-3: #202123; /* L* 12.5: card */
+  --gray-4: #28292b; /* L* 16.5: floating */
+  --gray-5: #343537; /* L* 22: input border, fills, the hover on a floating surface */
+  --gray-6: #3c3d40; /* L* 25.8: the border of a floating surface */
+  --gray-7: #4e4e51; /* placeholders */
+  --gray-8: #909193; /* L* 60: meta text, AA on every surface */
+  --gray-9: #9e9fa2;
+  --gray-10: #cacbce;
+  --gray-11: #e6e7ea;
   --white: #ffffff;
+  --black-a12: rgba(0, 0, 0, 0.12);
   --black-a40: rgba(0, 0, 0, 0.4);
-  --black-a45: rgba(0, 0, 0, 0.45);
   --black-a50: rgba(0, 0, 0, 0.5);
   --black-a55: rgba(0, 0, 0, 0.55);
   --black-a75: rgba(0, 0, 0, 0.75);
@@ -44,18 +28,15 @@
   /* Hue scales use the 12 steps of Radix Colors: 1–2 backgrounds, 3–5 component fills,
      6–8 borders, 9 the solid colour, 10 its hover, 11 low-contrast text, 12 high-contrast
      text. Bob fills only the steps it uses. */
-  --indigo-6: #2a2d52;
   --indigo-8: #4c56c0;
   --indigo-9: #7b83eb;
   --indigo-9-a10: rgba(123, 131, 235, 0.1);
-  --indigo-9-a12: rgba(123, 131, 235, 0.12);
   --indigo-9-a18: rgba(123, 131, 235, 0.18);
   --indigo-10: #9aa1f0; /* indigo-9's hover: a link under the pointer */
 
   --blue-9: #52a9ff;
   --blue-9-a8: rgba(82, 169, 255, 0.08);
 
-  --green-6: #1f4436;
   --green-9: #46c288;
   --green-9-a10: rgba(70, 194, 136, 0.1);
   --green-9-a18: rgba(70, 194, 136, 0.18);
@@ -63,10 +44,8 @@
 
   --orange-9: #f0883e;
   --orange-9-a9: rgba(240, 136, 62, 0.09);
-  --orange-9-a30: rgba(240, 136, 62, 0.3);
 
   --purple-9: #c084fc;
-  --purple-9-a28: rgba(192, 132, 252, 0.28);
 
   --yellow-9: #e2c541;
   --yellow-9-a10: rgba(226, 197, 65, 0.1);
@@ -75,7 +54,6 @@
 
   --red-9: #e5484d;
   --red-9-a12: rgba(229, 72, 77, 0.12);
-  --red-9-a40: rgba(229, 72, 77, 0.4);
   --red-9-a50: rgba(229, 72, 77, 0.5);
   --red-11: #d47f82;
   --red-12: #f4a6a8;
@@ -88,20 +66,26 @@
      one property. src/tailwind/theme.css maps each one into Tailwind's namespace for it.
      These tokens sit in :root, never in @theme: there --text-* is the font-size namespace. */
 
-  /* Backgrounds: bg-<key> */
-  --bg-sunken: var(--gray-2); /* code blocks */
-  --bg-app: var(--gray-3);
-  --bg-rail: var(--gray-4);
-  --bg-sidebar: var(--gray-5);
-  --bg-overlay: var(--gray-6); /* slide-over */
-  --bg-card-dim: var(--gray-7);
-  --bg-card: var(--gray-8);
-  --bg-modal: var(--gray-9);
-  --bg-nav-hover: var(--gray-10);
-  --bg-input: var(--gray-11);
-  --bg-card-hover: var(--gray-12);
-  --bg-toast: var(--gray-13);
-  --bg-fill: var(--gray-15); /* Kbd, progress track, neutral Avatar */
+  /* Backgrounds: bg-<key>. Four surface levels, each with one hover fill: the next level up
+     (DD-039). The other background roles are uses of a level. */
+  --bg-app: var(--gray-1); /* the frame: the darkest level */
+  --bg-panel: var(--gray-2); /* the content panel, inset in the frame */
+  --bg-card: var(--gray-3);
+  --bg-floating: var(--gray-4); /* modal, toast, popup, menu */
+  --bg-app-hover: var(--gray-2);
+  --bg-panel-hover: var(--gray-3);
+  --bg-card-hover: var(--gray-4);
+  --bg-floating-hover: var(--gray-5);
+  --bg-sunken: var(--gray-1); /* code blocks */
+  --bg-sidebar: var(--gray-1);
+  --bg-rail: var(--gray-1);
+  --bg-overlay: var(--gray-2); /* slide-over */
+  --bg-card-dim: var(--gray-2);
+  --bg-input: var(--gray-2);
+  --bg-modal: var(--gray-4);
+  --bg-toast: var(--gray-4);
+  --bg-fill: var(--gray-5); /* Kbd, progress track, neutral Avatar */
+  --bg-selected: var(--indigo-9-a18); /* a selected item: the accent tints its fill */
   --bg-accent: var(--indigo-9);
   --bg-accent-strong: var(--indigo-8);
   --bg-danger: var(--red-9);
@@ -116,33 +100,26 @@
   --bg-yellow-tint: var(--yellow-9-a10);
   --bg-claim-tint: var(--yellow-11-a10);
   --bg-gold-tint: var(--gold-9-a18);
-  --bg-scrim: var(--gray-1-a55); /* modal backdrop */
+  --bg-scrim: var(--black-a55); /* modal backdrop */
 
-  /* Borders: border-<key> */
-  --border-subtle: var(--gray-14);
-  --border-input: var(--gray-15);
-  --border-strong: var(--gray-16);
-  --border-input-focus: var(--gray-17);
-  --border-card-hover: var(--gray-18);
-  --border-strong-hover: var(--gray-20);
-  --border-focus: var(--indigo-8);
+  /* Borders: border-<key>. A card has no border: its edge is --shadow-card (DD-039). */
+  --border-subtle: var(--gray-3); /* a hairline */
+  --border-input: var(--gray-5); /* inputs and outlined buttons: a visible 1px border */
+  --border-strong: var(--gray-6); /* floating surfaces: a little lighter than the surface */
+  --border-focus: var(--indigo-9);
   --border-invalid: var(--red-9);
-  --border-accent-subtle: var(--indigo-6);
-  --border-green-subtle: var(--green-6);
-  --border-orange-subtle: var(--orange-9-a30);
-  --border-purple-subtle: var(--purple-9-a28);
-  --border-danger-subtle: var(--red-9-a40);
   --border-danger: var(--red-9-a50);
 
   /* Text: text-<key> */
-  --text-primary: var(--gray-26);
-  --text-reading: var(--gray-25); /* long-form document body */
-  --text-secondary: var(--gray-24);
-  --text-muted: var(--gray-23);
-  --text-faint: var(--gray-22);
-  --text-on-accent: var(--gray-3);
+  --text-primary: var(--gray-11);
+  --text-reading: var(--gray-10); /* long-form document body */
+  --text-secondary: var(--gray-9);
+  --text-muted: var(--gray-8); /* meta, ids, counts, section labels */
+  --text-faint: var(--gray-7); /* placeholders and disabled text only */
+  --text-on-accent: var(--gray-1);
   --text-on-solid: var(--white);
   --text-accent: var(--indigo-9);
+  --text-accent-strong: var(--indigo-10); /* accent text on an accent tint over a card */
   --text-blue: var(--blue-9);
   --text-green: var(--green-9);
   --text-orange: var(--orange-9);
@@ -155,7 +132,7 @@
   --text-claim: var(--yellow-11);
 
   /* Text decoration: decoration-<key> */
-  --decoration-strike: var(--gray-21);
+  --decoration-strike: var(--gray-6);
 
   /* Outline: outline-<key>. The keyboard focus ring (src/tokens/base.css). */
   --outline-focus: var(--indigo-9);

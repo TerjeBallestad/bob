@@ -16,11 +16,22 @@
   background: var(--bg-modal);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-modal);
-  padding: 20px 22px;
+  box-shadow: var(--shadow-floating);
+  padding: 24px;
   max-height: 80vh;
   overflow-y: auto;
   font-family: var(--sans);
+  /* DD-039: a modal fades in over 150ms from 98% scale. Base UI sets data-starting-style on the
+     first frame. It closes at once. */
+  @variant motion-safe {
+    transition:
+      opacity var(--dur) var(--ease),
+      transform var(--dur) var(--ease);
+    &[data-starting-style] {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
   /* The box takes focus when it opens (Base UI), so a screen reader reads its title. It is not
      a control, so it shows no focus ring. */
   &:focus-visible {
@@ -31,45 +42,57 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   margin-bottom: 16px;
 }
 @utility modal-title {
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.005em;
+  @apply text-title;
   color: var(--text-primary);
   margin: 0;
 }
+/* The × button: 24px square, the smallest target (WCAG 2.2). Hover lifts its fill. */
 @utility modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--control-xs);
+  height: var(--control-xs);
   border: none;
+  border-radius: var(--radius-btn);
   background: transparent;
   color: var(--text-muted);
-  font-size: 20px;
+  font-size: var(--fs-20);
   line-height: 1;
   cursor: pointer;
+  &:hover {
+    color: var(--text-primary);
+    background: var(--bg-floating-hover);
+  }
 }
 @utility modal-footer {
   display: flex;
   gap: 8px;
   justify-content: flex-end;
-  margin-top: 18px;
+  margin-top: 24px;
 }
 
-/* Toast: one toast from Base UI's toast manager (DD-036). --animate-toast-in is a theme key in
-   src/tailwind/theme.css. Base UI sets --toast-swipe-movement-x/y while a finger or the mouse
-   drags the toast, and data-ending-style while it leaves. */
+/* Toast: one toast from Base UI's toast manager (DD-036). Its motion is as before DD-039; its
+   edge is a floating surface's. --animate-toast-in is a theme key in src/tailwind/theme.css.
+   Base UI sets --toast-swipe-movement-x/y while a finger or the mouse drags the toast, and
+   data-ending-style while it leaves. */
 @utility toast {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   max-width: min(420px, calc(100vw - 32px));
   background: var(--bg-toast);
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
+  border-radius: var(--radius-xl);
   padding: 8px 8px 8px 16px;
-  font-size: 12.5px;
+  font-size: var(--fs-13);
   color: var(--text-primary);
-  box-shadow: var(--shadow-toast);
+  box-shadow: var(--shadow-floating);
   font-family: var(--sans);
   transform: translateX(var(--toast-swipe-movement-x, 0)) translateY(var(--toast-swipe-movement-y, 0));
   @variant motion-safe {
@@ -100,7 +123,7 @@
   min-width: 0;
 }
 @utility toast-title {
-  font-weight: 400;
+  font-weight: var(--fw-regular);
 }
 @utility toast-description {
   margin-top: 2px;
@@ -111,22 +134,22 @@
   border: none;
   background: transparent;
   color: var(--text-muted);
-  font-size: 16px;
+  font-size: var(--fs-15);
   line-height: 1;
-  width: 24px;
-  height: 24px;
-  border-radius: var(--radius-chip);
+  width: var(--control-xs);
+  height: var(--control-xs);
+  border-radius: var(--radius-btn);
   cursor: pointer;
   &:hover {
     color: var(--text-primary);
-    background: var(--bg-card-hover);
+    background: var(--bg-floating-hover);
   }
 }
 /* The viewport: fixed at the bottom centre, newest toast at the bottom. Base UI lists the newest
    toast first, so the column runs in reverse. */
 @utility toast-stack {
   position: fixed;
-  bottom: 18px;
+  bottom: 16px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 400;

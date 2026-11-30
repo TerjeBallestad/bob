@@ -26,73 +26,56 @@
   --color-gray-9: var(--gray-9);
   --color-gray-10: var(--gray-10);
   --color-gray-11: var(--gray-11);
-  --color-gray-12: var(--gray-12);
-  --color-gray-13: var(--gray-13);
-  --color-gray-14: var(--gray-14);
-  --color-gray-15: var(--gray-15);
-  --color-gray-16: var(--gray-16);
-  --color-gray-17: var(--gray-17);
-  --color-gray-18: var(--gray-18);
-  --color-gray-19: var(--gray-19);
-  --color-gray-20: var(--gray-20);
-  --color-gray-21: var(--gray-21);
-  --color-gray-22: var(--gray-22);
-  --color-gray-23: var(--gray-23);
-  --color-gray-24: var(--gray-24);
-  --color-gray-25: var(--gray-25);
-  --color-gray-26: var(--gray-26);
-  --color-gray-1-a55: var(--gray-1-a55);
   --color-white: var(--white);
+  --color-black-a12: var(--black-a12);
   --color-black-a40: var(--black-a40);
-  --color-black-a45: var(--black-a45);
   --color-black-a50: var(--black-a50);
   --color-black-a55: var(--black-a55);
   --color-black-a75: var(--black-a75);
-  --color-indigo-6: var(--indigo-6);
   --color-indigo-8: var(--indigo-8);
   --color-indigo-9: var(--indigo-9);
-  --color-indigo-10: var(--indigo-10);
   --color-indigo-9-a10: var(--indigo-9-a10);
-  --color-indigo-9-a12: var(--indigo-9-a12);
   --color-indigo-9-a18: var(--indigo-9-a18);
+  --color-indigo-10: var(--indigo-10);
   --color-blue-9: var(--blue-9);
   --color-blue-9-a8: var(--blue-9-a8);
-  --color-green-6: var(--green-6);
   --color-green-9: var(--green-9);
   --color-green-9-a10: var(--green-9-a10);
   --color-green-9-a18: var(--green-9-a18);
   --color-green-9-a70: var(--green-9-a70);
   --color-orange-9: var(--orange-9);
   --color-orange-9-a9: var(--orange-9-a9);
-  --color-orange-9-a30: var(--orange-9-a30);
   --color-purple-9: var(--purple-9);
-  --color-purple-9-a28: var(--purple-9-a28);
   --color-yellow-9: var(--yellow-9);
   --color-yellow-9-a10: var(--yellow-9-a10);
   --color-yellow-11: var(--yellow-11);
   --color-yellow-11-a10: var(--yellow-11-a10);
   --color-red-9: var(--red-9);
   --color-red-9-a12: var(--red-9-a12);
-  --color-red-9-a40: var(--red-9-a40);
   --color-red-9-a50: var(--red-9-a50);
   --color-red-11: var(--red-11);
   --color-red-12: var(--red-12);
   --color-gold-9: var(--gold-9);
   --color-gold-9-a18: var(--gold-9-a18);
 
-  --background-color-sunken: var(--bg-sunken);
   --background-color-app: var(--bg-app);
-  --background-color-rail: var(--bg-rail);
+  --background-color-panel: var(--bg-panel);
+  --background-color-card: var(--bg-card);
+  --background-color-floating: var(--bg-floating);
+  --background-color-app-hover: var(--bg-app-hover);
+  --background-color-panel-hover: var(--bg-panel-hover);
+  --background-color-card-hover: var(--bg-card-hover);
+  --background-color-floating-hover: var(--bg-floating-hover);
+  --background-color-sunken: var(--bg-sunken);
   --background-color-sidebar: var(--bg-sidebar);
+  --background-color-rail: var(--bg-rail);
   --background-color-overlay: var(--bg-overlay);
   --background-color-card-dim: var(--bg-card-dim);
-  --background-color-card: var(--bg-card);
-  --background-color-modal: var(--bg-modal);
-  --background-color-nav-hover: var(--bg-nav-hover);
   --background-color-input: var(--bg-input);
-  --background-color-card-hover: var(--bg-card-hover);
+  --background-color-modal: var(--bg-modal);
   --background-color-toast: var(--bg-toast);
   --background-color-fill: var(--bg-fill);
+  --background-color-selected: var(--bg-selected);
   --background-color-accent: var(--bg-accent);
   --background-color-accent-strong: var(--bg-accent-strong);
   --background-color-danger: var(--bg-danger);
@@ -112,16 +95,8 @@
   --border-color-subtle: var(--border-subtle);
   --border-color-input: var(--border-input);
   --border-color-strong: var(--border-strong);
-  --border-color-input-focus: var(--border-input-focus);
-  --border-color-card-hover: var(--border-card-hover);
-  --border-color-strong-hover: var(--border-strong-hover);
   --border-color-focus: var(--border-focus);
   --border-color-invalid: var(--border-invalid);
-  --border-color-accent-subtle: var(--border-accent-subtle);
-  --border-color-green-subtle: var(--border-green-subtle);
-  --border-color-orange-subtle: var(--border-orange-subtle);
-  --border-color-purple-subtle: var(--border-purple-subtle);
-  --border-color-danger-subtle: var(--border-danger-subtle);
   --border-color-danger: var(--border-danger);
 
   --text-color-primary: var(--text-primary);
@@ -132,6 +107,7 @@
   --text-color-on-accent: var(--text-on-accent);
   --text-color-on-solid: var(--text-on-solid);
   --text-color-accent: var(--text-accent);
+  --text-color-accent-strong: var(--text-accent-strong);
   --text-color-blue: var(--text-blue);
   --text-color-green: var(--text-green);
   --text-color-orange: var(--text-orange);
@@ -148,79 +124,72 @@
 
   /* Bob's text styles (DD-038), in the font-size namespace. Each class sets font size, line
      height, and where the style needs them letter spacing and weight: an app writes one class
-     (text-label), not text-tiny font-semibold tracking-label. A style sets no case and no
-     family, as Tailwind's text styles cannot: a label adds `uppercase`, an id adds `font-mono`.
+     (text-label), not a size, a weight and a tracking. A style sets no case and no family, as
+     Tailwind's text styles cannot: an id or a figure adds `font-mono`.
 
-     The ramp names (text-micro to text-display) are the plain style of each size. A size that needs
-     a second style gets a role name: text-id and text-label at 10.5px, text-note and text-figure
-     (1.4, a number that matters, with font-mono) at 11.5px,
-     text-subhead and text-item (1.3, a row's item title) at 12.5px, text-heading at 13.5px. A
-     style with no weight takes its parent's, so text-tiny inside a bold row stays bold. One-line styles keep the font's own line height
-     (normal), as Bob's components and the apps do today; styles for text that wraps set one.
+     Bob 2.0 puts the styles on DD-039's ramp (--fs-11 to --fs-24, whole pixels): main UI text
+     13px, meta 12px, nothing under 11px, reading text 15/24, titles at 600. Weights are 500 for
+     rows, nav and buttons, 450 for meta, 600 for headings, and never 700. A style is a role, as a
+     colour role is: several styles share a size. text-body and text-base take their parent's
+     weight. One-line styles keep the font's own line height (normal); styles for text that wraps
+     set one.
 
      No key is also a --text-color-* key (DD-033), so text-label is a style and text-muted a
      colour. `--text-*: initial` clears Tailwind's own sizes, as for colours and radii: text-xs to
      text-9xl do not exist, and text-base is Bob's 13px body default, not Tailwind's 1rem. */
   --text-*: initial;
-  --text-micro: var(--fs-micro);
+  --text-micro: var(--fs-11);
   --text-micro--line-height: normal;
-  --text-micro--letter-spacing: var(--ls-tag);
-  --text-micro--font-weight: var(--fw-bold);
-  --text-tiny: var(--fs-tiny);
+  --text-micro--font-weight: var(--fw-medium);
+  --text-tiny: var(--fs-12);
   --text-tiny--line-height: normal;
-  --text-id: var(--fs-tiny);
+  --text-tiny--font-weight: var(--fw-book);
+  --text-id: var(--fs-12);
   --text-id--line-height: normal;
-  --text-id--font-weight: var(--fw-semibold);
-  --text-label: var(--fs-tiny);
+  --text-id--font-weight: var(--fw-book);
+  --text-label: var(--fs-12);
   --text-label--line-height: normal;
-  --text-label--letter-spacing: var(--ls-label);
-  --text-label--font-weight: var(--fw-semibold);
-  --text-caption: var(--fs-caption);
+  --text-label--font-weight: var(--fw-medium);
+  --text-caption: var(--fs-12);
   --text-caption--line-height: normal;
-  --text-note: var(--fs-caption);
+  --text-caption--font-weight: var(--fw-book);
+  --text-note: var(--fs-12);
   --text-note--line-height: var(--lh-note);
-  --text-figure: var(--fs-caption);
+  --text-note--font-weight: var(--fw-book);
+  --text-figure: var(--fs-12);
   --text-figure--line-height: normal;
   --text-figure--font-weight: var(--fw-semibold);
-  --text-body: var(--fs-body);
+  --text-body: var(--fs-13);
   --text-body--line-height: normal;
-  --text-subhead: var(--fs-body);
+  --text-subhead: var(--fs-13);
   --text-subhead--line-height: normal;
   --text-subhead--font-weight: var(--fw-semibold);
-  --text-item: var(--fs-body);
+  --text-item: var(--fs-13);
   --text-item--line-height: normal;
   --text-item--font-weight: var(--fw-medium);
-  --text-base: var(--fs-base);
+  --text-base: var(--fs-13);
   --text-base--line-height: normal;
-  --text-prose: var(--fs-prose);
-  --text-prose--line-height: var(--lh-prose);
-  --text-heading: var(--fs-prose);
+  --text-heading: var(--fs-13);
   --text-heading--line-height: normal;
-  --text-heading--letter-spacing: var(--ls-heading);
-  --text-heading--font-weight: var(--fw-bold);
-  --text-title: var(--fs-title);
+  --text-heading--font-weight: var(--fw-semibold);
+  --text-prose: var(--fs-15);
+  --text-prose--line-height: var(--lh-prose);
+  --text-title: var(--fs-15);
   --text-title--line-height: var(--lh-heading);
   --text-title--letter-spacing: var(--ls-heading);
-  --text-title--font-weight: var(--fw-bold);
-  --text-headline: var(--fs-headline);
+  --text-title--font-weight: var(--fw-semibold);
+  --text-headline: var(--fs-18);
   --text-headline--line-height: var(--lh-heading);
   --text-headline--letter-spacing: var(--ls-heading);
-  --text-headline--font-weight: var(--fw-bold);
-  --text-display: var(--fs-display);
+  --text-headline--font-weight: var(--fw-semibold);
+  --text-display: var(--fs-24);
   --text-display--line-height: var(--lh-heading);
   --text-display--letter-spacing: var(--ls-heading);
-  --text-display--font-weight: var(--fw-bold);
-  /* Deprecated in 1.2: text-doc is text-display's old name. It stays through 1.x. */
-  --text-doc: var(--fs-display);
-  --text-doc--line-height: var(--lh-heading);
-  --text-doc--letter-spacing: var(--ls-heading);
-  --text-doc--font-weight: var(--fw-bold);
+  --text-display--font-weight: var(--fw-semibold);
 
-  /* Bob's letter spacing as tracking classes. DD-038 asks an app to use the text styles
-     instead; Bob's own stories and older app code still use them. Tailwind's tracking-tight to
+  /* Bob's letter spacing as a tracking class, for titles. Tailwind's tracking-tight to
      tracking-widest stay. */
   --tracking-heading: var(--ls-heading);
-  --tracking-label: var(--ls-label);
 }
 
 /* Radii, shadows and fonts. Bob's tokens already have Tailwind's names (--radius-btn,
@@ -229,12 +198,13 @@
    the keys, and `rounded-btn`, `shadow-modal` or `font-mono` read Bob's own tokens. The fonts
    point at --sans and --mono, the source tokens.
 
-   Shadows are for floating layers only. Tailwind's shadow-sm to shadow-2xl stay. */
+   Shadows draw edges (DD-039): shadow-card on a card, shadow-floating on a floating surface.
+   Tailwind's shadow-sm to shadow-2xl stay. */
 @theme inline reference {
   --font-sans: var(--sans);
   --font-mono: var(--mono);
   /* Bob owns the radius scale (DD-038): Tailwind's defaults are cleared, so rounded-md is Bob's
-     8px, not Tailwind's 6px, and rounded-2xl does not exist. `rounded` is rounded-md.
+     6px and rounded-2xl does not exist. `rounded` is rounded-md.
      rounded-none and rounded-full are not theme keys, so they stay. */
   --radius-*: initial;
   --radius: var(--radius);
@@ -246,25 +216,28 @@
   --radius-btn: var(--radius-btn);
   --radius-chip: var(--radius-chip);
   --radius-kbd: var(--radius-kbd);
-  --shadow-toast: var(--shadow-toast);
-  --shadow-popup: var(--shadow-popup);
-  --shadow-modal: var(--shadow-modal);
-  --shadow-overlay: var(--shadow-overlay);
+  --shadow-card: var(--shadow-card);
+  --shadow-floating: var(--shadow-floating);
   --shadow-panel: var(--shadow-panel);
 }
 
 /* Bob's animations, as Tailwind theme keys: an app writes animate-live, animate-card-in,
-   animate-toast-in or animate-slide-in (best as motion-safe:animate-live), and a build writes
-   a keyframe only when something uses its key. Bob's components run them only under
-   motion-safe (prefers-reduced-motion: no-preference).
+   animate-toast-in, animate-slide-in, animate-slide-out or animate-modal-in (best as
+   motion-safe:animate-live), and a build writes a keyframe only when something uses its key.
+   Bob's components run them only under motion-safe (prefers-reduced-motion: no-preference).
    live is Bob's own pulse (to 0.45 opacity over 1.8s). It is not named pulse, so Tailwind's
    animate-pulse (0.5 over 2s) and its keyframe stay as they are in an app; the Storybook story
-   Foundations / Animations / Live dot compares the two and animate-ping. */
+   Foundations / Animations / Live dot compares the two and animate-ping.
+   DD-039's motion: the detail panel slides 8px and fades in 180ms (slide-in) and closes in
+   120ms (slide-out). A modal or quick open fades in 150ms from 98% scale (modal-in). Menus and
+   popovers open with no animation. The toast stays as it was. */
 @theme {
   --animate-live: live-pulse 1.8s ease-in-out infinite;
   --animate-card-in: card-in 0.18s ease;
   --animate-toast-in: toast-in 0.18s ease;
   --animate-slide-in: slide-in 0.18s ease;
+  --animate-slide-out: slide-out 0.12s ease forwards;
+  --animate-modal-in: modal-in 0.15s ease;
 
   @keyframes live-pulse {
     0%,
@@ -297,7 +270,27 @@
   }
   @keyframes slide-in {
     from {
-      transform: translateX(24px);
+      transform: translateX(8px);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+  @keyframes slide-out {
+    from {
+      transform: none;
+      opacity: 1;
+    }
+    to {
+      transform: translateX(8px);
+      opacity: 0;
+    }
+  }
+  @keyframes modal-in {
+    from {
+      transform: scale(0.98);
       opacity: 0;
     }
     to {

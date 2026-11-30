@@ -24,8 +24,8 @@ export function Avatar({ initials = '?', tone = 'neutral', size = 18, style }: A
       style={{
         width: size,
         height: size,
-        borderRadius: size >= 24 ? 8 : '50%',
-        fontSize: size >= 24 ? '11px' : '9px',
+        borderRadius: size >= 24 ? 'var(--radius)' : '50%',
+        fontSize: size >= 24 ? 'var(--fs-12)' : 'var(--fs-11)',
         ...style,
       }}
     >

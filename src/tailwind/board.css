@@ -1,27 +1,31 @@
 /* Board components: ListRow, NavRow, SectionLabel, TicketCard. */
 
-/* ListRow */
+/* ListRow: 33px, no dividers. Hover is the fill one level up, and it comes and goes at once.
+   A done row is at 50% opacity, and full opacity under the pointer (DD-039). */
 @utility list-row {
   display: flex;
-  align-items: baseline;
-  gap: 10px;
-  padding: 9px 12px;
-  border-radius: var(--radius);
+  align-items: center;
+  gap: 8px;
+  min-height: var(--row-h);
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   min-width: 0;
   background: transparent;
   font-family: var(--sans);
   &:hover {
-    background: var(--bg-card);
+    background: var(--bg-panel-hover);
   }
 }
 @utility list-row-done {
-  opacity: 0.55;
+  opacity: 0.5;
+  &:hover {
+    opacity: 1;
+  }
 }
 @utility list-row-id {
+  @apply text-id;
   font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 600;
   flex-shrink: 0;
 }
 @utility list-row-title {
@@ -37,50 +41,51 @@
   text-decoration-color: var(--decoration-strike);
 }
 @utility list-row-meta {
+  @apply text-caption;
   display: flex;
   align-items: baseline;
   gap: 6px;
-  font-size: 10.5px;
   color: var(--text-muted);
   flex-shrink: 0;
   margin-left: auto;
 }
 @utility list-row-age {
+  @apply text-tiny;
   font-family: var(--mono);
-  font-size: 10px;
-  color: var(--text-faint);
+  color: var(--text-muted);
   flex-shrink: 0;
-  width: 30px;
+  width: 32px;
   text-align: right;
 }
 
-/* NavRow */
+/* NavRow: 28px. Hover is the frame's hover fill, at once. The current item takes the
+   selection fill and primary text; its weight stays 500. */
 @utility nav-row {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 6px 10px;
+  gap: 8px;
+  min-height: var(--nav-h);
+  padding: 0 8px;
   border: none;
-  border-radius: var(--radius-btn);
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--text-secondary);
-  font-size: 12.5px;
-  font-weight: 400;
+  font-size: var(--fs-13);
+  font-weight: var(--fw-medium);
   width: 100%;
   text-align: left;
   font-family: var(--sans);
   cursor: pointer;
   &:hover {
-    background: var(--bg-nav-hover);
+    background: var(--bg-app-hover);
     color: var(--text-primary);
   }
 }
 @utility nav-row-active {
-  background: var(--bg-card-hover);
+  background: var(--bg-selected);
   color: var(--text-primary);
-  font-weight: 600;
   &:hover {
-    background: var(--bg-card-hover);
+    background: var(--bg-selected);
   }
 }
 @utility nav-row-label {
@@ -90,21 +95,18 @@
   min-width: 0;
 }
 @utility nav-row-count {
+  @apply text-tiny;
   margin-left: auto;
   font-family: var(--mono);
-  font-size: 10.5px;
   color: var(--text-muted);
 }
 
-/* SectionLabel */
+/* SectionLabel: sentence case, 12px, 500, in the meta grey, with no letter spacing. */
 @utility section-label {
+  @apply text-label;
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--text-muted);
   font-family: var(--sans);
 }
@@ -112,18 +114,19 @@
   margin-left: auto;
 }
 
-/* TicketCard. The border colour comes in as --tc-border from the emphasis and kind props;
-   the hover border overrides it. --animate-live is a theme key in src/tailwind/theme.css. */
+/* TicketCard. No border: a soft shadow draws the edge (DD-039). Hover lifts the fill one level,
+   at once, and fades back in --dur. --animate-live is a theme key in src/tailwind/theme.css. */
 @utility ticket-card {
   background: var(--bg-card);
-  border: 1px solid var(--tc-border, var(--border-subtle));
-  border-radius: var(--radius);
-  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+  padding: 12px;
   cursor: pointer;
-  transition: border-color 0.12s ease;
+  transition: background-color var(--dur) var(--ease);
   font-family: var(--sans);
   &:hover {
-    border-color: var(--border-card-hover);
+    background: var(--bg-card-hover);
+    transition-duration: 0s;
   }
 }
 @utility ticket-card-head {
@@ -144,27 +147,29 @@
   }
 }
 @utility ticket-card-id {
+  @apply text-id;
   font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 600;
+  color: var(--text-muted);
 }
+/* The kind and the priority: grey meta words in sentence case. Urgent priority keeps its
+   colour (TicketCard sets it). */
 @utility ticket-card-kind {
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: var(--ls-tag);
-  text-transform: uppercase;
+  @apply text-micro;
+  font-weight: var(--fw-book);
+  color: var(--text-muted);
+  text-transform: capitalize;
 }
 @utility ticket-card-priority {
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: var(--ls-tag);
-  text-transform: uppercase;
+  @apply text-micro;
+  font-weight: var(--fw-book);
+  color: var(--text-muted);
+  text-transform: capitalize;
 }
 @utility ticket-card-age {
+  @apply text-tiny;
   margin-left: auto;
   font-family: var(--mono);
-  font-size: 10px;
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 @utility ticket-card-title {
   /* text-item, with a line height of its own: a card title wraps. */
@@ -175,16 +180,16 @@
 @utility ticket-card-foot {
   display: flex;
   align-items: center;
-  gap: 7px;
-  margin-top: 7px;
+  gap: 8px;
+  margin-top: 8px;
   flex-wrap: wrap;
 }
 @utility ticket-card-blocked {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: var(--fs-11);
   color: var(--text-orange);
   background: var(--bg-orange-tint);
-  padding: 1px 6px;
+  padding: 2px 6px;
   border-radius: var(--radius-kbd);
 }
 @utility ticket-card-track {
@@ -203,11 +208,11 @@
   border-radius: var(--radius-xs);
 }
 @utility ticket-card-note {
-  font-size: 10.5px;
+  @apply text-caption;
   color: var(--text-muted);
 }
 @utility ticket-card-count {
+  @apply text-tiny;
   font-family: var(--mono);
-  font-size: 10.5px;
   color: var(--text-secondary);
 }

@@ -3,14 +3,6 @@ import { clickable } from './clickable';
 
 export type TicketKind = 'research' | 'probe' | 'grill' | 'task' | 'gap';
 
-const KIND_COLORS: Record<TicketKind, string> = {
-  research: 'var(--text-blue)',
-  probe: 'var(--text-purple)',
-  grill: 'var(--text-orange)',
-  task: 'var(--text-green)',
-  gap: 'var(--text-yellow)',
-};
-
 export interface TicketCardProps {
   id?: React.ReactNode;
   kind?: TicketKind;
@@ -20,12 +12,14 @@ export interface TicketCardProps {
   blocked?: React.ReactNode;
   progress?: { done: number; total: number };
   live?: boolean;
+  /** Kept for 1.x callers. Since 2.0 (DD-039) a card shows no colour for it: colour names a kind
+   * or a state only, as a small mark, and the kind marks wait for SB-027. */
   emphasis?: 'sdd' | 'plan';
   /** A type label in the head, for records that have no ticket kind, for example MAP or PLAN. */
   label?: { text: string; color?: string };
   /** Small grey text in the foot, for example "3 comments" or "4 linked". */
   note?: React.ReactNode;
-  /** The id's colour when the card has no kind. */
+  /** The id's colour. Ids are grey (DD-039): the default is `var(--text-muted)`. */
   idColor?: string;
   onClick?: () => void;
   style?: React.CSSProperties;
@@ -40,50 +34,29 @@ export function TicketCard({
   blocked,
   progress,
   live,
-  emphasis,
   label,
   note,
   idColor,
   onClick,
   style,
 }: TicketCardProps) {
-  // Border/shadow are data-driven (emphasis/kind); the hover border comes from CSS (:hover)
-  // overriding the --tc-border custom property, so no hover state hook is needed.
-  let border = 'var(--border-subtle)';
-  let shadow = 'none';
-  if (emphasis === 'sdd') {
-    border = 'var(--border-accent-subtle)';
-    shadow = 'var(--glow-accent)';
-  } else if (emphasis === 'plan') border = 'var(--border-green-subtle)';
-  else if (kind === 'grill') border = 'var(--border-orange-subtle)';
-  else if (kind === 'probe') border = 'var(--border-purple-subtle)';
-
+  // DD-039: the card's edge is its shadow (CSS), and its id, kind and priority are grey meta
+  // text. Only urgent priority keeps a colour: it is a state that needs you.
   return (
-    <div
-      {...clickable(onClick)}
-      className="ticket-card"
-      style={{ ['--tc-border' as string]: border, boxShadow: shadow, ...style } as React.CSSProperties}
-    >
+    <div {...clickable(onClick)} className="ticket-card" style={style}>
       <div className="ticket-card-head">
         {live && <span className="ticket-card-live" />}
-        <span className="ticket-card-id" style={{ color: (kind && KIND_COLORS[kind]) || idColor || 'var(--text-secondary)' }}>
+        <span className="ticket-card-id" style={idColor ? { color: idColor } : undefined}>
           {id}
         </span>
-        {kind && (
-          <span className="ticket-card-kind" style={{ color: KIND_COLORS[kind] }}>
-            {kind}
-          </span>
-        )}
+        {kind && <span className="ticket-card-kind">{kind}</span>}
         {!kind && label && (
-          <span className="ticket-card-kind" style={{ color: label.color || 'var(--text-secondary)' }}>
+          <span className="ticket-card-kind" style={label.color ? { color: label.color } : undefined}>
             {label.text}
           </span>
         )}
         {priority && (
-          <span
-            className="ticket-card-priority"
-            style={{ color: priority === 'critical' ? 'var(--text-danger)' : 'var(--text-orange)' }}
-          >
+          <span className="ticket-card-priority" style={priority === 'critical' ? { color: 'var(--text-danger-soft)' } : undefined}>
             {priority}
           </span>
         )}

@@ -2,28 +2,27 @@
 
 /* FormRow */
 @utility form-row {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
+/* A field's label: a section label's style (12px, 500, sentence case, the meta grey). */
 @utility form-label {
+  @apply text-label;
   display: block;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--text-muted);
   margin-bottom: 6px;
   font-family: var(--sans);
 }
 
-/* Input */
+/* Input: 32px, with a visible 1px border (DD-039). */
 @utility input {
   width: 100%;
+  height: var(--control-md);
   background: var(--bg-input);
   border: 1px solid var(--border-input);
   border-radius: var(--radius-btn);
   color: var(--text-primary);
-  font-size: 12.5px;
-  padding: 8px 10px;
+  font-size: var(--fs-13);
+  padding: 0 12px;
   font-family: var(--sans);
   &:focus {
     border-color: var(--border-focus);
@@ -37,15 +36,14 @@
 /* SearchInput: a live input (search, search-expand), or a button with a key hint (search-kbd). */
 @utility search {
   width: 100%;
-  padding: 5px 10px;
+  height: var(--control-sm);
+  padding: 0 8px;
   background: var(--bg-input);
   border: 1px solid var(--border-input);
   border-radius: var(--radius-btn);
   color: var(--text-primary);
-  font-size: 12px;
-  transition:
-    width 0.15s ease,
-    border-color 0.15s ease;
+  font-size: var(--fs-12);
+  transition: width var(--dur) var(--ease);
   font-family: var(--sans);
   &:focus {
     border-color: var(--border-focus);
@@ -61,31 +59,33 @@
     width: 210px;
   }
 }
+/* Hover changes the fill, not the border (DD-039). */
 @utility search-kbd {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 10px;
+  height: var(--control-sm);
+  padding: 0 8px;
   background: var(--bg-input);
   border: 1px solid var(--border-input);
   border-radius: var(--radius-btn);
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: var(--fs-12);
   width: 100%;
   text-align: left;
   font-family: var(--sans);
   cursor: pointer;
   &:hover {
-    border-color: var(--border-input-focus);
+    background: var(--bg-panel-hover);
     color: var(--text-secondary);
   }
 }
 @utility search-kbd-hint {
   margin-left: auto;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: var(--fs-11);
   background: var(--bg-fill);
-  padding: 1px 5px;
+  padding: 2px 4px;
   border-radius: var(--radius-kbd);
 }
 
@@ -102,10 +102,11 @@
   border: 1px solid var(--border-input);
   border-radius: var(--radius-btn);
   color: var(--text-primary);
-  font-size: 12.5px;
-  /* Input's metrics (line-height normal, 8px top and bottom), so the two are the same height. */
+  font-size: var(--fs-13);
+  /* Input's height, so the two line up. */
+  height: var(--control-md);
   line-height: normal;
-  padding: 8px 8px 8px 10px;
+  padding: 0 8px 0 12px;
   font-family: var(--sans);
   text-align: left;
   white-space: nowrap;
@@ -147,27 +148,11 @@
   min-width: var(--anchor-width);
   background: var(--bg-modal);
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-toast);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-floating);
   font-family: var(--sans);
   outline: none;
-  transform-origin: var(--transform-origin);
-  @variant motion-safe {
-    transition:
-      opacity 0.1s ease,
-      transform 0.1s ease;
-    &[data-starting-style],
-    &[data-ending-style] {
-      opacity: 0;
-      transform: scale(0.98);
-    }
-    /* Over the trigger (alignItemWithTrigger), the list appears at once, as a native one does. */
-    &[data-side='none'] {
-      transition: none;
-      transform: none;
-      opacity: 1;
-    }
-  }
+  /* A menu opens and closes with no animation (DD-039). */
 }
 /* The list scrolls; Base UI shows a scroll arrow at an end that has more items. */
 @utility select-list {
@@ -178,23 +163,29 @@
   padding: 4px;
   scroll-padding-block: 20px;
 }
+/* 28px. The selected item takes the selection fill; the item under the pointer or the keys takes
+   the floating surface's hover fill. */
 @utility select-item {
   position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
-  /* 1px border + 4px list padding + 6px here = the trigger's 1px border + 10px padding, so an
+  min-height: var(--control-sm);
+  /* 1px border + 4px list padding + 8px here = the trigger's 1px border + 12px padding, so an
      item's text lines up with the trigger's value when the list opens over it. */
-  padding: 6px 28px 6px 6px;
+  padding: 0 32px 0 8px;
   border-radius: var(--radius-chip);
   color: var(--text-primary);
-  font-size: 12.5px;
+  font-size: var(--fs-13);
   line-height: 1.25;
   cursor: default;
   user-select: none;
   outline: none;
+  &[data-selected] {
+    background: var(--bg-selected);
+  }
   &[data-highlighted] {
-    background: var(--bg-card-hover);
+    background: var(--bg-floating-hover);
   }
   &[data-disabled] {
     opacity: 0.5;
@@ -215,17 +206,14 @@
   padding: 2px 0;
 }
 @utility select-label {
-  padding: 6px 6px 4px;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  @apply text-label;
+  padding: 6px 8px 4px;
   color: var(--text-muted);
 }
 @utility select-separator {
   height: 1px;
   margin: 4px -4px;
-  background: var(--border-subtle);
+  background: var(--border-strong);
 }
 /* Base UI positions the arrows (position: absolute). */
 @utility select-scroll-arrow {
@@ -241,11 +229,11 @@
 }
 @utility select-scroll-up {
   top: 0;
-  border-radius: var(--radius) var(--radius) 0 0;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
 }
 @utility select-scroll-down {
   bottom: 0;
-  border-radius: 0 0 var(--radius) var(--radius);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
 }
 
 /* Textarea */
@@ -255,8 +243,8 @@
   border: 1px solid var(--border-input);
   border-radius: var(--radius-btn);
   color: var(--text-primary);
-  font-size: 12.5px;
-  padding: 8px 10px;
+  font-size: var(--fs-13);
+  padding: 8px 12px;
   resize: vertical;
   line-height: 1.5;
   font-family: var(--sans);

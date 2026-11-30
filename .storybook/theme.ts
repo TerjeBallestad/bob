@@ -18,7 +18,7 @@ export function bobTheme(tokens: Tokens, version: string) {
     appBg: c('--bg-sidebar'),
     appContentBg: c('--bg-app'),
     appPreviewBg: c('--bg-app'),
-    appHoverBg: c('--bg-nav-hover'),
+    appHoverBg: c('--bg-app-hover'),
     appBorderColor: c('--border-subtle'),
     appBorderRadius: 8,
 

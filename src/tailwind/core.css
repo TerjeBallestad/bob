@@ -1,41 +1,52 @@
 /* Core components: Button, Chip, Avatar, Kbd, ProgressBar, SegToggle, StatusDot. */
 
-/* Button */
+/* Button. Hover changes the fill, at once; leaving fades it out in --dur (DD-039). Heights
+   are the control sizes: xs 24px, sm 28px, md 32px. */
 @utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   border: 1px solid transparent;
   border-radius: var(--radius-btn);
   font-family: var(--sans);
+  font-weight: var(--fw-medium);
+  line-height: normal;
+  white-space: nowrap;
   transition:
-    filter 0.1s ease,
-    color 0.1s ease,
-    border-color 0.1s ease;
+    filter var(--dur) var(--ease),
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
   cursor: pointer;
+  &:hover:not(:disabled) {
+    transition-duration: 0s;
+  }
   &:disabled {
     cursor: default;
     opacity: 0.5;
   }
 }
 
-/* xs: a 10.5px label with 1px by 6px around it (the border and 0 5px), the padding of a mono
-   chip, for a button inside a dense row. About 16px high: under WCAG 2.2's 24px target. */
+/* xs: for a button inside a dense row. 24px high, WCAG 2.2's target size. */
 @utility btn-xs {
-  font-size: var(--fs-tiny);
-  padding: 0 5px;
-  border-radius: var(--radius-kbd);
+  font-size: var(--fs-12);
+  height: var(--control-xs);
+  padding: 0 8px;
 }
 @utility btn-sm {
-  font-size: 11.5px;
-  padding: 4px 10px;
+  font-size: var(--fs-12);
+  height: var(--control-sm);
+  padding: 0 12px;
 }
 @utility btn-md {
-  font-size: 12px;
-  padding: 6px 14px;
+  font-size: var(--fs-13);
+  height: var(--control-md);
+  padding: 0 12px;
 }
 
 @utility btn-primary {
   background: var(--bg-accent);
   color: var(--text-on-accent);
-  font-weight: 600;
   &:hover:not(:disabled) {
     filter: brightness(1.12);
   }
@@ -44,25 +55,23 @@
   background: var(--bg-input);
   color: var(--text-secondary);
   border: 1px solid var(--border-input);
-  font-weight: 600;
   &:hover:not(:disabled) {
-    filter: brightness(1.12);
+    background: var(--bg-panel-hover);
+    color: var(--text-primary);
   }
 }
 @utility btn-ghost {
   background: transparent;
   color: var(--text-secondary);
-  border: 1px solid var(--border-strong);
-  font-weight: 500;
+  border: 1px solid var(--border-input);
   &:hover:not(:disabled) {
+    background: var(--bg-panel-hover);
     color: var(--text-primary);
-    border-color: var(--border-strong-hover);
   }
 }
 @utility btn-accent {
   background: var(--bg-accent-strong);
   color: var(--text-on-solid);
-  font-weight: 600;
   &:hover:not(:disabled) {
     filter: brightness(1.12);
   }
@@ -70,7 +79,6 @@
 @utility btn-danger {
   background: var(--bg-danger);
   color: var(--text-on-solid);
-  font-weight: 600;
   &:hover:not(:disabled) {
     filter: brightness(1.12);
   }
@@ -78,20 +86,18 @@
 @utility btn-danger-ghost {
   background: transparent;
   color: var(--text-danger-soft);
-  border: 1px solid var(--border-strong);
-  font-weight: 500;
+  border: 1px solid var(--border-input);
   &:hover:not(:disabled) {
-    color: var(--text-danger);
-    border-color: var(--border-danger-subtle);
+    background: var(--bg-danger-tint);
+    color: var(--text-danger-strong);
   }
 }
 
 /* A quiet destructive action inside a row: the danger tint, with text that passes AA on it
-   (--text-danger-soft, 5.5:1 on a card; --text-danger would be 4.1:1). */
+   (--text-danger-soft). */
 @utility btn-danger-tint {
   background: var(--bg-danger-tint);
   color: var(--text-danger-soft);
-  font-weight: 500;
   &:hover:not(:disabled) {
     color: var(--text-danger-strong);
   }
@@ -101,6 +107,7 @@
    parent, so an app sets them with utilities (text-tiny text-muted). It keeps btn's cursor,
    disabled style and the focus ring. Button renders it without a size class. */
 @utility btn-text {
+  display: inline;
   border: none;
   background: transparent;
   padding: 0;
@@ -114,25 +121,25 @@
 @utility chip {
   display: inline-block;
   font-family: var(--sans);
-  font-size: 10.5px;
-  font-weight: 400;
+  font-size: var(--fs-12);
+  font-weight: var(--fw-book);
   padding: 2px 8px;
   border-radius: var(--radius-chip);
   white-space: nowrap;
 }
 @utility chip-mono {
   font-family: var(--mono);
-  font-size: 10px;
-  padding: 1px 6px;
+  font-size: var(--fs-11);
+  padding: 2px 6px;
   border-radius: var(--radius-kbd);
 }
 
 @utility chip-neutral {
   color: var(--text-secondary);
-  background: var(--bg-input);
+  background: var(--bg-fill);
 }
 @utility chip-accent {
-  color: var(--text-accent);
+  color: var(--text-accent-strong);
   background: var(--bg-accent-tint);
 }
 @utility chip-blue {
@@ -148,7 +155,7 @@
   background: var(--bg-orange-tint);
 }
 @utility chip-danger {
-  color: var(--text-danger);
+  color: var(--text-danger-soft);
   background: var(--bg-danger-tint);
 }
 @utility chip-yellow {
@@ -158,7 +165,7 @@
 @utility chip-claim {
   color: var(--text-claim);
   background: var(--bg-claim-tint);
-  font-weight: 600;
+  font-weight: var(--fw-medium);
 }
 
 /* Avatar. Size, radius and font size come from the size prop, inline. */
@@ -168,7 +175,7 @@
   justify-content: center;
   flex-shrink: 0;
   font-family: var(--sans);
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
 }
 @utility avatar-gold {
   background: var(--bg-gold-tint);
@@ -190,9 +197,9 @@
 /* Kbd */
 @utility kbd {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: var(--fs-11);
   background: var(--bg-fill);
-  padding: 1px 5px;
+  padding: 2px 4px;
   border-radius: var(--radius-kbd);
   color: var(--text-secondary);
 }
@@ -211,32 +218,37 @@
   border-radius: var(--radius-xs);
 }
 
-/* SegToggle */
+/* SegToggle: segmented tabs, the one pill shape in Bob (DD-039). 28px high. The pressed
+   segment takes the selection fill; its weight stays. */
 @utility seg {
   display: inline-flex;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-btn);
+  height: var(--control-sm);
+  border: 1px solid var(--border-input);
+  border-radius: 9999px;
   overflow: hidden;
-  font-size: 11.5px;
+  font-size: var(--fs-12);
 }
 @utility seg-opt {
-  padding: 4px 10px;
+  padding: 0 12px;
   border: none;
+  border-radius: 9999px;
   background: transparent;
   color: var(--text-muted);
-  font-weight: 400;
+  font-weight: var(--fw-medium);
   font-family: var(--sans);
-  font-size: 11.5px;
+  font-size: var(--fs-12);
   cursor: pointer;
+  &:hover {
+    color: var(--text-primary);
+  }
   /* .seg clips its children (overflow: hidden), so the focus ring goes inside. */
   &:focus-visible {
     outline-offset: calc(-1 * var(--focus-ring-width));
   }
 }
 @utility seg-active {
-  background: var(--bg-card-hover);
+  background: var(--bg-selected);
   color: var(--text-primary);
-  font-weight: 600;
 }
 
 /* StatusDot. Size, shape and colour come from props, inline. */

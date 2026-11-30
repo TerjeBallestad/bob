@@ -1,29 +1,50 @@
-/* PM Board — radii, shadows, structure */
+/* Bob: radii, shadows, sizes, space and motion (DD-039). */
 :root {
-  /* Radius: size steps, then role names (rounded-btn) for sizes between the steps. */
+  /* Radius: size steps, then role names (rounded-btn) for what each size is for. */
   --radius-xs: 2px; /* progress bars, swatches */
-  --radius-sm: 4px;
-  --radius: 8px; /* rounded-md: cards, rows, toasts */
+  --radius-sm: 4px; /* nav items, rows, cards, chips */
+  --radius: 6px; /* rounded-md: buttons and inputs */
   --radius-lg: 10px;
-  --radius-xl: 12px;
-  --radius-btn: 7px;
-  --radius-chip: 5px;
+  --radius-xl: 12px; /* floating surfaces and the inset panel */
+  --radius-btn: var(--radius);
+  --radius-chip: var(--radius-sm);
   --radius-kbd: var(--radius-sm);
-  --shadow-modal: 0 24px 60px var(--black-a50);
-  --shadow-overlay: -24px 0 60px var(--black-a55);
-  --shadow-toast: 0 8px 24px var(--black-a40);
-  --shadow-popup: 0 12px 32px var(--black-a45); /* a list that drops from a field */
+  /* Edges. A card has no border: a soft shadow draws its edge. A floating surface has a 1px
+     --border-strong border and a three-layer soft shadow. */
+  --shadow-card: 0 1px 3px var(--black-a50), 0 0 0 0.5px var(--black-a40);
+  --shadow-floating: 0 3px 8px var(--black-a12), 0 2px 5px var(--black-a12), 0 1px 1px var(--black-a12);
   --shadow-panel: 0 28px 64px -22px var(--black-a75); /* a panel alone over a picture */
-  --glow-accent: 0 0 0 1px var(--indigo-9-a12);
   --glow-green: 0 0 6px var(--green-9-a70);
+  /* Structure */
   --sidebar-w: 226px;
-  --rail-w: 290px;
-  --topbar-h: 48px;
+  --rail-w: 290px; /* a right rail: DD-039 has none that stays open */
+  --topbar-h: 44px;
+  --panel-inset: 8px; /* the content panel's gap to the frame */
+  --column-w: 272px; /* a kanban column */
+  --column-gap: 12px;
+  /* Sizes: a list row, a nav item, and the three control heights. No control is under 24px. */
+  --row-h: 33px;
+  --nav-h: 28px;
+  --control-xs: 24px;
+  --control-sm: 28px;
+  --control-md: 32px;
+  /* Space: the steps padding, margin and gap take. */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  /* Motion. Hover appears at once and fades out in --dur on buttons and cards. The detail
+     panel opens in --dur-slow and closes in --dur-fast. Under prefers-reduced-motion every
+     transition is instant (src/tokens/base.css). */
   --ease: ease; /* @kind other */
-  --dur-fast: 0.1s; /* @kind other */
-  --dur: 0.12s; /* @kind other */
+  --dur-fast: 0.12s; /* @kind other */
+  --dur: 0.15s; /* @kind other */
   --dur-slow: 0.18s; /* @kind other */
   /* Keyboard focus: an --outline-focus ring (src/tokens/base.css) */
-  --focus-ring-width: 2px;
+  --focus-ring-width: 1px;
   --focus-ring-offset: 2px;
 }

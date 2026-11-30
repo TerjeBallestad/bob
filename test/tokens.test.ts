@@ -2,14 +2,16 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import {
   COLOR_LITERAL,
+  LEVELS,
+  NO_META,
   PAIRS,
   ROLE_GROUPS,
   SURFACES,
   TEXT_ROLES,
   Tokens,
   contrast,
+  lch,
   luminance,
-  normalize,
   pairBackground,
   parseColor,
   parseDecls,
@@ -20,34 +22,9 @@ const dir = new URL('../src/tokens/', import.meta.url);
 const files = readdirSync(dir).filter((f) => f.endsWith('.css'));
 const css = Object.fromEntries(files.map((f) => [f, readFileSync(new URL(f, dir), 'utf8')]));
 const tokens = new Tokens(...Object.values(css));
-const v020: Record<string, string> = JSON.parse(readFileSync(new URL('./fixtures/tokens-0.2.0.json', import.meta.url), 'utf8'));
-const old = new Tokens(Object.entries(v020).map(([n, v]) => `${n}: ${v};`).join('\n'));
-const renames: Record<string, string[]> = JSON.parse(readFileSync(new URL('./fixtures/renames-1.0.json', import.meta.url), 'utf8'));
-delete (renames as Record<string, unknown>)._;
 const strip = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, '');
 
 describe('colour tokens', () => {
-  it('give each 0.x role its 1.0 names, with the same value, and drop the 0.x name (DD-033)', () => {
-    for (const [name, names] of Object.entries(renames)) {
-      if (!names.includes(name)) expect(tokens.decls.has(name), `${name} is gone in 1.0`).toBe(false);
-      for (const n of names) {
-        expect(tokens.decls.has(n), n).toBe(true);
-        expect(normalize(tokens.resolve(`var(${n})`)), `${name} -> ${n}`).toBe(normalize(old.resolve(v020[name])));
-      }
-    }
-    // Every 0.2.0 colour role is in the table.
-    const colourRoles = Object.keys(v020).filter((n) => parseColor(old.resolve(`var(${n})`)));
-    expect(colourRoles.sort()).toEqual(Object.keys(renames).sort());
-  });
-
-  it('keep every 0.2.0 token that is not a colour role, with the same value', () => {
-    for (const [name, value] of Object.entries(v020)) {
-      if (name in renames) continue;
-      expect(tokens.decls.has(name), name).toBe(true);
-      expect(normalize(tokens.resolve(`var(${name})`)), name).toBe(normalize(old.resolve(value)));
-    }
-  });
-
   it('name each role like its class: --bg-*, --border-*, --text-*, --decoration-*, --outline-*', () => {
     for (const r of tokens.roles().filter((r) => !r.startsWith('--shadow') && !r.startsWith('--glow')))
       expect(r, r).toMatch(/^--(bg|border|text|decoration|outline)-[a-z0-9-]+$/);
@@ -98,6 +75,35 @@ describe('colour tokens', () => {
   });
 });
 
+describe('surfaces (DD-039)', () => {
+  it('are four levels at L* 4.5, 8.5, 12.5 and 16.5, near-neutral at hue 275', () => {
+    const want = [4.5, 8.5, 12.5, 16.5];
+    LEVELS.forEach((level, i) => {
+      const [L, C] = lch(tokens.color(level));
+      expect(L, level).toBeCloseTo(want[i], 0);
+      // Chroma 1.5 or less, give or take the rounding of an 8-bit value this dark.
+      expect(C, level).toBeLessThan(2);
+    });
+  });
+
+  it('give each level one hover fill: the next level up, and one step above floating', () => {
+    const hovers = ['--bg-app-hover', '--bg-panel-hover', '--bg-card-hover', '--bg-floating-hover'];
+    hovers.slice(0, 3).forEach((h, i) => expect(tokens.stepFor(h), h).toBe(tokens.stepFor(LEVELS[i + 1])));
+    const [top] = lch(tokens.color('--bg-floating-hover'));
+    expect(top).toBeGreaterThan(lch(tokens.color('--bg-floating'))[0] + 3);
+  });
+
+  it('map every background a surface uses onto a level or a hover fill', () => {
+    const levelSteps = new Set([...LEVELS, '--bg-floating-hover'].map((l) => tokens.stepFor(l)));
+    for (const bg of ['--bg-sunken', '--bg-sidebar', '--bg-rail', '--bg-overlay', '--bg-card-dim', '--bg-input', '--bg-modal', '--bg-toast'])
+      expect(levelSteps.has(tokens.stepFor(bg)), bg).toBe(true);
+  });
+
+  it('give an input a visible border, at L* 20 or more', () => {
+    expect(lch(tokens.color('--border-input'))[0]).toBeGreaterThanOrEqual(20);
+  });
+});
+
 describe('contrast', () => {
   // The findings TOKENS.md states. A colour change that moves a pair across 4.5:1 fails here,
   // and the doc changes with it.
@@ -108,15 +114,19 @@ describe('contrast', () => {
       for (const bg of SURFACES) expect(failsAA(fg, bg), `${fg} on ${bg}`).toBe(false);
   });
 
-  it('text-muted and text-faint fail AA on every surface', () => {
-    for (const fg of ['--text-muted', '--text-faint'])
-      for (const bg of SURFACES) expect(failsAA(fg, bg), `${fg} on ${bg}`).toBe(true);
+  it('text-muted, the meta grey, passes AA on every surface it sits on (DD-039)', () => {
+    for (const bg of SURFACES.filter((b) => !NO_META.includes(b))) expect(failsAA('--text-muted', bg), `--text-muted on ${bg}`).toBe(false);
+    expect(NO_META).toEqual(['--bg-floating-hover']);
+  });
+
+  it('text-faint fails AA on every surface: it is for placeholders and disabled text only', () => {
+    for (const bg of SURFACES) expect(failsAA('--text-faint', bg), `--text-faint on ${bg}`).toBe(true);
     expect(TEXT_ROLES).toEqual(['--text-primary', '--text-reading', '--text-secondary', '--text-muted', '--text-faint']);
   });
 
   it('the colour pairs in use: these fail AA', () => {
     const failing = PAIRS.filter((p) => contrast(tokens.color(p.fg), pairBackground(tokens, p)) < 4.5).map((p) => p.use);
-    expect(failing).toEqual(['Button danger', 'Chip danger']);
+    expect(failing).toEqual(['Button danger']);
   });
 });
 

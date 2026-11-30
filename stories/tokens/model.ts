@@ -60,6 +60,23 @@ export function luminance({ r, g, b }: Rgba): number {
   return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
 }
 
+/** CIE L*, C* and hue (D65) of an opaque colour: how light a grey looks, and how far it is from neutral. */
+export function lch({ r, g, b }: Rgba): [number, number, number] {
+  const lin = (n: number) => {
+    const s = n / 255;
+    return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  };
+  const [R, G, B] = [lin(r), lin(g), lin(b)];
+  const X = (0.4124564 * R + 0.3575761 * G + 0.1804375 * B) / 0.95047;
+  const Y = 0.2126729 * R + 0.7151522 * G + 0.072175 * B;
+  const Z = (0.0193339 * R + 0.119192 * G + 0.9503041 * B) / 1.08883;
+  const f = (t: number) => (t > 216 / 24389 ? Math.cbrt(t) : ((24389 / 27) * t + 16) / 116);
+  const [fx, fy, fz] = [f(X), f(Y), f(Z)];
+  const A = 500 * (fx - fy);
+  const Bb = 200 * (fy - fz);
+  return [116 * fy - 16, Math.hypot(A, Bb), ((Math.atan2(Bb, A) * 180) / Math.PI + 360) % 360];
+}
+
 /** A colour with alpha, painted over an opaque one. */
 export function over(top: Rgba, under: Rgba): Rgba {
   const a = top.a;
@@ -130,36 +147,53 @@ export class Tokens {
 
 /** Text roles and the surfaces they sit on, for the contrast table. */
 export const TEXT_ROLES = ['--text-primary', '--text-reading', '--text-secondary', '--text-muted', '--text-faint'];
+/** The four surface levels (DD-039), their hover fills, and the roles that use a level. */
+export const LEVELS = ['--bg-app', '--bg-panel', '--bg-card', '--bg-floating'];
 export const SURFACES = [
-  '--bg-sunken',
   '--bg-app',
-  '--bg-rail',
+  '--bg-panel',
+  '--bg-card',
+  '--bg-floating',
+  '--bg-app-hover',
+  '--bg-panel-hover',
+  '--bg-card-hover',
+  '--bg-floating-hover',
+  '--bg-sunken',
   '--bg-sidebar',
+  '--bg-rail',
   '--bg-overlay',
   '--bg-card-dim',
-  '--bg-card',
-  '--bg-modal',
   '--bg-input',
-  '--bg-card-hover',
+  '--bg-modal',
   '--bg-toast',
 ];
+/** The one surface that carries no meta text: a hover inside a floating surface shows primary
+ * or secondary text only. */
+export const NO_META = ['--bg-floating-hover'];
 
-/** Colour pairs the components use today: text colour, background, and what renders it. */
+/** Colour pairs the components use: text colour, background, and what renders it. */
 export const PAIRS: { fg: string; bg: string; tint?: string; use: string }[] = [
   { fg: '--text-on-accent', bg: '--bg-accent', use: 'Button primary' },
   { fg: '--text-on-solid', bg: '--bg-accent-strong', use: 'Button accent' },
   { fg: '--text-on-solid', bg: '--bg-danger', use: 'Button danger' },
   { fg: '--text-danger-soft', bg: '--bg-app', use: 'Button danger-ghost' },
+  { fg: '--text-danger-strong', bg: '--bg-app', tint: '--bg-danger-tint', use: 'Button danger-ghost hover' },
   { fg: '--text-secondary', bg: '--bg-input', use: 'Button secondary' },
   { fg: '--text-danger-soft', bg: '--bg-card', tint: '--bg-danger-tint', use: 'Button danger-tint' },
-  { fg: '--text-accent', bg: '--bg-card', tint: '--bg-accent-tint', use: 'Chip accent' },
+  { fg: '--text-secondary', bg: '--bg-fill', use: 'Chip neutral, Kbd' },
+  { fg: '--text-accent-strong', bg: '--bg-card', tint: '--bg-accent-tint', use: 'Chip accent' },
   { fg: '--text-blue', bg: '--bg-card', tint: '--bg-blue-tint', use: 'Chip blue' },
   { fg: '--text-green', bg: '--bg-card', tint: '--bg-green-tint', use: 'Chip green' },
   { fg: '--text-orange', bg: '--bg-card', tint: '--bg-orange-tint', use: 'Chip orange' },
-  { fg: '--text-danger', bg: '--bg-card', tint: '--bg-danger-tint', use: 'Chip danger' },
+  { fg: '--text-danger-soft', bg: '--bg-card', tint: '--bg-danger-tint', use: 'Chip danger' },
   { fg: '--text-yellow', bg: '--bg-card', tint: '--bg-yellow-tint', use: 'Chip yellow' },
   { fg: '--text-claim', bg: '--bg-card', tint: '--bg-claim-tint', use: 'Chip claim' },
-  { fg: '--text-purple', bg: '--bg-card', use: 'TicketCard probe' },
+  { fg: '--text-primary', bg: '--bg-app', tint: '--bg-selected', use: 'NavRow active' },
+  { fg: '--text-primary', bg: '--bg-panel', tint: '--bg-selected', use: 'SegToggle active' },
+  { fg: '--text-primary', bg: '--bg-floating', tint: '--bg-selected', use: 'Select item selected' },
+  { fg: '--text-muted', bg: '--bg-floating', use: 'Select label, Modal close' },
+  { fg: '--text-danger-soft', bg: '--bg-card', use: 'TicketCard urgent priority' },
+  { fg: '--text-orange', bg: '--bg-card', tint: '--bg-orange-tint', use: 'TicketCard blocked' },
   { fg: '--text-danger-strong', bg: '--bg-toast', use: 'Toast error' },
 ];
 
@@ -171,35 +205,38 @@ export function pairBackground(t: Tokens, p: { bg: string; tint?: string }): Rgb
 /** The roles in the order the colour page shows them. test/tokens.test.ts checks that it names every role. */
 export const ROLE_GROUPS: { title: string; roles: string[] }[] = [
   {
+    title: 'Surface levels and their hovers',
+    roles: [
+      '--bg-app', '--bg-panel', '--bg-card', '--bg-floating', '--bg-app-hover', '--bg-panel-hover', '--bg-card-hover',
+      '--bg-floating-hover',
+    ],
+  },
+  {
     title: 'Backgrounds',
     roles: [
-      '--bg-sunken', '--bg-app', '--bg-rail', '--bg-sidebar', '--bg-overlay', '--bg-card-dim', '--bg-card', '--bg-modal',
-      '--bg-nav-hover', '--bg-input', '--bg-card-hover', '--bg-toast', '--bg-fill', '--bg-accent', '--bg-accent-strong',
-      '--bg-green', '--bg-danger',
+      '--bg-sunken', '--bg-sidebar', '--bg-rail', '--bg-overlay', '--bg-card-dim', '--bg-input', '--bg-modal', '--bg-toast',
+      '--bg-fill', '--bg-accent', '--bg-accent-strong', '--bg-green', '--bg-danger',
     ],
   },
   {
     title: 'Borders',
-    roles: [
-      '--border-subtle', '--border-input', '--border-strong', '--border-input-focus', '--border-card-hover',
-      '--border-strong-hover', '--border-focus', '--border-invalid', '--border-accent-subtle', '--border-green-subtle',
-      '--border-orange-subtle', '--border-purple-subtle', '--border-danger-subtle', '--border-danger',
-    ],
+    roles: ['--border-subtle', '--border-input', '--border-strong', '--border-focus', '--border-invalid', '--border-danger'],
   },
   {
     title: 'Text',
     roles: [
       '--text-primary', '--text-reading', '--text-secondary', '--text-muted', '--text-faint', '--text-on-accent',
-      '--text-on-solid', '--text-accent', '--text-blue', '--text-green', '--text-orange', '--text-purple', '--text-yellow',
+      '--text-on-solid', '--text-accent', '--text-accent-strong', '--text-blue', '--text-green', '--text-orange', '--text-purple', '--text-yellow',
       '--text-gold', '--text-danger', '--text-danger-soft', '--text-danger-strong', '--text-claim',
     ],
   },
   { title: 'Decoration and outline', roles: ['--decoration-strike', '--outline-focus'] },
   {
-    title: 'Tints and scrim',
+    title: 'Tints, selection and scrim',
     roles: [
-      '--bg-accent-tint', '--bg-accent-tint-strong', '--bg-blue-tint', '--bg-green-tint', '--bg-green-tint-strong',
-      '--bg-orange-tint', '--bg-danger-tint', '--bg-yellow-tint', '--bg-claim-tint', '--bg-gold-tint', '--bg-scrim',
+      '--bg-selected', '--bg-accent-tint', '--bg-accent-tint-strong', '--bg-blue-tint', '--bg-green-tint',
+      '--bg-green-tint-strong', '--bg-orange-tint', '--bg-danger-tint', '--bg-yellow-tint', '--bg-claim-tint',
+      '--bg-gold-tint', '--bg-scrim',
     ],
   },
 ];
