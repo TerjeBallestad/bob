@@ -24,3 +24,5 @@
 /* The surface classes (src/tailwind/core.css) are for an app's own panels, cards and popovers,
    so no component renders them. They ship in bob.css for an app without Tailwind. */
 @source inline('surface-{app,panel,card,floating}');
+/* Deprecated in 2.2, and no component renders it: it ships until 3.0 removes it. */
+@source inline('list-row-title-done');

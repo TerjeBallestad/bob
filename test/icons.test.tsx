@@ -178,3 +178,29 @@ describe('StatusDot drawn shapes (DD-042)', () => {
     expect(host(<Bob.StatusDot state="dashed" label="Not started" />).querySelector('.status-dot')!.getAttribute('aria-label')).toBe('Not started');
   });
 });
+
+describe('ListRow done mark and status (DD-042)', () => {
+  it('a done row shows the done shape before its id, named Done, fades, and has no strike line', () => {
+    const row = host(<Bob.ListRow id="SB-042" title="A ticket" done />).querySelector('.list-row')!;
+    expect(row.className).toBe('list-row list-row-done');
+    const slot = row.firstElementChild!;
+    expect(slot.className).toBe('list-row-status');
+    const mark = slot.querySelector('svg')!;
+    expect(mark.getAttribute('class')).toBe('status-shape status-shape-done');
+    expect(mark.getAttribute('aria-label')).toBe('Done');
+    expect(row.querySelector('.list-row-title')!.className).toBe('list-row-title');
+    expect(row.querySelector('.list-row-title-done')).toBeNull();
+    expect(declarations('.list-row-done')).toBe('opacity:.5');
+    // The deprecated class still ships, for an app that sets it.
+    expect(declarations('.list-row-title-done')).toContain('line-through');
+  });
+
+  it('status sets the shape before the id; an open row with no status has no slot, as in 2.1', () => {
+    const row = host(<Bob.ListRow status={<Bob.StatusDot shape="ring" progress={0.5} />} id="SB-042" title="A ticket" />).querySelector('.list-row')!;
+    expect(row.querySelector('.list-row-status svg')!.getAttribute('class')).toBe('status-shape status-shape-ring');
+    const done = host(<Bob.ListRow status={<Bob.StatusDot shape="canceled" />} id="SB-042" title="A ticket" done />).querySelector('.list-row')!;
+    expect(done.querySelectorAll('svg').length).toBe(1);
+    expect(done.querySelector('svg')!.getAttribute('class')).toContain('status-shape-canceled');
+    expect(host(<Bob.ListRow id="SB-042" title="A ticket" />).querySelector('.list-row-status')).toBeNull();
+  });
+});

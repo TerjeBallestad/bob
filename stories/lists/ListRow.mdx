@@ -6,12 +6,12 @@ import { Lede, Facts, DoDont, Do, Dont, Gap } from '../docs/blocks';
 
 # ListRow
 
-<Lede>One record in a dense list: id, title, a little meta, and its age.</Lede>
+<Lede>One record in a dense list: a status, id, title, a little meta, and its age.</Lede>
 
 <Facts items={[
   ['Import', "import { ListRow } from '@terjeballestad/bob'"],
-  ['Renders', '<div> with spans for id, title, meta and age'],
-  ['Classes', 'list-row  list-row-done  list-row-selected  list-row-id  list-row-title  list-row-title-done  list-row-meta  list-row-age'],
+  ['Renders', '<div> with spans for status, id, title, meta and age'],
+  ['Classes', 'list-row  list-row-done  list-row-selected  list-row-status  list-row-id  list-row-title  list-row-meta  list-row-age'],
 ]} />
 
 <Canvas of={Stories.Default} />
@@ -31,8 +31,8 @@ import { Lede, Facts, DoDont, Do, Dont, Gap } from '../docs/blocks';
 <Do>
 
 - Keep `meta` to one Chip or a few words. The title truncates first.
-- Use `done` for closed records you still show; it strikes the title and dims the row to 50%. The
-  row comes back to full opacity under the pointer.
+- Use `done` for closed records you still show; it shows the done shape and dims the row to 50%.
+  The row comes back to full opacity under the pointer.
 
 </Do>
 <Dont>
@@ -51,15 +51,32 @@ The second row is selected, and the third is done.
   On the tint the meta grey would fall under AA, so inside a selected row the id, meta and age
   take the surface's `--surface-selected-text`: the secondary grey on the panel and a card, the
   primary text colour on a floating surface (a menu, a modal), where secondary fails AA too.
-- **Done** strikes the title through and dims the row to 50%. DD-041 gives a done row a done mark
-  in place of the strike line, but the mark waits for the icon set pass (SB-028), so the row keeps
-  its strike line and fade until then.
+- **Done** shows the done shape in the accent before the id, a disc with a cut-out check, and dims
+  the row to 50%. It has no strike line (DD-041, DD-042): fading alone does not say done.
 
 <Canvas of={Stories.Rows} />
 
+## Status
+
+`status` puts a [StatusDot](?path=/docs/core-statusdot--docs) shape before the id, 14px, as
+Linear's rows. A done row with no `status` shows the done shape; `status` sets another, such as
+`canceled`. A row with no status and not done has no slot, as in 2.1, so its id lines up with
+other rows without one.
+
+```tsx
+<ListRow status={<StatusDot shape="ring" progress={0.5} label="Half done" />} id="PLAN-091" title="Port the read side" />
+<ListRow id="PLAN-009" title="Visual presentation" done />
+```
+
+<Canvas of={Stories.WithStatus} />
+
+`list-row-title-done`, the strike line, is deprecated: ListRow no longer renders it, and 3.0
+removes the class.
+
 ## Accessibility
 
-- The row is a `<div>`: a screen reader reads id, title, meta and age in that order.
+- The row is a `<div>`: a screen reader reads status, id, title, meta and age in that order. The
+  done shape is named Done; give a `status` shape a `label`.
 
 - With `onClick` the row is a button (`role="button"`): Tab reaches it, Enter and Space click it.
   Without `onClick` it stays a plain `<div>`.

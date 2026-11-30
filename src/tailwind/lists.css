@@ -29,9 +29,9 @@
     background-color: var(--surface-hover, var(--bg-panel-hover));
   }
 }
-/* A done row keeps its strike line and fade until the icon set pass gives it a done mark
-   (DD-041, SB-028). Keyboard focus brings it back to full opacity, as hover does, so the focus
-   line keeps its contrast. */
+/* A done row shows the done shape in the accent before its id and fades to 50%, with no strike
+   line (DD-041, DD-042). Keyboard focus brings it back to full opacity, as hover does, so the
+   focus line keeps its contrast. */
 @utility list-row-done {
   opacity: 0.5;
   &:hover,
@@ -48,6 +48,11 @@
   background-image: linear-gradient(var(--bg-selected), var(--bg-selected));
   --text-muted: var(--surface-selected-text, var(--text-secondary));
 }
+/* The status slot before the id: a StatusDot shape, 14px (DD-042). */
+@utility list-row-status {
+  display: inline-flex;
+  flex-shrink: 0;
+}
 /* Ids are grey (DD-039). */
 @utility list-row-id {
   @apply text-id;
@@ -63,6 +68,8 @@
   white-space: nowrap;
   color: var(--text-primary);
 }
+/* Deprecated in 2.2: ListRow no longer renders it, as a done row has no strike line (DD-042).
+   The class stays, for an app that sets it, until 3.0 removes it. */
 @utility list-row-title-done {
   text-decoration: line-through;
   text-decoration-color: var(--decoration-strike);

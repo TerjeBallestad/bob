@@ -16,8 +16,8 @@ const ROW_STATES = ['rest', 'hover', 'focus'] as const;
 
 // The grids are test fixtures, so each code block shows the control as an app writes it.
 // Focus is the hover fill and a 1px accent line inside the row. A selected row (the record open in
-// the detail panel) keeps its tint under the pointer and on focus (DD-041). A done row keeps its
-// strike line and fade until the icon set pass (SB-028).
+// the detail panel) keeps its tint under the pointer and on focus (DD-041). A done row shows the
+// done shape and fades to 50%, with no strike line (DD-042).
 const ROWS = ['row', 'selected', 'done'] as const;
 export const Rows: StoryObj = {
   parameters: {
