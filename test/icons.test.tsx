@@ -3,7 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { Activity, Inbox, Plus } from 'lucide-react';
 import * as Bob from '@terjeballestad/bob';
 import { renderHtml } from './samples';
+import { readFileSync } from 'node:fs';
 import { declarations } from './render.test';
+
+const css = () => readFileSync('dist/bob.css', 'utf8');
 
 const host = (el: JSX.Element) => {
   const div = document.createElement('div');
@@ -103,5 +106,75 @@ describe('NavRow icon (DD-042)', () => {
   it('the active row draws its icon solid; iconSolid={false} keeps the outline', () => {
     expect(host(<Bob.NavRow icon={Inbox} label="Inbox" active />).querySelector('svg')!.getAttribute('fill')).toBe('currentColor');
     expect(host(<Bob.NavRow icon={Activity} iconSolid={false} label="Activity" active />).querySelector('svg')!.getAttribute('fill')).toBe('none');
+  });
+});
+
+describe('StatusDot drawn shapes (DD-042)', () => {
+  const shape = (el: JSX.Element) => host(el).querySelector('svg')!;
+
+  it('ring: a 14px ring with a pie that fills by progress, from none at 0 to a full disc at 1', () => {
+    const empty = shape(<Bob.StatusDot shape="ring" />);
+    expect(empty.getAttribute('class')).toBe('status-shape status-shape-ring');
+    expect(empty.getAttribute('width')).toBe('14');
+    expect(empty.getAttribute('viewBox')).toBe('0 0 14 14');
+    expect(empty.querySelectorAll('circle').length).toBe(1);
+    const ring = empty.querySelector('circle')!;
+    expect([ring.getAttribute('r'), ring.getAttribute('stroke-width')]).toEqual(['6', '1.5']);
+    const dash = (p: number) => shape(<Bob.StatusDot shape="ring" progress={p} />).querySelectorAll('circle')[1].getAttribute('stroke-dasharray')!.split(' ').map(Number);
+    const [half, c] = dash(0.5);
+    expect(half / c).toBeCloseTo(0.5, 3);
+    expect(dash(0.75)[0] / c).toBeCloseTo(0.75, 3);
+    expect(dash(1)[0]).toBeCloseTo(c, 3);
+    // Out of range is clamped.
+    expect(dash(7)[0]).toBeCloseTo(c, 3);
+    expect(shape(<Bob.StatusDot shape="ring" progress={-1} />).querySelectorAll('circle').length).toBe(1);
+  });
+
+  it('dashed: an empty dashed ring', () => {
+    const svg = shape(<Bob.StatusDot shape="dashed" />);
+    expect(svg.querySelectorAll('circle').length).toBe(1);
+    expect(svg.querySelector('circle')!.getAttribute('stroke-dasharray')).toBe('1.4 1.74');
+  });
+
+  it('done and canceled: a filled disc with a check or an x cut out by a mask with a unique id', () => {
+    const div = host(<><Bob.StatusDot shape="done" /><Bob.StatusDot shape="canceled" /></>);
+    const [done, canceled] = [...div.querySelectorAll('svg')];
+    expect(done.getAttribute('class')).toBe('status-shape status-shape-done');
+    const disc = done.querySelector('circle')!;
+    expect(disc.getAttribute('fill')).toBe('currentColor');
+    expect(disc.getAttribute('r')).toBe('6.75');
+    const maskId = done.querySelector('mask')!.id;
+    expect(disc.getAttribute('mask')).toBe(`url(#${maskId})`);
+    expect(maskId).toMatch(/^bob-status-[\w-]+$/);
+    expect(done.querySelector('mask path')!.getAttribute('d')).toBe('M11 4.25 5.5 9.75 3 7.25');
+    expect(canceled.querySelector('mask path')!.getAttribute('d')).toBe('M10 4 4 10M4 4l6 6');
+    expect(canceled.querySelector('mask')!.id).not.toBe(maskId);
+  });
+
+  it('the colour comes from the state: grey, the accent for done, green for live; color wins', () => {
+    expect(declarations('.status-shape-done')).toBe('color:var(--text-accent)');
+    for (const s of ['dashed', 'ring', 'canceled']) expect(declarations(`.status-shape-${s}`), s).toBe('color:var(--text-muted)');
+    expect(declarations('.status-shape-live')).toContain('color:var(--bg-green)');
+    // The live pulse runs only under motion-safe.
+    expect(css()).toMatch(/prefers-reduced-motion:no-preference\)\{[^@{}]*\.status-shape-live[,{][^@{}]*\{animation:var\(--animate-live\)\}/);
+    expect(shape(<Bob.StatusDot shape="ring" progress={0.5} color="var(--text-yellow)" />).getAttribute('style')).toBe('color: var(--text-yellow);');
+  });
+
+  it('is hidden from screen readers unless it has a label; a label makes it an image with that name', () => {
+    expect(shape(<Bob.StatusDot shape="done" />).getAttribute('aria-hidden')).toBe('true');
+    const named = shape(<Bob.StatusDot shape="done" label="Done" />);
+    expect(named.getAttribute('role')).toBe('img');
+    expect(named.getAttribute('aria-label')).toBe('Done');
+    expect(named.hasAttribute('aria-hidden')).toBe(false);
+  });
+
+  it('the 2.1 dot is unchanged: a span with inline styles, 10px and green by default', () => {
+    const dot = host(<Bob.StatusDot />).querySelector('.status-dot') as HTMLElement;
+    expect(dot.tagName).toBe('SPAN');
+    expect(dot.getAttribute('style')).toBe('width: 10px; height: 10px; border-radius: 50%; background: var(--bg-green);');
+    expect(dot.hasAttribute('aria-hidden')).toBe(false);
+    const square = host(<Bob.StatusDot state="solid" square size={7} color="var(--text-muted)" />).querySelector('.status-dot')!;
+    expect(square.getAttribute('style')).toBe('width: 7px; height: 7px; border-radius: 2px; background: var(--text-muted);');
+    expect(host(<Bob.StatusDot state="dashed" label="Not started" />).querySelector('.status-dot')!.getAttribute('aria-label')).toBe('Not started');
   });
 });

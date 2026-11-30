@@ -6,12 +6,12 @@ import { Lede, Facts, DoDont, Do, Dont, Gap } from '../docs/blocks';
 
 # StatusDot
 
-<Lede>A dot that shows a record's state at a glance. Bob has no icons; dots do their work.</Lede>
+<Lede>A dot or a drawn status shape that shows a record's state at a glance.</Lede>
 
 <Facts items={[
   ['Import', "import { StatusDot } from '@terjeballestad/bob'"],
-  ['Renders', '<span>, styled inline from its props'],
-  ['Classes', 'status-dot'],
+  ['Renders', '<span>, styled inline from its props; with `shape`, an <svg>'],
+  ['Classes', 'status-dot  status-dot-live | status-shape  status-shape-dashed | -ring | -done | -canceled | -live'],
 ]} />
 
 <Canvas of={Stories.Default} />
@@ -38,6 +38,42 @@ import { Lede, Facts, DoDont, Do, Dont, Gap } from '../docs/blocks';
 `square` makes a rounded square: use it for a different kind of thing in the same list, such as a
 project beside its tickets.
 
+## Status shapes
+
+`shape` draws Bob's status shapes in place of the dot, as Linear's status icons (DD-042). Status
+is a shape Bob draws, never an icon from the app's set, so a status never looks like a kind.
+
+| Shape | Draws | Use it for |
+| --- | --- | --- |
+| `dashed` | An empty dashed ring | Not started, a backlog |
+| `ring` | A ring with a pie that fills by `progress`, 0 to 1 | Open (0), work in progress (a part done) |
+| `done` | A filled disc with a cut-out check | Done |
+| `canceled` | A filled disc with a cut-out x | Canceled, a duplicate |
+| `live` | A ring with a full pie that pulses | Work going on now, such as an agent |
+
+<Canvas of={Stories.Shapes} />
+
+A shape is 14px, on a 14px grid: a ring of radius 6 with a 1.5px line, and a pie of radius 3.5.
+The check and the x follow Lucide's geometry, and a mask cuts them out of the disc, so the surface
+shows through. The names are general: an app maps its own states to them.
+
+```tsx
+<StatusDot shape="ring" progress={done / total} label={`${done} of ${total} done`} />
+<StatusDot shape="done" label="Done" />
+```
+
+### Colour
+
+A shape takes its state's colour: the meta grey, the accent for `done`, green for `live`. Colour
+is for a state that needs you (DD-039), so an app colours one with `color`:
+
+<Canvas of={Stories.ShapeColours} />
+
+Each default colour is 3:1 or more on every surface level, its hover fill and the selection tint
+(WCAG 1.4.11, `test/tokens.test.ts`):
+
+<Canvas of={Stories.OnSurfaces} />
+
 ## When not to use
 
 - As the only sign of a state. Say it in text too, or in the row's label.
@@ -59,7 +95,7 @@ project beside its tickets.
 
 ## Accessibility
 
-- The dot is a `<span>` with no role and no name: a screen reader skips it. The state must be in
-  text as well.
+- With no `label`, the dot or shape has no name and a screen reader skips it: the state must be in
+  text as well. A shape that stands alone, with no text that says the state, needs a `label`.
 
 - The `live` pulse runs only when the system allows motion (`motion-safe`).

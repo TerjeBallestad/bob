@@ -25,7 +25,12 @@ export const samples: Record<string, () => JSX.Element> = {
   Kbd: () => <Bob.Kbd>⌘K</Bob.Kbd>,
   ProgressBar: () => <Bob.ProgressBar value={3} max={7} />,
   SegToggle: () => <Bob.SegToggle options={['day', 'week']} value="day" />,
-  StatusDot: () => <Bob.StatusDot state="live" />,
+  StatusDot: () => (
+    <>
+      <Bob.StatusDot state="live" />
+      {(['dashed', 'ring', 'done', 'canceled', 'live'] as const).map((shape) => <Bob.StatusDot key={shape} shape={shape} progress={0.5} />)}
+    </>
+  ),
   FormRow: () => <Bob.FormRow label="Name"><Bob.Input /></Bob.FormRow>,
   Input: () => <Bob.Input placeholder="name" />,
   SearchInput: () => <Bob.SearchInput kbd="/" />,

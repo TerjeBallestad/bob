@@ -15,7 +15,7 @@ export { IconButton, type IconButtonProps, type IconButtonSize } from './compone
 export { Kbd, type KbdProps } from './components/core/Kbd';
 export { ProgressBar, type ProgressBarProps } from './components/core/ProgressBar';
 export { SegToggle, type SegToggleProps } from './components/core/SegToggle';
-export { StatusDot, type StatusDotProps, type StatusDotState } from './components/core/StatusDot';
+export { StatusDot, type StatusDotProps, type StatusDotState, type StatusShape } from './components/core/StatusDot';
 
 // forms
 export { FormRow, type FormRowProps } from './components/forms/FormRow';

@@ -142,6 +142,17 @@ describe('contrast', () => {
     for (const bg of ['--bg-panel', '--bg-card', '--bg-floating']) expect(contrast(line, pairBackground(tokens, { bg, tint: '--bg-selected' })), bg).toBeGreaterThanOrEqual(3);
   });
 
+  it("StatusDot's drawn shapes pass 3:1 on every surface level, its hover fill and the selection tint (DD-042, WCAG 1.4.11)", () => {
+    // The colours status-shape-* sets in src/tailwind/core.css: the meta grey, the accent for done,
+    // green for live.
+    const levels = ['--bg-app', '--bg-panel', '--bg-card', '--bg-floating'];
+    for (const fg of ['--text-muted', '--text-accent', '--bg-green']) {
+      for (const bg of [...levels, '--bg-app-hover', '--bg-panel-hover', '--bg-card-hover', '--bg-floating-hover'])
+        expect(contrast(tokens.color(fg), tokens.color(bg)), `${fg} on ${bg}`).toBeGreaterThanOrEqual(3);
+      for (const bg of levels) expect(contrast(tokens.color(fg), pairBackground(tokens, { bg, tint: '--bg-selected' })), `${fg} on ${bg} selected`).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   it('the colour pairs in use: these fail AA', () => {
     const failing = PAIRS.filter((p) => contrast(tokens.color(p.fg), pairBackground(tokens, p)) < 4.5).map((p) => p.use);
     expect(failing).toEqual(['Button danger']);
