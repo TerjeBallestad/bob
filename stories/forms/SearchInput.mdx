@@ -10,15 +10,19 @@ import { Lede, Facts, DoDont, Do, Dont, Keys, Gap } from '../docs/blocks';
 
 <Facts items={[
   ['Import', "import { SearchInput } from '@terjeballestad/bob'"],
-  ['Renders', '<input type="search">, or <button> when kbd is set'],
-  ['Classes', 'search  search-expand  search-kbd  search-kbd-hint'],
+  ['Renders', '<span> with the search glyph and <input type="search">, or <button> when kbd is set'],
+  ['Classes', 'search-field  search-icon  search  search-expand  search-kbd  search-kbd-hint'],
 ]} />
 
 <Canvas of={Stories.Default} />
 
 <Controls of={Stories.Default} />
 
-All other props go to the `<input>` (or, with `kbd`, to the `<button>`).
+All other props go to the `<input>` (or, with `kbd`, to the `<button>`), `className` and `style`
+too. The field sits in a `<span class="search-field">` that holds a 14px search glyph, 8px in
+from the border. Its text is 13px and starts after the glyph (DD-041).
+
+<Gap>The search glyph is a placeholder until the icon set pass (SB-028) picks a set.</Gap>
 
 ## Two forms
 
@@ -66,4 +70,7 @@ topbar where space is tight.
 - The button's name is its placeholder and its hint, for example "Search /". Pass an `aria-label`
   if that reads badly.
 
-- Focus and error as Input: the focus ring, and a `danger` border with `aria-invalid="true"`.
+- Focus, error and disabled as Input: the field's focus ring on its border, a `danger` border with
+  `aria-invalid="true"`, and half opacity when disabled. The key-hint button keeps the ring 2px
+  outside, as other buttons.
+- The glyph is hidden from screen readers (`aria-hidden`).

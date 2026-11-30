@@ -19,11 +19,26 @@ export function SearchInput({ kbd, expandOnFocus = false, className, ...rest }: 
     );
   }
 
+  // The field sits in a box with the search glyph (DD-041). className, style and every other prop
+  // stay on the <input>, as before 2.1.
   return (
-    <input
-      type="search"
-      className={['search', expandOnFocus && 'search-expand', className].filter(Boolean).join(' ')}
-      {...rest}
-    />
+    <span className="search-field">
+      <SearchGlyph />
+      <input
+        type="search"
+        className={['search', expandOnFocus && 'search-expand', className].filter(Boolean).join(' ')}
+        {...rest}
+      />
+    </span>
+  );
+}
+
+// A placeholder glyph until the icon set pass (SB-028) picks a set.
+function SearchGlyph() {
+  return (
+    <svg className="search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+      <circle cx="7" cy="7" r="4.5" />
+      <path d="M10.5 10.5 14 14" />
+    </svg>
   );
 }

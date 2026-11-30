@@ -117,6 +117,33 @@ describe('Button icon and IconButton (DD-041)', () => {
   });
 });
 
+describe('fields (DD-041)', () => {
+  it('Input, Textarea, SearchInput and the Select trigger put the focus ring on their border', () => {
+    for (const f of ['input', 'textarea', 'search', 'select-trigger'])
+      expect(declarations(`.${f}:focus-visible`), f).toBe('outline-offset:calc(-1 * var(--focus-ring-width))');
+  });
+
+  it('a disabled Input, Textarea or SearchInput is at half opacity, as Button and Select', () => {
+    for (const f of ['input', 'textarea', 'search']) expect(declarations(`.${f}:disabled`), f).toBe('opacity:.5;cursor:not-allowed');
+    expect(declarations('.search-field:has(>.search:disabled)>.search-icon')).toBe('opacity:.5');
+  });
+
+  it('SearchInput is 13px, with a 14px search glyph before the text; its props stay on the input', () => {
+    const div = document.createElement('div');
+    div.innerHTML = renderHtml(<Bob.SearchInput placeholder="Filter" className="w-50" aria-label="Filter tickets" />);
+    const field = div.querySelector('.search-field')!;
+    expect(field.tagName).toBe('SPAN');
+    const [glyph, input] = [...field.children];
+    expect(glyph.getAttribute('class')).toBe('search-icon');
+    expect(glyph.getAttribute('aria-hidden')).toBe('true');
+    expect([glyph.getAttribute('width'), glyph.getAttribute('height')]).toEqual(['14', '14']);
+    expect(input.className).toBe('search w-50');
+    expect(input.getAttribute('aria-label')).toBe('Filter tickets');
+    expect(declarations('.search')).toContain('font-size:var(--fs-13)');
+    expect(declarations('.search')).toContain('padding:0 8px 0 28px');
+  });
+});
+
 describe('className on Modal, SectionLabel and StatusDot', () => {
   const host = (el: JSX.Element) => {
     const div = document.createElement('div');

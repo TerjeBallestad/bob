@@ -381,7 +381,7 @@ test.describe('ListRow and Card with onClick', () => {
 });
 
 test.describe('focus ring', () => {
-  for (const story of ['core-button--default', 'core-iconbutton--default', 'core-segtoggle--default', 'forms-input--default', 'forms-searchinput--default', 'lists-navrow--default']) {
+  for (const story of ['core-button--default', 'core-iconbutton--default', 'core-segtoggle--default', 'forms-searchinput--default', 'lists-navrow--default']) {
     test(`${story}: the first Tab stop shows the 1px accent ring, 2px outside (DD-039)`, async ({ page }) => {
       await openStory(page, story);
       await page.keyboard.press('Tab');
@@ -391,6 +391,17 @@ test.describe('focus ring', () => {
       await expect(el).toHaveCSS('outline-color', 'rgb(123, 131, 235)');
       // SegToggle clips its segments, so it draws its ring inside.
       if (story !== 'core-segtoggle--default') await expect(el).toHaveCSS('outline-offset', '2px');
+    });
+  }
+  // A field's ring sits on its border, offset -1px (DD-041): one line round the field.
+  for (const story of ['forms-input--default', 'forms-textarea--default', 'forms-searchinput--live', 'forms-select--default']) {
+    test(`${story}: a field's ring sits on its border (DD-041)`, async ({ page }) => {
+      await openStory(page, story);
+      await page.keyboard.press('Tab');
+      const el = page.locator(':focus');
+      await expect(el).toHaveCSS('outline-style', 'solid');
+      await expect(el).toHaveCSS('outline-width', '1px');
+      await expect(el).toHaveCSS('outline-offset', '-1px');
     });
   }
 });

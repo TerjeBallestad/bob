@@ -3,15 +3,19 @@ import { Input, SearchInput, Select, SelectContent, SelectItem, SelectTrigger, S
 import { StateGrid, cells } from '../shared/StateGrid';
 
 // Each field in each state, in one screenshot. Focus is forced with
-// storybook-addon-pseudo-states; error is aria-invalid="true".
+// storybook-addon-pseudo-states; error is aria-invalid="true". Focus sits on the border and
+// disabled is half opacity (DD-041).
 export default { title: 'Forms/States', tags: ['!autodocs'] } satisfies Meta;
 
 const FIELDS = ['input', 'select', 'textarea', 'search'] as const;
 
+const FOCUSED = [...cells(['input', 'select', 'textarea'], 'focus'), '#search-focus .search'];
+
 // The grid is a test fixture, so the code block shows the states as an app writes them.
 export const Fields: StoryObj = {
   parameters: {
-    pseudo: { focus: cells(FIELDS, 'focus'), focusVisible: cells(FIELDS, 'focus') },
+    // SearchInput's field sits in a box with its glyph, so its cell forces focus on the input.
+    pseudo: { focus: FOCUSED, focusVisible: FOCUSED },
     docs: {
       source: {
         code: `<Input placeholder="Project name" />

@@ -28,23 +28,62 @@
   &[aria-invalid='true'] {
     border-color: var(--border-invalid);
   }
+  /* Keyboard focus: the ring sits on the border, so a field shows one line (DD-041). Other
+     controls keep it 2px outside. */
+  &:focus-visible {
+    outline-offset: calc(-1 * var(--focus-ring-width));
+  }
+  /* Disabled: half opacity, as Button and Select (DD-041). */
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
 }
 
-/* SearchInput: a live input (search, search-expand), or a button with a key hint (search-kbd). */
+/* SearchInput: a live input (search, search-expand) in a box (search-field) that holds the search
+   glyph, or a button with a key hint (search-kbd). The field's text is 13px and starts after a
+   14px glyph, 8px in from the border (DD-041). */
+@utility search-field {
+  position: relative;
+  display: block;
+  &:has(> .search:disabled) > .search-icon {
+    opacity: 0.5;
+  }
+}
+@utility search-icon {
+  position: absolute;
+  top: 50%;
+  left: 9px;
+  width: 14px;
+  height: 14px;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
 @utility search {
   width: 100%;
   height: var(--control-sm);
-  padding: 0 8px;
+  padding: 0 8px 0 28px;
   background: var(--bg-input);
   border: 1px solid var(--border-input);
   border-radius: var(--radius-btn);
   color: var(--text-primary);
-  font-size: var(--fs-12);
+  font-size: var(--fs-13);
   transition: width var(--dur) var(--ease);
   font-family: var(--sans);
   /* Error: an app sets aria-invalid, which also tells a screen reader. */
   &[aria-invalid='true'] {
     border-color: var(--border-invalid);
+  }
+  /* Keyboard focus: the ring sits on the border, so a field shows one line (DD-041). Other
+     controls keep it 2px outside. */
+  &:focus-visible {
+    outline-offset: calc(-1 * var(--focus-ring-width));
+  }
+  /* Disabled: half opacity, as Button and Select (DD-041). */
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 }
 @utility search-expand {
@@ -111,6 +150,11 @@
   /* Open, the trigger keeps an accent border. Keyboard focus is the one ring (base.css). */
   &[data-popup-open] {
     border-color: var(--border-focus);
+  }
+  /* Keyboard focus: the ring sits on the border, so a field shows one line (DD-041). Other
+     controls keep it 2px outside. */
+  &:focus-visible {
+    outline-offset: calc(-1 * var(--focus-ring-width));
   }
   /* Error: an app sets aria-invalid, which also tells a screen reader. */
   &[aria-invalid='true'] {
@@ -251,5 +295,15 @@
   /* Error: an app sets aria-invalid, which also tells a screen reader. */
   &[aria-invalid='true'] {
     border-color: var(--border-invalid);
+  }
+  /* Keyboard focus: the ring sits on the border, so a field shows one line (DD-041). Other
+     controls keep it 2px outside. */
+  &:focus-visible {
+    outline-offset: calc(-1 * var(--focus-ring-width));
+  }
+  /* Disabled: half opacity, as Button and Select (DD-041). */
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 }
