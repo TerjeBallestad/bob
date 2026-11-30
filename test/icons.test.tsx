@@ -111,8 +111,9 @@ describe('NavRow icon (DD-042)', () => {
     const svg = slot.querySelector('svg')!;
     expect(svg.getAttribute('fill')).toBe('none');
     expect(svg.hasAttribute('style')).toBe(false);
-    // No rule in bob.css fills an icon or anything in a nav row.
-    const fills = [...css().matchAll(/[^{}]*(?:nav-row|\.icon\b)[^{}]*\{[^}]*\bfill:[^}]*\}/g)].map((m) => m[0]);
+    // No rule in bob.css sets fill or fill-opacity, whatever its selector. StatusDot draws its
+    // shapes with SVG attributes, not CSS.
+    const fills = [...css().matchAll(/[^{}]*\{[^}]*(?<![-\w])fill(?:-opacity)?\s*:[^}]*\}/g)].map((m) => m[0]);
     expect(fills).toEqual([]);
   });
 });

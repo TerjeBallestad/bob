@@ -2,9 +2,9 @@
 
 ## 2.2.0
 
-A minor version: icons (DD-042). Bob takes Lucide through an Icon wrapper that each app fills,
-draws the status shapes itself, and gives a done row its done mark. Every new prop is optional,
-and no prop or token is removed or renamed. Some parts look different with no code edit, as
+A minor version: icons (DD-042). Bob takes Lucide through an Icon wrapper that each app passes
+its icons to, draws the status shapes itself, and gives a done row its done mark. Every new prop
+is optional, and no prop or token is removed or renamed. Some parts look different with no code edit, as
 listed under each. Makron and pm-board see it when they bump.
 
 ### Deprecated
@@ -75,7 +75,7 @@ listed under each. Makron and pm-board see it when they bump.
 
 ### Docs
 
-- A new page, Foundations, Icons: how an app fills the wrapper with lucide-react, the sizes, the
+- A new page, Foundations, Icons: how an app passes lucide-react's icons to the wrapper, the sizes, the
   colour rule, the active nav icon and the status shapes. A page for Icon, and stories for each
   new prop. The stories use lucide-react's icons in place of Bob's placeholder glyphs.
 
