@@ -60,16 +60,17 @@ with no code edit, as listed under each part. Makron and pm-board see it when th
   `-lg`). `md` is the default and is 2.0's width. An app's width utility in `className` still wins.
 - Linear's five-layer modal shadow, new token `--shadow-dialog` (class `shadow-dialog`), in place
   of `--shadow-floating`.
-- The scrim `--bg-scrim` is 40% black, not 55%. Everything that reads the role follows, such as
-  pm-board's detail panel and quick open backdrops.
+- The Modal's backdrop is 40% black, not 55%, from a new role `--bg-scrim-modal` (class
+  `bg-scrim-modal`). `--bg-scrim` keeps 55%, so an app's other backdrops (pm-board's detail panel
+  and quick open) do not change.
 - The box fades in over 150ms from 98% scale also when an app mounts the Modal already open, as
   Makron's task modal: CSS `@starting-style` gives the start values.
 - Footer buttons are `sm` in the stories and the guide.
 
 ### Tokens
 
-- New: `--black-a10`, `--black-a30`, `--shadow-button`, `--shadow-dialog`.
-- Changed value: `--bg-scrim` points at `--black-a40`.
+- New: `--black-a10`, `--black-a30`, `--bg-scrim-modal`, `--shadow-button`, `--shadow-dialog`.
+  No token changes value.
 
 ### Glyphs
 

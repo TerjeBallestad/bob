@@ -94,6 +94,7 @@
   --background-color-claim-tint: var(--bg-claim-tint);
   --background-color-gold-tint: var(--bg-gold-tint);
   --background-color-scrim: var(--bg-scrim);
+  --background-color-scrim-modal: var(--bg-scrim-modal);
 
   --border-color-subtle: var(--border-subtle);
   --border-color-translucent: var(--border-translucent);

@@ -82,7 +82,7 @@ of the screen height. A width utility in `className` wins over `size`.
 ## Look and motion
 
 The box is a floating surface with Linear's five-layer modal shadow (`--shadow-dialog`) over a 40%
-scrim (`--bg-scrim`) (DD-041). It fades in over 150ms from 98% scale, and closes at once. The fade
+scrim of its own (`--bg-scrim-modal`) (DD-041). It fades in over 150ms from 98% scale, and closes at once. The fade
 uses CSS `@starting-style`, so it runs however an app mounts the Modal: kept mounted and opened
 with `open`, or mounted only when it opens. Under reduced motion it appears at once.
 

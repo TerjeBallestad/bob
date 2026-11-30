@@ -109,7 +109,8 @@ The other background roles are a level, named for a use:
 | `--bg-accent-strong` | indigo-8 | Primary button (DD-041), with `--shadow-button` |
 | `--bg-danger` | red-9 | Danger button |
 | `--bg-green` | green-9 | Live dot, progress fill |
-| `--bg-scrim` | black-a40 | Modal backdrop (no `backdrop-filter`): Linear's 40% (DD-041) |
+| `--bg-scrim` | black-a55 | A backdrop behind an app's panel or quick open (no `backdrop-filter`) |
+| `--bg-scrim-modal` | black-a40 | Modal's backdrop: Linear's 40% (DD-041) |
 
 Selection tints the fill with the accent. It does not change the weight. The tint is 18%;
 `--indigo-9-a10` is the quieter option, and Terje decides by eye.

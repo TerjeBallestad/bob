@@ -242,7 +242,7 @@ export const ROLE_GROUPS: { title: string; roles: string[] }[] = [
     roles: [
       '--bg-selected', '--bg-accent-tint', '--bg-accent-tint-strong', '--bg-blue-tint', '--bg-green-tint',
       '--bg-green-tint-strong', '--bg-orange-tint', '--bg-danger-tint', '--bg-yellow-tint', '--bg-claim-tint',
-      '--bg-gold-tint', '--bg-scrim',
+      '--bg-gold-tint', '--bg-scrim', '--bg-scrim-modal',
     ],
   },
 ];

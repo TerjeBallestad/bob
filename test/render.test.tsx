@@ -217,7 +217,10 @@ describe('className on Modal, SectionLabel and StatusDot', () => {
   it("Modal has Linear's five-layer shadow, a 40% scrim, and fades in with @starting-style however it mounts (DD-041)", () => {
     expect(declarations('.modal-box')).toContain('box-shadow:var(--shadow-dialog)');
     expect(css).toContain('--shadow-dialog:0 4px 40px var(--black-a10), 0 3px 20px var(--black-a12), 0 3px 12px var(--black-a12), 0 2px 8px var(--black-a12), 0 1px 1px var(--black-a12)');
-    expect(css).toMatch(/--bg-scrim:var\(--black-a40\)/);
+    // Its own 40% scrim; --bg-scrim keeps 55% for an app's other backdrops.
+    expect(css).toMatch(/--bg-scrim-modal:var\(--black-a40\)/);
+    expect(css).toMatch(/--bg-scrim:var\(--black-a55\)/);
+    expect(declarations('.modal')).toContain('background:var(--bg-scrim-modal)');
     expect(css).toContain('@media (prefers-reduced-motion:no-preference){.modal-box{transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}.modal-box[data-starting-style]{opacity:0;transform:scale(.98)}@starting-style{.modal-box{opacity:0;transform:scale(.98)}}}'.replace('@media (', '@media('));
   });
 

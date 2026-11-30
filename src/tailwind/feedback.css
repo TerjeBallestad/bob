@@ -4,7 +4,7 @@
 @utility modal {
   position: fixed;
   inset: 0;
-  background: var(--bg-scrim);
+  background: var(--bg-scrim-modal);
   z-index: 200;
   display: flex;
   align-items: flex-start;

@@ -106,7 +106,8 @@
   --bg-yellow-tint: var(--yellow-9-a10);
   --bg-claim-tint: var(--yellow-11-a10);
   --bg-gold-tint: var(--gold-9-a18);
-  --bg-scrim: var(--black-a40); /* modal backdrop: Linear's 40% (DD-041) */
+  --bg-scrim: var(--black-a55); /* a backdrop behind a panel or quick open */
+  --bg-scrim-modal: var(--black-a40); /* Modal's backdrop: Linear's 40% (DD-041) */
 
   /* Borders: border-<key>. A card has no border: its edge is --shadow-card (DD-039). */
   --border-subtle: var(--ivory-1-a8); /* a hairline: translucent, so it reads on every level */
