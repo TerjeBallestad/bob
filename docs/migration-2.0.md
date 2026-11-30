@@ -2,8 +2,9 @@
 
 Bob 2.0 is a major version. It puts DD-039's token rules into Bob: the design principles of the
 TASK-035 design pass, with values Terje chose by eye on live pm-board. Tokens change value, some
-tokens and classes are gone, and some have new names. Makron and pm-board change together when
-they bump to 2.0.
+tokens and classes are gone, and some have new names. It also applies DD-040: Bob owns general
+parts, and a component that carries one app's domain lives in that app. So TicketCard leaves Bob,
+and Bob gets a general Card. Makron and pm-board change together when they bump to 2.0.
 
 What changes, in short:
 
@@ -20,6 +21,8 @@ What changes, in short:
 5. **Shape, size and motion.** Radius 4px for rows and cards, 6px for buttons and inputs.
    Controls are 24, 28 or 32px. A 1px focus ring. Hover appears at once. Reduced motion makes
    every transition instant.
+6. **Components (DD-040).** TicketCard is gone: an app builds its own from the new Card. ListRow
+   loses `idColor`. The Board group in Storybook is now Lists.
 
 Bump `@terjeballestad/bob` to `2.0.0`, then work through the sections below. The next section
 lists what an app sees with no edit. Read it first.
@@ -45,6 +48,8 @@ property falls back to its initial value (no colour, no shadow, 16px text).
 | `--fw-bold` | `--fw-semibold`. No text is 700 |
 | `--ls-label`, `--ls-tag`, and `tracking-label` | No replacement. Labels and tags have no letter spacing |
 | `text-doc`, `--fs-doc` | `text-display`, `--fs-24`. Deprecated since 1.2 |
+| `TicketCard`, `TicketCardProps`, `TicketKind`, and the classes `ticket-card`, `ticket-card-head`, `-live`, `-id`, `-kind`, `-priority`, `-age`, `-title`, `-foot`, `-blocked`, `-track`, `-fill`, `-note`, `-count` | `Card` and Bob's classes, in the app: "Build a TicketCard from Card" below (DD-040) |
+| ListRow's `idColor` prop | None: ids are grey (DD-039). TypeScript fails on the prop |
 
 **Renamed.** The size tokens are named by their size now. The old names are gone:
 
@@ -59,7 +64,8 @@ property falls back to its initial value (no colour, no shadow, 16px text).
 
 The text style classes keep their names. They change value (the type table below).
 
-**New.** `--bg-panel`, `--bg-floating`, `--bg-app-hover`, `--bg-panel-hover`,
+**New.** The component `Card` (`CardProps`), with the classes `card` and `card-action`. The
+tokens `--bg-panel`, `--bg-floating`, `--bg-app-hover`, `--bg-panel-hover`,
 `--bg-floating-hover`, `--bg-selected`, `--bg-fill-hover`, `--border-translucent`,
 `--text-accent-strong`, `--ivory-1`, `--ivory-1-a8`, `--black-a12`, `--shadow-card`,
 `--shadow-floating`, `--fw-book` (450), `--fs-20`, `--panel-inset`, `--column-w`, `--column-gap`,
@@ -186,7 +192,7 @@ No prop changes. Each component looks different:
 
 | Component | 2.0 |
 | --- | --- |
-| Button | 32px (`md`), 28px (`sm`), 24px (`xs`, was about 16px). Weight 500. Ghost, secondary and danger-ghost hover with a fill, not a border. Hover appears at once and fades out in 150ms. Secondary and ghost read the surface they sit on: secondary rests one level above it, ghost hovers to its hover fill. Inside Modal, Toast, a TicketCard or a `surface-*` element that works with no edit; on an app's own panel or card, add `surface-panel` or `surface-card` |
+| Button | 32px (`md`), 28px (`sm`), 24px (`xs`, was about 16px). Weight 500. Ghost, secondary and danger-ghost hover with a fill, not a border. Hover appears at once and fades out in 150ms. Secondary and ghost read the surface they sit on: secondary rests one level above it, ghost hovers to its hover fill. Inside Modal, Toast, a Card or a `surface-*` element that works with no edit; on an app's own panel or card, add `surface-panel` or `surface-card` |
 | Chip | 12px, 450. Neutral sits on `--bg-fill`. Accent text is `--text-accent-strong`, danger text `--text-danger-soft`: both pass AA on a card |
 | Kbd, mono Chip | 11px |
 | Avatar | 11px text under 24px, 12px at 24px and over, at 600. The square radius is 6px |
@@ -197,10 +203,11 @@ No prop changes. Each component looks different:
 | FormRow label, Select group label | Sentence case, 12px, 500, no letter spacing |
 | Modal | Radius 12, `--border-strong`, `--shadow-floating`, 24px padding. Fades in over 150ms from 98% scale. The × is a 24px button |
 | Toast | Radius 12, `--border-strong`, `--shadow-floating`, 13px text. Its motion is as before |
-| ListRow | 33px, no transition on hover. The id is grey by default (`idColor` defaults to `var(--text-muted)`). The age is 12px in `--text-muted`. A done row is at 50% opacity, and full opacity under the pointer |
+| ListRow | 33px, no transition on hover. The id is grey, and `idColor` is gone. The age is 12px in `--text-muted`. A done row is at 50% opacity, and full opacity under the pointer |
 | NavRow | 28px, 13px, 500. The active row takes `--bg-selected` and keeps its weight |
 | SectionLabel | Sentence case, 12px, 500, `--text-muted`, no letter spacing. CSS no longer sets capitals: write the name in sentence case |
-| TicketCard | No border: `--shadow-card` draws the edge. Radius 4, padding 12. Hover lifts the fill to `--bg-card-hover`. The id, kind and priority are grey. Only `priority="critical"` keeps a colour (`--text-danger-soft`). `kind` and `emphasis` no longer colour the edge or the id |
+| Card (new) | The card surface (`--bg-card`, and the surface fills its controls read), 12px padding, `--shadow-card` for its edge, radius 4. With `onClick` it is a button that hovers to `--bg-card-hover` |
+| TicketCard | Gone (DD-040). Build it in the app from Card |
 | Focus ring | 1px, in the accent, 2px outside, on `:focus-visible` only |
 
 ## What an app changes
@@ -215,14 +222,58 @@ No prop changes. Each component looks different:
    popovers, so Bob's buttons in them lift and hover one level above them.
 7. Move text off `text-faint`. It fails AA (2.3:1 at best), so it is for placeholders and disabled
    text only. Ages, times and hints take `text-muted`.
-8. Drop kind colours on ids and labels (`idColor`, `label.color`, a `style={{ color }}` on an id):
-   ids and kinds are grey. `idColor`, `label.color` and `emphasis` are deprecated.
-9. Build the layout DD-039 asks for. Bob 2.0 has the tokens, and the app owns the layout: the
+8. Drop kind colours on ids and labels (a `style={{ color }}` on an id or a kind word): ids and
+   kinds are grey. ListRow's `idColor` is gone.
+9. Build TicketCard in the app from Card (next section).
+10. Build the layout DD-039 asks for. Bob 2.0 has the tokens, and the app owns the layout: the
    frame at `bg-app`, the content on a `bg-panel` panel inset `--panel-inset` (8px), radius 12,
    with no divider between sidebar and content. No rail that stays open. Kanban columns
    `--column-w` (272px) with a `--column-gap` (12px) gap. The detail panel floats inset 8px,
    radius 12, with a `border-translucent` 1px border; it slides in with `animate-slide-in` and out
    with `animate-slide-out`. Quick open fades in with `animate-modal-in`.
+
+### Build a TicketCard from Card
+
+DD-040 moves TicketCard to the app, with its kinds, priorities and their colours. This markup
+gives the look Bob 2.0's TicketCard had. It uses only Bob's Card, parts, text styles and roles:
+
+```tsx
+import { Card, Chip, ProgressBar, StatusDot } from '@terjeballestad/bob';
+
+<Card onClick={() => open(id)}>
+  <div className="mb-1 flex items-baseline gap-2">
+    {live && <StatusDot state="live" size={7} className="self-center" />}
+    <span className="font-mono text-id text-muted">{id}</span>
+    {kind && <span className="text-micro text-muted capitalize">{kind}</span>}
+    {priority && (
+      <span className={`text-micro capitalize ${priority === 'critical' ? 'text-danger-soft' : 'text-muted'}`}>
+        {priority}
+      </span>
+    )}
+    {age && <span className="ml-auto font-mono text-tiny text-muted">{age}</span>}
+  </div>
+  <div className="pm-card-title text-item text-primary">{title}</div>
+  {(blocked || note || progress) && (
+    <div className="mt-2 flex flex-wrap items-center gap-2">
+      {blocked && <Chip mono tone="orange">{blocked}</Chip>}
+      {note && <span className="text-caption text-muted">{note}</span>}
+      {progress && (
+        <>
+          <ProgressBar value={progress.done} max={progress.total} width="auto" color="var(--bg-green)" style={{ flex: 1, minWidth: 40 }} label="Tasks done" />
+          <span className="font-mono text-tiny text-secondary">{progress.done}/{progress.total}</span>
+        </>
+      )}
+    </div>
+  )}
+</Card>
+```
+
+- A card title wraps, so the app gives it a line height of its own:
+  `.pm-card-title { line-height: 1.45; }`. That was the one value TicketCard set past `text-item`.
+- Bob 2.0's kind and priority words were 450; `text-micro` is 500. Either is fine by DD-039.
+- `capitalize` writes a one-word kind in sentence case. It is not `uppercase`.
+- The `emphasis` and kind colours stay out: colour names a kind only as a small mark, which
+  SB-027 settles. The `label` of a record with no kind (map, plan) is the same grey `text-micro`.
 
 ### pm-board (client/src at 3c09e11, Bob 1.4.0)
 
@@ -239,8 +290,10 @@ Read from pm-board's main at 3c09e11 (`git show 3c09e11:client/src/...`).
 | `classes.ts:30` | `text-micro uppercase` | `text-micro` |
 | `components/Detail.tsx:268`, `:273`, `:275` | the frontier row tinted with the kind colour (`${c}0a`), its id and the `FRONTIER` label in it, uppercase | grey id and a sentence-case `text-micro text-muted` label; the kind colour only as a small mark (SB-027) |
 | `views/Lists.tsx:26`, `views/Project.tsx:25`, `components/Frame.tsx:195` | `text-label … uppercase` | `text-label …` |
-| `views/Lists.tsx:83`-`85`, `:98`-`100` | `idColor`, `label={{ color }}` and `emphasis` with the design and plan colours | Drop all three: ids and labels are grey, and `emphasis` does nothing |
-| `views/Lists.tsx:159`, `:168`, `:196`, `:219`, `:359` | ids and kind words in `kindColor(kind)`, `DESIGN_COLOR` or `PLAN_COLOR` | Drop `idColor` and the colour style: grey |
+| `views/Lists.tsx:2`, `:65`, `:81`, `:96` | `TicketCard` from Bob, for items, designs (maps) and plans | pm-board's own TicketCard, from Card ("Build a TicketCard from Card"). Its kind, priority, label and progress props stay in pm-board |
+| `views/Lists.tsx:83`-`85`, `:98`-`100` | `idColor`, `label={{ color }}` and `emphasis` with the design and plan colours | Gone with Bob's TicketCard: ids and labels are grey in pm-board's own |
+| `views/Lists.tsx:168`, `:196`, `:219`, `:359` | ListRow `idColor` with `kindColor(kind)`, `DESIGN_COLOR` or `PLAN_COLOR` | Remove the prop: it is gone, and TypeScript fails on it |
+| `views/Lists.tsx:159` | a kind word in `kindColor(kind)` | `text-id text-muted` |
 | `views/Project.tsx:26` (`exec`) | `rounded-md border border-strong bg-card … hover:border-indigo-9` | `rounded-sm bg-card shadow-card hover:bg-card-hover`: hover changes the fill |
 | `classes.ts:32` (`pcard`), `classes.ts:40` (`featured`) | `rounded-lg border border-subtle` | `surface-card rounded-sm shadow-card` |
 | `classes.ts:48` (`hoverRow`), and the `rounded-md` rows and cards in `Detail.tsx:180`, `:306`, `Frame.tsx`, `QuickOpen.tsx:81` | `rounded-md` (8px) | `rounded-sm` (4px) |

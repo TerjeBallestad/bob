@@ -87,7 +87,7 @@ no dividers between sidebar and content. Cards sit on the panel. Floating surfac
 | `--bg-floating` | gray-4 | Modal, toast, popup, menu |
 | `--bg-app-hover` | gray-2 | Hover on the frame: NavRow |
 | `--bg-panel-hover` | gray-3 | Hover on the panel: ListRow, ghost and secondary Button, SearchInput key hint |
-| `--bg-card-hover` | gray-4 | Hover on a card: TicketCard |
+| `--bg-card-hover` | gray-4 | Hover on a card: a clickable Card |
 | `--bg-floating-hover` | gray-5 | Hover in a floating surface: Select item, the × buttons |
 
 The other background roles are a level, named for a use:
@@ -124,7 +124,7 @@ sets three variables, and Bob's controls read them:
 | `--surface-raised-hover` | That control under the pointer | gray-3 | gray-4 | gray-5 | gray-6 |
 
 The classes `surface-app`, `surface-panel`, `surface-card` and `surface-floating` set the
-background and the three variables. TicketCard, Modal, Toast and the Select list set them for
+background and the three variables. Card, Modal, Toast and the Select list set them for
 their own level. An app puts the class on its own panel, cards and popovers. With none set, a
 control takes the frame's values. ListRow hovers to `--surface-hover`, and to the panel's hover
 with none set, since rows sit on the panel.
@@ -258,9 +258,7 @@ A style is a role, as a colour role is: several styles share a size on the ramp.
 | `text-display` | 24px | 1.3         | -.01em   | 600    | Page and record titles                |
 
 - `text-body` and `text-base` set no weight: they take their parent's.
-- `text-item` is the title of an item in a row or on a card. ListRow's `list-row-title` and
-  TicketCard's `ticket-card-title` use it. `ticket-card-title` keeps its own line height of 1.45,
-  because a card title wraps.
+- `text-item` is the title of an item in a row or on a card. ListRow's `list-row-title` uses it.
 - A style sets no family: Tailwind's text styles cannot. An id, a count or a figure adds
   `font-mono`. Labels are sentence case, so a label adds no `uppercase`.
 - Bob clears Tailwind's own sizes, as it does its colours and radii: `text-xs` to `text-9xl` do
@@ -276,7 +274,7 @@ is Bob's. Five size steps, and three role names:
 | Class | Token | Value | Use |
 | --- | --- | --- | --- |
 | `rounded-xs` | `--radius-xs` | 2px | Progress bars, swatches |
-| `rounded-sm` | `--radius-sm` | 4px | Nav items, rows, cards |
+| `rounded-sm` | `--radius-sm` | 4px | Nav items, rows, Card |
 | `rounded-chip` | `--radius-chip` | 4px (`--radius-sm`) | Chip, Select item |
 | `rounded-kbd` | `--radius-kbd` | 4px (`--radius-sm`) | Kbd, mono chip |
 | `rounded-md`, `rounded` | `--radius` | 6px | Buttons, inputs |
@@ -293,7 +291,7 @@ same name (`shadow-card`):
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--shadow-card` | `0 1px 3px` black-a50, `0 0 0 .5px` black-a40 | TicketCard, any card |
+| `--shadow-card` | `0 1px 3px` black-a50, `0 0 0 .5px` black-a40 | Card, any card |
 | `--shadow-floating` | `0 3px 8px`, `0 2px 5px`, `0 1px 1px`, each black-a12 | Modal, Toast, Select list, menus, the detail panel |
 | `--shadow-panel` | `0 28px 64px -22px` black-a75 | A panel alone over a picture (Makron's login card) |
 
@@ -338,7 +336,7 @@ the keyframe only when something uses it. Bob's components run them only under `
 
 | Theme key | Class | Value | Used by |
 | --- | --- | --- | --- |
-| `--animate-live` | `animate-live` | `live-pulse` 1.8s ease-in-out, infinite | `StatusDot state="live"`, `TicketCard live` |
+| `--animate-live` | `animate-live` | `live-pulse` 1.8s ease-in-out, infinite | `StatusDot state="live"` |
 | `--animate-toast-in` | `animate-toast-in` | `toast-in` 0.18s ease | `Toast` |
 | `--animate-card-in` | `animate-card-in` | `card-in` 0.18s ease | Staggered card entry (not used by Bob) |
 | `--animate-slide-in` | `animate-slide-in` | `slide-in` 0.18s ease: 8px and a fade | The detail panel opening (not used by Bob) |

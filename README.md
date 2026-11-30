@@ -23,7 +23,7 @@ import { Button, Chip, StatusDot } from '@terjeballestad/bob';
 <StatusDot state="live" color="var(--bg-green)" size={7} />
 ```
 
-Your Tailwind build then writes Bob's component classes (`btn`, `chip`, `ticket-card`, ...) in its
+Your Tailwind build then writes Bob's component classes (`btn`, `chip`, `card`, ...) in its
 utilities layer, and only the ones in use. They take variants (`md:btn-sm`) and mix with your
 utilities: `<Button className="px-8">` gets 32px of side padding over Bob's. The theme maps Bob's
 tokens, so `bg-card`, `text-secondary`, `border-subtle`, `rounded-btn` and `font-mono` work. The
@@ -68,20 +68,20 @@ src/
   styles.css             the precompiled stylesheet (dist/bob.css), in the base layer
   tailwind.css           the Tailwind entry (dist/tailwind.css): tokens, theme, @utility classes
   tailwind/              theme.css (@theme over the tokens), components.css and one file of
-                         @utility classes per group: core, forms, feedback, board
+                         @utility classes per group: core, forms, feedback, lists
   tokens/                colors, typography, layout, fonts, base (reset + focus ring)
-  components/
-    core/                Avatar Button Chip Kbd ProgressBar SegToggle StatusDot
+  components/           clickable.ts: the keyboard props for a clickable div (Card, ListRow)
+    core/                Avatar Button Card Chip Kbd ProgressBar SegToggle StatusDot
     forms/               FormRow Input SearchInput Select (and its parts) Textarea
     feedback/            Modal Toast (ToastStack, createToastManager, useToastManager)
-    board/               ListRow NavRow SectionLabel TicketCard
+    lists/               ListRow NavRow SectionLabel
 TOKENS.md                what each CSS custom property means
 ```
 
 ## Conventions
 
 - **Each component renders Bob's component classes**, in the daisyUI style: `btn btn-md
-  btn-primary`, `chip chip-green`, `ticket-card`. Each class is a Tailwind `@utility` in
+  btn-primary`, `chip chip-green`, `card card-action`. Each class is a Tailwind `@utility` in
   `src/tailwind/<group>.css`. The rules read the tokens as `var(--token)`, never a generated class.
   [TOKENS.md](./TOKENS.md) lists every token. Hover is a CSS `:hover` rule. No component keeps
   state, except what Base UI keeps for Select and ToastStack.

@@ -4,8 +4,9 @@
 
 A major version: Bob takes DD-039's token rules, the design principles of the TASK-035 design
 pass. Tokens change value, and some tokens and classes are gone or renamed. Makron and pm-board
-change together when they bump. docs/migration-2.0.md lists every removed and renamed token and
-class, what replaces it, and what an app sees with no edit.
+change together when they bump. It also applies DD-040: Bob owns general parts, so TicketCard
+leaves Bob and a general Card comes in. docs/migration-2.0.md lists every removed and renamed
+token, class and prop, what replaces it, and what an app sees with no edit.
 
 ### Surfaces and colour
 
@@ -27,7 +28,7 @@ class, what replaces it, and what an app sees with no edit.
 - New `--bg-fill-hover` (gray 6): a filled control under the pointer, on a floating surface.
 - New classes `surface-app`, `surface-panel`, `surface-card` and `surface-floating`. Each sets a
   surface's background and the fills its controls read (`--surface-hover`, `--surface-raised`,
-  `--surface-raised-hover`), so each level has one hover fill. TicketCard, Modal, Toast and the
+  `--surface-raised-hover`), so each level has one hover fill. Card, Modal, Toast and the
   Select list set them too. Secondary Button, ghost Button, the SearchInput key hint and ListRow
   read them.
 - New `--text-accent-strong` (indigo 10). Chip accent uses it, and Chip danger uses
@@ -79,13 +80,21 @@ class, what replaces it, and what an app sees with no edit.
 - `prefers-reduced-motion` makes every transition instant.
 - A done ListRow is at 50% opacity, and full opacity under the pointer.
 
-### Components
+### Components (DD-040)
 
-No prop changes. `emphasis`, `idColor` and `label.color` are deprecated: ids and labels are grey.
-The SearchInput key hint text is `--text-secondary` (the meta grey is 3.9:1 on the fill).
-ListRow's and TicketCard's ids are grey by default. TicketCard shows no kind
-colour: its kind and priority are grey words, and only critical priority keeps a colour.
-`emphasis` no longer changes the card. The kind marks wait for the item model (SB-027).
+- New `Card`: a general card. The card surface (so controls inside read it), 12px padding,
+  DD-039's shadow edge, radius 4. With `onClick` it is a button (Tab, Enter, Space, the focus
+  ring) that hovers to `--bg-card-hover`. Classes `card` and `card-action`.
+- Gone: `TicketCard`, `TicketCardProps`, `TicketKind`, and the `ticket-card*` classes. A ticket
+  carries pm-board's domain (kinds, priorities, plans), so pm-board builds its own from Card.
+  docs/migration-2.0.md has markup that gives the 2.0 look.
+- Gone: ListRow's `idColor`. Ids are grey (DD-039).
+- The Board group is now Lists (`src/components/lists`, `src/tailwind/lists.css`, Storybook's
+  Lists group): ListRow, NavRow and SectionLabel are general list parts, and "board" is a
+  pm-board word. The class names do not change; the Storybook story ids do (`lists-listrow--…`).
+- Bob's CLAUDE.md takes DD-040's rule in place of PLAN-002's "a component an app needs goes into
+  Bob".
+- The SearchInput key hint text is `--text-secondary` (the meta grey is 3.9:1 on the fill).
 
 ### Where 2.0 differs from the accepted set
 
@@ -113,11 +122,13 @@ the two differ:
   `font-bold`, `font-black`, `uppercase`, `tracking-*` and arbitrary sizes (`text-[…]`).
 - New story Core / States / Buttons on surfaces: secondary and ghost Buttons on each level, at rest
   and under the pointer.
+- New stories Core / Card (Default, Clickable, Composed) and Core / States / Cards. The keyboard
+  and motion tests check Card in place of TicketCard.
 
 ### Screenshots
 
-57 of 60 baselines change on purpose, and one new baseline for Buttons on surfaces. ProgressBar
-and both StatusDot stories look the same.
+Every baseline changes on purpose. New baselines for Card, Card states and Buttons on surfaces.
+The TicketCard baselines go, and the Board baselines are renamed to Lists.
 
 ## 1.4.0
 
