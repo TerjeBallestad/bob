@@ -102,7 +102,8 @@ describe('Button icon and IconButton (DD-041)', () => {
     expect(button.textContent).toBe('Add task');
     expect(host(<Bob.Button>Add task</Bob.Button>).querySelector('.btn-icon')).toBeNull();
     expect(declarations('.btn-icon')).toMatch(/width:14px;height:14px/);
-    expect(declarations('.btn:not(.btn-text):has(>.btn-icon:first-child)')).toBe('padding-left:8px');
+    expect(declarations('.btn:not(.btn-text):has(>.btn-icon:first-child)')).toBe('--btn-pad-start:8px');
+    expect(declarations('.btn-md')).toContain('padding-inline:var(--btn-pad-start,12px) 12px');
   });
 
   it('IconButton is a square ghost button, 28px by default and 24px at xs, named by its aria-label', () => {

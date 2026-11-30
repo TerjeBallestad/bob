@@ -46,6 +46,20 @@ describe('the Tailwind entry', () => {
     expect(utilities.indexOf('.px-8 {')).toBeGreaterThan(utilities.indexOf('.btn-md {'));
   });
 
+  // Button's icon rule (:has, specificity 0,4,0) sets only a variable, so no Bob rule that pads a
+  // button outranks an app's single-class px-* or pl-*, and those come later (DD-041 review).
+  it("lets an app's padding class win over a Button's padding, with an icon too", async () => {
+    const css = await buildApp(['pl-6', 'px-6']);
+    const utilities = css.slice(css.indexOf('@layer utilities {'));
+    const rules = [...utilities.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ at: m.index!, sel: m[1].trim(), body: m[2] }));
+    const padders = rules.filter((r) => /\.btn/.test(r.sel) && /(^|[\s;])padding(-left|-inline|-inline-start)?\s*:/.test(r.body));
+    expect(padders.map((r) => r.sel).sort()).toEqual(['.btn-md', '.btn-sm', '.btn-text', '.btn-xs']);
+    for (const app of ['.pl-6', '.px-6']) {
+      const at = rules.find((r) => r.sel === app)!.at;
+      for (const r of padders) expect(at, `${app} after ${r.sel}`).toBeGreaterThan(r.at);
+    }
+  });
+
   // A modifier class sets some of the same properties as its base class, so it must come
   // later in the stylesheet. Tailwind sorts utilities by its own rules, not by file order.
   const ORDER: [string, string][] = [
