@@ -51,7 +51,7 @@ describe('the Tailwind entry', () => {
   const ORDER: [string, string][] = [
     ['btn', 'btn-primary'], ['btn', 'btn-secondary'], ['btn', 'btn-ghost'], ['btn', 'btn-danger-ghost'], ['btn', 'btn-danger-tint'], ['btn', 'btn-text'],
     ['btn', 'btn-xs'], ['btn', 'btn-sm'], ['btn', 'btn-md'],
-    ['chip', 'chip-mono'], ['seg-opt', 'seg-active'], ['search', 'search-expand'], ['toast', 'toast-error'], ['nav-row', 'nav-row-active'],
+    ['chip', 'chip-mono'], ['card', 'card-action'], ['seg-opt', 'seg-active'], ['search', 'search-expand'], ['toast', 'toast-error'], ['nav-row', 'nav-row-active'],
   ];
   const ruleAt = (css: string, cls: string) => css.search(new RegExp(`\\.${cls}\\s*\\{`));
 
@@ -176,15 +176,12 @@ describe('the Tailwind entry', () => {
     expect(tw).toMatch(/--leading-loose: 2;/);
   });
 
-  it("sets ListRow's and TicketCard's titles with text-item, in the app build and in bob.css (1.3)", async () => {
+  it("sets ListRow's title with text-item, in the app build and in bob.css (1.3)", async () => {
     const item = 'font-size: var(--fs-13); line-height: var(--tw-leading, normal); font-weight: var(--tw-font-weight, var(--fw-medium));';
     const flat = (r: string) => r.replace(/\s+/g, ' ').replace(/ ?([:;,]) ?/g, '$1 ').trim().replace(/;?$/, ';');
     for (const css of [await buildApp(), readFileSync('dist/bob.css', 'utf8')]) {
       const rule = (cls: string) => flat(css.match(new RegExp(`\\.${cls} ?\\{([^}]*)\\}`))?.[1] ?? '');
       expect(rule('list-row-title').startsWith(flat(item)), 'list-row-title').toBe(true);
-      // A card title wraps, so it keeps its own line height after the style's.
-      expect(rule('ticket-card-title').startsWith(flat(item)), 'ticket-card-title').toBe(true);
-      expect(rule('ticket-card-title').match(/line-height: [^;]+;/g)?.at(-1), 'ticket-card-title').toBe('line-height: 1.45;');
     }
   });
 
@@ -234,7 +231,7 @@ describe('the Tailwind entry', () => {
   it("makes Bob's animations theme keys: animate-* classes, with a keyframe only when used", async () => {
     const plain = await buildApp();
     // Bob's components use the live pulse and toast-in, under motion-safe.
-    expect(plain).toMatch(/\.ticket-card-live \{[^}]*@media \(prefers-reduced-motion: no-preference\) \{\s*animation: var\(--animate-live\)/);
+    expect(plain).toMatch(/@media \(prefers-reduced-motion: no-preference\) \{\s*\.status-dot-live \{\s*animation: var\(--animate-live\)/);
     expect(plain).toContain('@keyframes live-pulse');
     expect(plain).not.toContain('@keyframes card-in');
     const app = await buildApp(['animate-card-in', 'animate-slide-in', 'animate-slide-out', 'animate-modal-in', 'animate-pulse']);

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { NavRow, StatusDot } from '../../src';
 
 export default {
-  title: 'Board/NavRow',
+  title: 'Lists/NavRow',
   component: NavRow,
   argTypes: {
     label: { control: 'text', description: 'The destination\'s name.' },

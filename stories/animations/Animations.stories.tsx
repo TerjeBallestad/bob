@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { TicketCard } from '../../src';
+import { Card, StatusDot } from '../../src';
 import { STATE_LABEL } from '../shared/StateGrid';
 import './animations.css';
 
-// Bob's live pulse next to Tailwind's two built-in loops, on the TicketCard dot, for Terje to
+// Bob's live pulse next to Tailwind's two built-in loops, on a live dot in a Card, for Terje to
 // choose (PLAN-005 TASK-032). Bob keeps animate-live until he does. With reduced motion on,
 // none of the three moves, and the screenshot test shows them still.
 export default { title: 'Foundations/Animations', tags: ['!autodocs'] } satisfies Meta;
@@ -21,7 +21,10 @@ export const LiveDot: StoryObj = {
       {OPTIONS.map((o) => (
         <div key={o.name} className={o.cls} style={{ display: 'grid', gap: 8 }}>
           <span style={{ ...STATE_LABEL, color: 'var(--text-primary)' }}>{o.name}</span>
-          <TicketCard id="SB-042" kind="task" title="An agent works on this ticket" age="2m" live />
+          <Card className="flex items-center gap-2">
+            <StatusDot state="live" size={7} />
+            <span className="text-item">An agent works on this</span>
+          </Card>
           <span style={STATE_LABEL}>{o.note}</span>
         </div>
       ))}

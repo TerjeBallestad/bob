@@ -6,12 +6,12 @@ const height = (page: import('@playwright/test').Page, selector: string) =>
   page.locator(selector).evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height * 100) / 100));
 
 test('a list row is 33px', async ({ page }) => {
-  await openStory(page, 'board-listrow--rows');
+  await openStory(page, 'lists-listrow--rows');
   expect(new Set(await height(page, '.list-row'))).toEqual(new Set([33]));
 });
 
 test('a nav item is 28px', async ({ page }) => {
-  await openStory(page, 'board-navrow--sidebar');
+  await openStory(page, 'lists-navrow--sidebar');
   expect(new Set(await height(page, '.nav-row'))).toEqual(new Set([28]));
 });
 

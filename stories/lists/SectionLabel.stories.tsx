@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Chip, SectionLabel, StatusDot } from '../../src';
 
 export default {
-  title: 'Board/SectionLabel',
+  title: 'Lists/SectionLabel',
   component: SectionLabel,
   argTypes: {
     children: { control: 'text', description: 'The section\'s name. CSS sets it in capitals: write it in sentence case.' },

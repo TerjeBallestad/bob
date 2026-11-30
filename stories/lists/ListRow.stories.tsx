@@ -2,11 +2,10 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Chip, ListRow } from '../../src';
 
 export default {
-  title: 'Board/ListRow',
+  title: 'Lists/ListRow',
   component: ListRow,
   argTypes: {
     id: { control: 'text', description: 'The record id, in mono.' },
-    idColor: { control: 'text', description: 'The id\'s colour. Ids are grey: the default is `var(--text-muted)`.' },
     title: { control: 'text', description: 'The record title. It truncates with an ellipsis.' },
     meta: { control: false, description: 'Anything small after the title, usually a Chip.' },
     age: { control: 'text', description: 'Time since the last change, right-aligned.' },

@@ -360,10 +360,10 @@ test.describe('Toast', () => {
   });
 });
 
-test.describe('ListRow and TicketCard with onClick', () => {
+test.describe('ListRow and Card with onClick', () => {
   for (const [story, name] of [
-    ['board-states--rows', /SB-042/],
-    ['board-states--cards', /SB-042/],
+    ['lists-states--rows', /SB-042/],
+    ['core-states--cards', /Weekly review/],
   ] as const) {
     test(`${story}: Tab reaches it, Enter and Space click it`, async ({ page }) => {
       await openStory(page, story);
@@ -381,7 +381,7 @@ test.describe('ListRow and TicketCard with onClick', () => {
 });
 
 test.describe('focus ring', () => {
-  for (const story of ['core-button--default', 'core-segtoggle--default', 'forms-input--default', 'forms-searchinput--default', 'board-navrow--default']) {
+  for (const story of ['core-button--default', 'core-segtoggle--default', 'forms-input--default', 'forms-searchinput--default', 'lists-navrow--default']) {
     test(`${story}: the first Tab stop shows the 1px accent ring, 2px outside (DD-039)`, async ({ page }) => {
       await openStory(page, story);
       await page.keyboard.press('Tab');
@@ -397,7 +397,7 @@ test.describe('focus ring', () => {
 
 test.describe('roles and states', () => {
   test('the active NavRow is the current page, and only it', async ({ page }) => {
-    await openStory(page, 'board-navrow--sidebar');
+    await openStory(page, 'lists-navrow--sidebar');
     await expect(page.locator('[aria-current="page"]')).toHaveCount(1);
     await expect(page.locator('[aria-current="page"]')).toHaveClass(/nav-row-active/);
   });

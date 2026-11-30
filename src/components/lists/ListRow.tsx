@@ -1,11 +1,8 @@
 import React from 'react';
-import { clickable } from './clickable';
+import { clickable } from '../clickable';
 
 export interface ListRowProps {
   id?: React.ReactNode;
-  /** @deprecated Ids are grey (DD-039): the default is `var(--text-muted)`. A colour still
-   * applies, against the rule. */
-  idColor?: string;
   title?: React.ReactNode;
   meta?: React.ReactNode;
   age?: React.ReactNode;
@@ -16,7 +13,6 @@ export interface ListRowProps {
 
 export function ListRow({
   id,
-  idColor = 'var(--text-muted)',
   title,
   meta,
   age,
@@ -26,7 +22,7 @@ export function ListRow({
 }: ListRowProps) {
   return (
     <div {...clickable(onClick)} className={done ? 'list-row list-row-done' : 'list-row'} style={style}>
-      <span className="list-row-id" style={{ color: idColor }}>
+      <span className="list-row-id">
         {id}
       </span>
       <span className={done ? 'list-row-title list-row-title-done' : 'list-row-title'}>{title}</span>

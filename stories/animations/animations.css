@@ -5,18 +5,18 @@
 @source './Animations.stories.tsx';
 @tailwind utilities source(none);
 
-/* The TicketCard dot with Tailwind's animate-pulse instead of Bob's animate-live. */
-.live-tw-pulse .ticket-card-live {
+/* The live dot with Tailwind's animate-pulse instead of Bob's animate-live. */
+.live-tw-pulse .status-dot-live {
   animation: none;
   @apply motion-safe:animate-pulse;
 }
 /* animate-ping scales and fades its element to nothing, so Tailwind puts it on a copy behind
    the dot (its docs' pattern): the dot stays, a ring grows out of it. */
-.live-tw-ping .ticket-card-live {
+.live-tw-ping .status-dot-live {
   position: relative;
   animation: none;
 }
-.live-tw-ping .ticket-card-live::after {
+.live-tw-ping .status-dot-live::after {
   content: '';
   position: absolute;
   inset: 0;

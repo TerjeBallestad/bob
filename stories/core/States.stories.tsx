@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button, SegToggle } from '../../src';
+import { Button, Card, SegToggle } from '../../src';
 import { StateGrid, cells } from '../shared/StateGrid';
 
 // Each control in each state, in one screenshot. Hover and keyboard focus are forced with
@@ -102,4 +102,30 @@ export const SegToggleFocus: StoryObj = {
 export const SegToggleNoValue: StoryObj = {
   name: 'SegToggle no value',
   render: () => <SegToggle options={['day', 'week', 'month']} />,
+};
+
+// Counts clicks in window.bobClicks, for the keyboard checks in visual/keyboard.visual.ts.
+const countClick = () => {
+  const w = window as unknown as { bobClicks?: number };
+  w.bobClicks = (w.bobClicks ?? 0) + 1;
+};
+const CARDS = ['card'] as const;
+export const Cards: StoryObj = {
+  parameters: {
+    pseudo: { hover: cells(CARDS, 'hover'), focusVisible: cells(CARDS, 'focus') },
+    docs: { source: { code: '<Card onClick={open}>…</Card>' } },
+  },
+  render: () => (
+    <StateGrid
+      states={['rest', 'hover', 'focus']}
+      rows={CARDS}
+      width={200}
+      cell={() => (
+        <Card onClick={countClick}>
+          <div className="text-item">Weekly review</div>
+          <div className="mt-1 text-caption text-muted">Fridays at 15:00</div>
+        </Card>
+      )}
+    />
+  ),
 };

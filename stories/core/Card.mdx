@@ -1,0 +1,62 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './Card.stories';
+import { Lede, Facts, DoDont, Do, Dont } from '../docs/blocks';
+
+<Meta of={Stories} />
+
+# Card
+
+<Lede>A raised surface for one thing: a record, a summary, a group of actions.</Lede>
+
+<Facts items={[
+  ['Import', "import { Card } from '@terjeballestad/bob'"],
+  ['Renders', '<div>, a button (role="button") with onClick'],
+  ['Classes', 'card  card-action'],
+]} />
+
+<Canvas of={Stories.Default} />
+
+<Controls of={Stories.Default} />
+
+Card is a general part (DD-040). It gives the card surface, 12px padding, DD-039's soft shadow
+for its edge (no border), and radius 4. It sets the card's surface fills, so a Button inside
+lifts and hovers one level above the card. With `onClick` it hovers to `--bg-card-hover`.
+
+## When to use
+
+- For one record or one summary that sits on the panel, alone or in a grid or a kanban column.
+- As the base of an app's own card: a ticket, a project, an invoice. The app adds the domain
+  (kinds, stages, priorities) with Bob's text styles and parts.
+
+## When not to use
+
+- In a long list where people scan. Use [ListRow](?path=/docs/lists-listrow--docs).
+- For something that floats over the page. Use [Modal](?path=/docs/feedback-modal--docs).
+
+<DoDont>
+<Do>
+
+- Compose the inside from Bob's text styles (`text-item`, `font-mono text-id text-muted`) and
+  parts (StatusDot, Chip, ProgressBar, Button).
+- Keep a clickable card to one action: opening the thing it shows.
+
+</Do>
+<Dont>
+
+- Add a border. A card's edge is its shadow (DD-039).
+- Colour a card by its kind. Colour names a kind only as a small mark.
+
+</Dont>
+</DoDont>
+
+## Examples
+
+<Canvas of={Stories.Clickable} />
+
+<Canvas of={Stories.Composed} />
+
+## Accessibility
+
+- With `onClick` the card is a button (`role="button"`): Tab reaches it, Enter and Space click it,
+  and it shows the focus ring. Without `onClick` it is a plain `<div>`.
+- A clickable card is one button. Do not put another button inside it.

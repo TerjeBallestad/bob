@@ -35,7 +35,7 @@ export const samples: Record<string, () => JSX.Element> = {
   ListRow: () => <Bob.ListRow id="SB-042" title="A ticket" />,
   NavRow: () => <Bob.NavRow label="Inbox" count={3} active />,
   SectionLabel: () => <Bob.SectionLabel>Planned</Bob.SectionLabel>,
-  TicketCard: () => <Bob.TicketCard id="SB-042" title="A ticket" progress={{ done: 1, total: 3 }} />,
+  Card: () => <Bob.Card onClick={() => {}}>A card</Bob.Card>,
 };
 
 // Select's parts work only together. Open, the list renders in a portal (in the browser only),

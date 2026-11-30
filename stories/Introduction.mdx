@@ -1,6 +1,6 @@
 import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
 import { Lede, Facts } from './docs/blocks';
-import { Button, Chip, StatusDot, TicketCard } from '../src';
+import { Button, Card, Chip, StatusDot } from '../src';
 
 <Meta title="Foundations/Introduction" />
 
@@ -11,7 +11,14 @@ import { Button, Chip, StatusDot, TicketCard } from '../src';
 <Unstyled>
 <div style={{ display: 'flex', gap: 24, alignItems: 'center', flexWrap: 'wrap', padding: '22px 24px', margin: '0 0 32px', background: 'var(--bg-sidebar)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xl)' }}>
   <div style={{ width: 260 }}>
-    <TicketCard id="SB-042" kind="task" title="The id counter refuses a second SB-042" age="2d" priority="high" live />
+    <Card className="w-68">
+      <div className="mb-1 flex items-baseline gap-2">
+        <StatusDot state="live" size={7} className="self-center" />
+        <span className="font-mono text-id text-muted">SB-042</span>
+        <span className="ml-auto font-mono text-tiny text-muted">2d</span>
+      </div>
+      <div className="text-item">The id counter refuses a second SB-042</div>
+    </Card>
   </div>
   <div style={{ display: 'grid', gap: 12 }}>
     <div style={{ display: 'flex', gap: 8 }}>
@@ -42,7 +49,7 @@ Bob works with Tailwind v4. Add one line after your Tailwind import: ```css
 @import "@terjeballestad/bob/tailwind.css";
 ```
 
-Your Tailwind build now writes Bob's classes (`btn`, `chip`, `ticket-card`), and only the ones in use.
+Your Tailwind build now writes Bob's classes (`btn`, `chip`, `card`), and only the ones in use.
 
 ## Use a component
 
@@ -90,10 +97,10 @@ behaviour. A **Gap** note says where it falls short today.
 
 | Group | Components |
 | --- | --- |
-| Core | [Avatar](?path=/docs/core-avatar--docs), [Button](?path=/docs/core-button--docs), [Chip](?path=/docs/core-chip--docs), [Kbd](?path=/docs/core-kbd--docs), [ProgressBar](?path=/docs/core-progressbar--docs), [SegToggle](?path=/docs/core-segtoggle--docs), [StatusDot](?path=/docs/core-statusdot--docs) |
+| Core | [Avatar](?path=/docs/core-avatar--docs), [Button](?path=/docs/core-button--docs), [Card](?path=/docs/core-card--docs), [Chip](?path=/docs/core-chip--docs), [Kbd](?path=/docs/core-kbd--docs), [ProgressBar](?path=/docs/core-progressbar--docs), [SegToggle](?path=/docs/core-segtoggle--docs), [StatusDot](?path=/docs/core-statusdot--docs) |
 | Forms | [FormRow](?path=/docs/forms-formrow--docs), [Input](?path=/docs/forms-input--docs), [SearchInput](?path=/docs/forms-searchinput--docs), [Select](?path=/docs/forms-select--docs), [Textarea](?path=/docs/forms-textarea--docs) |
 | Feedback | [Modal](?path=/docs/feedback-modal--docs), [Toast](?path=/docs/feedback-toast--docs), [ToastStack](?path=/docs/feedback-toaststack--docs) |
-| Board | [ListRow](?path=/docs/board-listrow--docs), [NavRow](?path=/docs/board-navrow--docs), [SectionLabel](?path=/docs/board-sectionlabel--docs), [TicketCard](?path=/docs/board-ticketcard--docs) |
+| Lists | [ListRow](?path=/docs/lists-listrow--docs), [NavRow](?path=/docs/lists-navrow--docs), [SectionLabel](?path=/docs/lists-sectionlabel--docs) |
 
 ## Conventions
 

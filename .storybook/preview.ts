@@ -28,7 +28,7 @@ const preview: Preview = {
     docs: { source: { type: 'dynamic', transform: inlineTextChildren }, theme: bobTheme(new Tokens(...Object.values(tokenCss)), pkg.version), toc: { headingSelector: 'h2, h3' } },
     options: {
       storySort: {
-        order: ['Foundations', ['Introduction', 'Tokens'], 'Core', 'Forms', 'Feedback', 'Board'],
+        order: ['Foundations', ['Introduction', 'Tokens'], 'Core', 'Forms', 'Feedback', 'Lists'],
       },
     },
     // The a11y panel checks WCAG 2.2 AA, as visual/a11y.visual.ts does.

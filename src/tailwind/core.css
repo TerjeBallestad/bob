@@ -5,7 +5,7 @@
    --surface-hover        a ghost control's hover fill: the next level up
    --surface-raised       a filled control at rest (secondary Button, SearchInput key hint)
    --surface-raised-hover that control under the pointer
-   With none set, a control takes the frame's values. TicketCard, Modal, Toast and the Select list
+   With none set, a control takes the frame's values. Card, Modal, Toast and the Select list
    set them for their level. An app marks its own panel, cards and popovers with surface-panel,
    surface-card or surface-floating, which set the background too. */
 @utility surface-app {
@@ -150,6 +150,30 @@
   color: inherit;
   letter-spacing: inherit;
   text-transform: inherit;
+}
+
+/* Card: a general card (DD-040). The card surface, so controls inside read it, 12px padding,
+   DD-039's soft shadow for its edge (no border), radius 4. card-action makes it clickable: the
+   hover fill is the card's hover, at once, and fades back in --dur. */
+@utility card {
+  display: block;
+  background: var(--bg-card);
+  --surface-hover: var(--bg-card-hover);
+  --surface-raised: var(--bg-floating);
+  --surface-raised-hover: var(--bg-floating-hover);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+  padding: 12px;
+  font-family: var(--sans);
+  color: var(--text-primary);
+}
+@utility card-action {
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease);
+  &:hover {
+    background: var(--bg-card-hover);
+    transition-duration: 0s;
+  }
 }
 
 /* Chip */

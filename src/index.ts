@@ -1,4 +1,4 @@
-// PM Board design system — see readme.md for look/voice, TOKENS.md for the CSS custom properties.
+// Bob: see README.md, and TOKENS.md for the CSS custom properties.
 // Importing this module also loads the token stylesheets, so `import { Button } from '../ds'`
 // is enough to get both the component and the variables it renders against.
 import './styles.css';
@@ -8,6 +8,7 @@ export * from './types';
 // core
 export { Avatar, type AvatarProps, type AvatarTone } from './components/core/Avatar';
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './components/core/Button';
+export { Card, type CardProps } from './components/core/Card';
 export { Chip, type ChipProps, type ChipTone } from './components/core/Chip';
 export { Kbd, type KbdProps } from './components/core/Kbd';
 export { ProgressBar, type ProgressBarProps } from './components/core/ProgressBar';
@@ -53,8 +54,7 @@ export {
   type UseToastManager,
 } from './components/feedback/Toast';
 
-// board
-export { ListRow, type ListRowProps } from './components/board/ListRow';
-export { NavRow, type NavRowProps } from './components/board/NavRow';
-export { SectionLabel, type SectionLabelProps } from './components/board/SectionLabel';
-export { TicketCard, type TicketCardProps, type TicketKind } from './components/board/TicketCard';
+// lists
+export { ListRow, type ListRowProps } from './components/lists/ListRow';
+export { NavRow, type NavRowProps } from './components/lists/NavRow';
+export { SectionLabel, type SectionLabelProps } from './components/lists/SectionLabel';

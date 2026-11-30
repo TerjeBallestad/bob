@@ -198,8 +198,6 @@ export const PAIRS: { fg: string; bg: string; tint?: string; use: string }[] = [
   { fg: '--text-primary', bg: '--bg-panel', tint: '--bg-selected', use: 'SegToggle active' },
   { fg: '--text-primary', bg: '--bg-floating', tint: '--bg-selected', use: 'Select item selected' },
   { fg: '--text-muted', bg: '--bg-floating', use: 'Select label, Modal close' },
-  { fg: '--text-danger-soft', bg: '--bg-card', use: 'TicketCard urgent priority' },
-  { fg: '--text-orange', bg: '--bg-card', tint: '--bg-orange-tint', use: 'TicketCard blocked' },
   { fg: '--text-danger-strong', bg: '--bg-toast', use: 'Toast error' },
 ];
 
