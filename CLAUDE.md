@@ -31,7 +31,11 @@ A new story needs a baseline. Keep a story small enough to fit the 800x600 scree
 
 ## Rules
 
-- A component an app needs and Bob lacks goes into Bob, not into the app (PLAN-002).
+- Bob owns general parts: a row, a card, a nav item, a section label, controls, forms and
+  feedback. A part goes into Bob when it is general, even if only one app uses it today. A
+  component that carries one app's domain (a ticket kind, a stage, a priority in its props) lives
+  in that app, built from Bob's parts and classes. The app does not copy Bob's tokens or styles
+  (DD-040, which narrows PLAN-002's rule; DD-009).
 - Semver. A new optional prop is a minor version. A changed or removed prop or token is a major one.
 - Every release gets a CHANGELOG.md entry.
 - Consumers pin an exact version (Time Turtle and pm-board), so a release reaches them only when
