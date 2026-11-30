@@ -396,9 +396,9 @@
 }
 
 /* StatusDot's drawn shapes (DD-042), as Linear's: an <svg> in currentColor. The colour comes
-   from the state: the meta grey (4.6:1 or more on every surface), the accent for done, green for
+   from the state: the meta grey, the accent for done, green for
    live. A `color` prop sets it inline and wins. Each colour is 3:1 or more on every surface
-   level and on the selection tint (WCAG 1.4.11; test/tokens.test.ts). */
+   level, its hover fill and the selection tint (WCAG 1.4.11; test/tokens.test.ts). */
 @utility status-shape {
   display: inline-block;
   flex-shrink: 0;

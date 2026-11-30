@@ -22,7 +22,7 @@ cat > "$work/ws/package.json" <<JSON
 JSON
 cat > "$work/ws/app/package.json" <<JSON
 { "name": "app", "private": true, "type": "module",
-  "dependencies": { "react": "18.3.1", "react-dom": "18.3.1", "@terjeballestad/bob": "file:$tgz" },
+  "dependencies": { "react": "18.3.1", "react-dom": "18.3.1", "@terjeballestad/bob": "file:$tgz", "lucide-react": "$(node -p "require('$root/package.json').devDependencies['lucide-react']")" },
   "devDependencies": { "@types/react": "18.3.31", "@types/react-dom": "18.3.7", "typescript": "$(node -p "require('$root/package.json').devDependencies.typescript")" } }
 JSON
 cat > "$work/ws/app/tsconfig.json" <<'JSON'
@@ -32,9 +32,10 @@ cat > "$work/ws/app/tsconfig.json" <<'JSON'
 JSON
 cat > "$work/ws/app/src/use.tsx" <<'TSX'
 import {
-  Button, Card, Chip, FormRow, IconButton, Input, ListRow, Modal, SegToggle, Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
-  ToastStack, createToastManager, useToastManager, type ToastOptions,
+  Button, Card, Chip, FormRow, Icon, IconButton, Input, ListRow, Modal, NavRow, SegToggle, Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
+  StatusDot, ToastStack, createToastManager, useToastManager, type IconComponent, type StatusShape, type ToastOptions,
 } from '@terjeballestad/bob';
+import { Inbox, Play, X } from 'lucide-react';
 import { useState } from 'react';
 
 export const toast = createToastManager();
@@ -61,6 +62,20 @@ function SaveButton() {
   const local = useToastManager();
   return <Button onClick={() => local.add({ title: 'Saved' })}>Save</Button>;
 }
+// Icons (2.2, DD-042): the app's lucide-react icons go into Bob's wrapper with no cast.
+const inbox: IconComponent = Inbox;
+const shapes: StatusShape[] = ['dashed', 'ring', 'done', 'canceled', 'live'];
+export const icons = (
+  <>
+    <Icon icon={inbox} size="md" label="Inbox" />
+    <NavRow label="Inbox" icon={Inbox} count={3} active iconSolid={false} />
+    <Button variant="secondary" icon={Play}>Start</Button>
+    <IconButton aria-label="Close" icon={X} size="xs" />
+    {shapes.map((s) => <StatusDot key={s} shape={s} progress={0.5} label={s} />)}
+    <ListRow status={<StatusDot shape="ring" progress={0.25} />} id="SB-042" title="Open record" />
+    <ListRow id="SB-041" title="Closed record" done />
+  </>
+);
 export const ok = (
   <>
     <Stage />

@@ -23,7 +23,8 @@ every role (DD-033); docs/migration-1.0.md lists each 0.x name and its new one.
 
 Colour names a kind or a state, and nothing else (DD-039). Ids, counts, view dots and text are
 grey. One interface accent, indigo 9 (`#7b83eb`), marks the primary action, focus and selection.
-Bob has no kind colours yet: the set waits for the item model (SB-027).
+Bob has no kind colours yet: the set waits for the item model (SB-027). A kind icon takes its
+kind's colour in the app (DD-042).
 
 ### Scales
 
@@ -323,6 +324,19 @@ frame) · `--column-w` 272px and `--column-gap` 12px (a kanban column, and the g
 Motion: `--dur-fast` .12s · `--dur` .15s · `--dur-slow` .18s, all `--ease` `ease`. Hover appears at
 once. It fades out in `--dur` on buttons and cards, and goes at once on rows and nav items. Menus
 and popovers open with no animation. Under `prefers-reduced-motion` every transition is instant.
+
+Icons (DD-042). Bob adds no token for them: the sizes and the line are fixed in Icon, and the
+colour is `currentColor`.
+
+| Use | Size | Line | Colour |
+| --- | --- | --- | --- |
+| Button, IconButton, fields (Icon `sm`) | 14px | stroke 2 on Lucide's 24px grid | the label's colour |
+| NavRow (Icon `md`) | 16px, 6px from the label | stroke 2 | the label's colour; solid on the active row |
+| StatusDot shapes | 14px on a 14px grid | a 1.5px ring, a pie of radius 3.5 | `--text-muted`; done `--text-accent`; live `--bg-green` |
+
+Each status shape colour is 3:1 or more on every surface level, its hover fill and the selection
+tint (WCAG 1.4.11, `test/tokens.test.ts`). The lowest: `--text-muted` 3.6:1 (on the floating
+hover fill), `--text-accent` 3.4:1, `--bg-green` 5.0:1.
 
 ## Base styles and focus: `tokens/base.css`
 

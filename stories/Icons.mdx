@@ -1,0 +1,114 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Lede, Facts, DoDont, Do, Dont, Gap } from './docs/blocks';
+import * as IconStories from './core/Icon.stories';
+import * as ButtonStories from './core/Button.stories';
+import * as StatusStories from './core/StatusDot.stories';
+import * as NavStories from './lists/NavRow.stories';
+import * as RowStories from './lists/ListRow.stories';
+
+<Meta title="Foundations/Icons" />
+
+# Icons
+
+<Lede>The app brings the icons, from Lucide. Bob sets their size, line and colour, and draws the status shapes itself.</Lede>
+
+<Facts items={[
+  ['Set', 'Lucide (lucide-react), ISC. The app installs it; Bob does not depend on it.'],
+  ['Sizes', 'sm 14px: buttons, IconButton, fields. md 16px: nav rows.'],
+  ['Line', 'stroke 2, Lucide\'s default'],
+  ['Colour', 'currentColor: the colour of the label beside it'],
+  ['Gap', '6px between an icon and its label'],
+  ['Decision', 'DD-042'],
+]} />
+
+## Fill the wrapper
+
+The app adds lucide-react and passes the icon components it uses. Only those ship in its bundle.
+Bob never re-exports a set.
+
+```sh
+npm install lucide-react
+```
+
+```tsx
+import { Inbox, Play, X } from 'lucide-react';
+import { Button, Icon, IconButton, NavRow } from '@terjeballestad/bob';
+
+<NavRow label="Inbox" icon={Inbox} count={12} active />
+<Button variant="secondary" icon={Play}>Start</Button>
+<IconButton aria-label="Close" icon={X} />
+<Icon icon={Inbox} size="md" />
+```
+
+Icon takes any component with Lucide's props (`size`, `strokeWidth`, `className`, and the other
+`<svg>` attributes), so an app's own `<svg>` component works too. Button's `icon` and IconButton's
+children still take an `<svg>` element, as in 2.1.
+
+## Sizes
+
+<Canvas of={IconStories.Sizes} />
+
+- **14px** (`sm`) in buttons, IconButton and fields, as Linear's button icons.
+- **16px** (`md`) in nav rows, as Linear's nav icons.
+- Stroke 2 on Lucide's 24px grid draws a line of about 1.5px at 16px, the weight of Linear's,
+  Sunsama's and Notion's icons.
+
+<Canvas of={ButtonStories.WithIcon} />
+
+## Colour
+
+An icon takes the colour of its label, as Linear's: grey beside grey text, brighter on hover and
+on the active row. Colour marks only a kind or a state (DD-039), so:
+
+- A kind icon in the app takes the kind's colour: it is the kind mark (DD-042). The kinds and
+  their colours belong to the app (DD-040).
+- A status is a shape Bob draws, never an icon from the set, so a status never looks like a kind.
+- An action's icon stays in the label's colour.
+
+## The active nav item
+
+The active nav row draws its icon solid, as Notion's, where the shape allows it.
+
+<Canvas of={NavStories.SolidPmBoard} />
+
+<Canvas of={NavStories.SolidMakron} />
+
+<Gap>Lucide has no filled icons. Filling a line icon fills its closed shapes: Decisions, Glossary and Today read; eight icons lose their inner lines; Reports and Activity draw wrong. The rule is open. `iconSolid={false}` keeps the outline on a row.</Gap>
+
+## Status shapes
+
+[StatusDot](?path=/docs/core-statusdot--docs) draws them, as Linear's: a 14px ring with a pie that
+fills by progress, a dashed ring for not started, and a filled disc with a cut-out check for done.
+The colour comes from the state: the meta grey, the accent for done, green for live. Each is 3:1
+or more on every surface (WCAG 1.4.11).
+
+<Canvas of={StatusStories.Shapes} />
+
+<Canvas of={StatusStories.OnSurfaces} />
+
+A done [ListRow](?path=/docs/lists-listrow--docs) shows the done shape in the accent and fades to
+50%, with no strike line.
+
+<Canvas of={RowStories.WithStatus} />
+
+<DoDont>
+<Do>
+
+- Import each icon by name from lucide-react, so the bundle holds only those.
+- Give an icon that stands alone a name: IconButton's `aria-label`, or Icon's `label`.
+- Use a StatusDot shape for a state, with a `label` when no text says the state.
+
+</Do>
+<Dont>
+
+- Colour an action's icon. Colour is for kinds and states.
+- Use a set's circle icons for status, or a circle for a kind.
+- Mix sizes in one place: 14px in controls, 16px in nav.
+
+</Dont>
+</DoDont>
+
+## Bob's own glyphs
+
+Select's chevrons and check, SearchInput's search, and the close × of Modal and Toast are Lucide's
+paths at 14px, stroke 2. Lucide is ISC; the package holds its notice in LICENSE-lucide.txt.

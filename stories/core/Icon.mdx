@@ -1,0 +1,37 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './Icon.stories';
+import { Lede, Facts } from '../docs/blocks';
+
+<Meta of={Stories} />
+
+# Icon
+
+<Lede>An app's icon, drawn at Bob's size and line, in the colour of the text beside it.</Lede>
+
+<Facts items={[
+  ['Import', "import { Icon } from '@terjeballestad/bob'"],
+  ['Renders', "the app's icon component: an <svg>"],
+  ['Classes', 'icon'],
+]} />
+
+<Canvas of={Stories.Default} />
+
+<Controls of={Stories.Default} />
+
+Bob ships no icon set (DD-042). The app installs lucide-react, imports the icons it uses and
+passes each one to Icon. Icon draws it at `sm` 14px or `md` 16px, with stroke 2 and
+`currentColor`. The guide is [Foundations, Icons](?path=/docs/foundations-icons--docs).
+
+```tsx
+import { Inbox } from 'lucide-react';
+
+<Icon icon={Inbox} size="md" />
+```
+
+<Canvas of={Stories.Sizes} />
+
+## Accessibility
+
+- Without `label`, the icon is `aria-hidden`: the text next to it names the control.
+- With `label`, it is `role="img"` with that name. Give a label to an icon that means something
+  on its own, with no text beside it.
