@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button, Card, SegToggle } from '../../src';
+import { Button, Card, IconButton, SegToggle } from '../../src';
+import { MoreGlyph } from '../shared/glyphs';
 import { StateGrid, cells } from '../shared/StateGrid';
 
 // Each control in each state, in one screenshot. Hover and keyboard focus are forced with
@@ -22,6 +23,27 @@ export const Buttons: StoryObj = {
         <Button variant={v as (typeof BUTTONS)[number]} disabled={s === 'disabled'}>
           Save
         </Button>
+      )}
+    />
+  ),
+};
+
+// IconButton at both sizes: a ghost button, so hover is the surface's hover fill.
+const ICON_SIZES = ['sm', 'xs'] as const;
+export const IconButtons: StoryObj = {
+  name: 'IconButton',
+  parameters: {
+    pseudo: { hover: cells(ICON_SIZES, 'hover'), focusVisible: cells(ICON_SIZES, 'focus') },
+    docs: { source: { code: '<IconButton aria-label="More actions"><MoreIcon /></IconButton>\n<IconButton aria-label="More actions" size="xs"><MoreIcon /></IconButton>' } },
+  },
+  render: () => (
+    <StateGrid
+      states={['rest', 'hover', 'focus', 'disabled']}
+      rows={ICON_SIZES}
+      cell={(size, s) => (
+        <IconButton aria-label="More actions" size={size as (typeof ICON_SIZES)[number]} disabled={s === 'disabled'}>
+          <MoreGlyph />
+        </IconButton>
       )}
     />
   ),

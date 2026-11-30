@@ -24,15 +24,23 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   variant?: ButtonVariant;
   /** Height, font size and padding: `xs` 24px (for a button inside a dense row), `sm` 28px, `md` 32px. `text` has none, so it ignores `size`. */
   size?: ButtonSize;
+  /** A 14px icon before the label, 6px from it (DD-041). Pass an `<svg>`: Bob sizes it to 14px and
+   *  hides it from screen readers, so the label names the button. */
+  icon?: React.ReactNode;
 }
 
-export function Button({ variant = 'primary', size = 'md', className, children, type, ...rest }: ButtonProps) {
+export function Button({ variant = 'primary', size = 'md', icon, className, children, type, ...rest }: ButtonProps) {
   const text = variant === 'text';
   const cls = ['btn', !text && SIZE_CLASS[size], VARIANT_CLASS[variant], className].filter(Boolean).join(' ');
   // A Button never submits a form unless the app says type="submit" (1.2). The native default,
   // submit, made every Cancel in a form send it.
   return (
     <button className={cls} type={type ?? 'button'} {...rest}>
+      {icon && (
+        <span className="btn-icon" aria-hidden="true">
+          {icon}
+        </span>
+      )}
       {children}
     </button>
   );

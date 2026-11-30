@@ -381,7 +381,7 @@ test.describe('ListRow and Card with onClick', () => {
 });
 
 test.describe('focus ring', () => {
-  for (const story of ['core-button--default', 'core-segtoggle--default', 'forms-input--default', 'forms-searchinput--default', 'lists-navrow--default']) {
+  for (const story of ['core-button--default', 'core-iconbutton--default', 'core-segtoggle--default', 'forms-input--default', 'forms-searchinput--default', 'lists-navrow--default']) {
     test(`${story}: the first Tab stop shows the 1px accent ring, 2px outside (DD-039)`, async ({ page }) => {
       await openStory(page, story);
       await page.keyboard.press('Tab');

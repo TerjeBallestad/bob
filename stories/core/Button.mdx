@@ -32,6 +32,7 @@ button that submits a form says `type="submit"`.
 - To go to another page. Use a link (`<a>`): it opens in a new tab and shows its address.
 - For a choice between views or ranges. Use [SegToggle](?path=/docs/core-segtoggle--docs).
 - For an entry in the sidebar. Use [NavRow](?path=/docs/lists-navrow--docs).
+- For an action shown only as an icon. Use [IconButton](?path=/docs/core-iconbutton--docs).
 
 <DoDont>
 <Do>
@@ -80,6 +81,20 @@ WCAG 2.2 (2.5.8), so no Button is smaller.
 <Button variant="danger-tint" size="xs" className="font-mono">stop</Button>
 ```
 
+## Icon
+
+<Canvas of={Stories.WithIcon} />
+
+`icon` puts a 14px icon before the label, 6px from it, and the icon side takes 8px of padding, as
+Linear's buttons (DD-041). Bob hides the icon from screen readers, so the label names the button.
+For a button with only an icon, use [IconButton](?path=/docs/core-iconbutton--docs).
+
+```tsx
+<Button variant="secondary" icon={<PlayIcon />}>Start</Button>
+```
+
+<Gap>Bob has no icon set yet. The glyphs here are placeholders until the icon set pass (SB-028) picks a set. An app passes its own `<svg>`.</Gap>
+
 ## States
 
 Hover changes the fill at once, and the fill fades back in 150ms. Pressed looks the same as hover,
@@ -119,7 +134,7 @@ Button is a native `<button>`, so the browser gives it its role, focus and keys.
 ]} />
 
 - **Name.** The label is the accessible name. A button with only a symbol (`×`, `⋯`) needs an
-  `aria-label` that says the action: `aria-label="Close"`.
+  `aria-label` that says the action: `aria-label="Close"`. IconButton requires one.
 - **Disabled.** `disabled` removes the button from the tab order, and a screen reader user may not
   find it. When the reason matters, keep the button enabled and say what is missing after the click.
 - **Focus.** The focus ring shows on keyboard focus only (`:focus-visible`).

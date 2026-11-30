@@ -32,7 +32,7 @@ cat > "$work/ws/app/tsconfig.json" <<'JSON'
 JSON
 cat > "$work/ws/app/src/use.tsx" <<'TSX'
 import {
-  Button, Chip, FormRow, Input, Modal, SegToggle, Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
+  Button, Chip, FormRow, IconButton, Input, Modal, SegToggle, Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
   ToastStack, createToastManager, useToastManager, type ToastOptions,
 } from '@terjeballestad/bob';
 import { useState } from 'react';
@@ -65,6 +65,8 @@ export const ok = (
   <>
     <Stage />
     <Button variant="ghost" onClick={() => {}} type="submit">Save</Button>
+    <Button variant="secondary" icon={<svg viewBox="0 0 16 16" />}>Start</Button>
+    <IconButton aria-label="More actions" size="xs" onClick={() => {}}>⋯</IconButton>
     <Chip mono tone="green" title="role">admin</Chip>
     <Input value="x" onChange={(e) => e.target.value} />
     <Modal open title="Archive?" onClose={() => {}} footer={<Button>Archive</Button>}>Body</Modal>

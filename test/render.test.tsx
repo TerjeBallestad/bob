@@ -86,6 +86,37 @@ describe('Button look (DD-041)', () => {
   });
 });
 
+describe('Button icon and IconButton (DD-041)', () => {
+  const host = (el: JSX.Element) => {
+    const div = document.createElement('div');
+    div.innerHTML = renderHtml(el);
+    return div;
+  };
+
+  it('Button puts its icon in a 14px slot before the label, hidden from screen readers', () => {
+    const button = host(<Bob.Button icon={<svg viewBox="0 0 16 16" />}>Add task</Bob.Button>).querySelector('button')!;
+    const slot = button.firstElementChild!;
+    expect(slot.className).toBe('btn-icon');
+    expect(slot.getAttribute('aria-hidden')).toBe('true');
+    expect(slot.querySelector('svg')).not.toBeNull();
+    expect(button.textContent).toBe('Add task');
+    expect(host(<Bob.Button>Add task</Bob.Button>).querySelector('.btn-icon')).toBeNull();
+    expect(declarations('.btn-icon')).toMatch(/width:14px;height:14px/);
+    expect(declarations('.btn:not(.btn-text):has(>.btn-icon:first-child)')).toBe('padding-left:8px');
+  });
+
+  it('IconButton is a square ghost button, 28px by default and 24px at xs, named by its aria-label', () => {
+    const sm = host(<Bob.IconButton aria-label="More actions"><svg viewBox="0 0 16 16" /></Bob.IconButton>).querySelector('button')!;
+    expect(sm.className).toBe('btn btn-ghost icon-btn icon-btn-sm');
+    expect(sm.getAttribute('aria-label')).toBe('More actions');
+    expect(sm.getAttribute('type')).toBe('button');
+    const xs = host(<Bob.IconButton aria-label="Close" size="xs" className="ml-auto">×</Bob.IconButton>).querySelector('button')!;
+    expect(xs.className).toBe('btn btn-ghost icon-btn icon-btn-xs ml-auto');
+    expect(declarations('.icon-btn-sm')).toBe('width:var(--control-sm);height:var(--control-sm)');
+    expect(declarations('.icon-btn-xs')).toBe('width:var(--control-xs);height:var(--control-xs)');
+  });
+});
+
 describe('className on Modal, SectionLabel and StatusDot', () => {
   const host = (el: JSX.Element) => {
     const div = document.createElement('div');

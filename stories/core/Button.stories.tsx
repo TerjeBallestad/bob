@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '../../src';
+import { PlayGlyph, PlusGlyph } from '../shared/glyphs';
 
 export default {
   title: 'Core/Button',
@@ -10,6 +11,7 @@ export default {
       options: ['primary', 'secondary', 'ghost', 'danger', 'danger-ghost', 'danger-tint', 'text'],
       description: 'How much the button stands out. One `primary` per view; `danger` only for an action that destroys data; `text` for an action that reads as text. `accent` is deprecated: it renders as `primary`, and 3.0 removes it.',
     },
+    icon: { control: false, description: 'A 14px icon before the label, 6px from it. Pass an `<svg>`.' },
     size: { control: 'inline-radio', options: ['md', 'sm', 'xs'], description: '`sm` for toolbars, rows and dense forms; `xs` for a button inside a dense row; `md` everywhere else. `text` ignores it.' },
     disabled: { control: 'boolean', description: 'The native attribute. The button leaves the tab order.' },
     children: { control: 'text', description: 'The label: a verb, or a verb and a noun.' },
@@ -52,6 +54,20 @@ export const Variants: StoryObj = {
         <Button variant="danger-tint" size="xs">danger-tint</Button>
         <Button size="xs" disabled>disabled</Button>
       </div>
+    </div>
+  ),
+};
+
+// A 14px icon before the label, 6px from it, with 8px padding on the icon side. The glyphs are
+// placeholders until the icon set pass (SB-028).
+export const WithIcon: StoryObj = {
+  name: 'With icon',
+  render: () => (
+    <div className="flex flex-wrap items-center gap-2.5">
+      <Button icon={<PlusGlyph />}>Add task</Button>
+      <Button variant="secondary" icon={<PlayGlyph />}>Start</Button>
+      <Button variant="ghost" size="sm" icon={<PlusGlyph />}>Add task</Button>
+      <Button variant="secondary" size="xs" icon={<PlayGlyph />}>Start</Button>
     </div>
   ),
 };

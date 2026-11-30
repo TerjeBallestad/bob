@@ -1,4 +1,4 @@
-/* Core components: Button, Chip, Avatar, Kbd, ProgressBar, SegToggle, StatusDot. */
+/* Core components: Button, IconButton, Card, Chip, Avatar, Kbd, ProgressBar, SegToggle, StatusDot. */
 
 /* Surfaces (DD-039). Each level has one hover fill. A control does not know which level it sits
    on, so each surface sets three variables and the controls read them:
@@ -58,6 +58,42 @@
     cursor: default;
     opacity: 0.5;
   }
+  /* With an icon before the label, the icon side's padding is 8px (Linear). */
+  &:not(.btn-text):has(> .btn-icon:first-child) {
+    padding-left: 8px;
+  }
+}
+
+/* Button's icon slot: 14px, 6px from the label (btn's gap) (DD-041). */
+@utility btn-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  & > svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/* IconButton: a square ghost Button for one 14px icon, 24px (xs) or 28px (sm) (DD-041). */
+@utility icon-btn {
+  padding: 0;
+  font-size: var(--fs-15);
+  line-height: 1;
+  & > svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+}
+@utility icon-btn-xs {
+  width: var(--control-xs);
+  height: var(--control-xs);
+}
+@utility icon-btn-sm {
+  width: var(--control-sm);
+  height: var(--control-sm);
 }
 
 /* xs: for a button inside a dense row. 24px high, WCAG 2.2's target size. */

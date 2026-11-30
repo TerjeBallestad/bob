@@ -11,6 +11,13 @@ export const samples: Record<string, () => JSX.Element> = {
       <Bob.Button variant="secondary" size="sm">Save</Bob.Button>
       <Bob.Button variant="text">stop</Bob.Button>
       <Bob.Button variant="danger-tint" size="xs">stop</Bob.Button>
+      <Bob.Button icon={<svg viewBox="0 0 16 16" />}>Add</Bob.Button>
+    </>
+  ),
+  IconButton: () => (
+    <>
+      <Bob.IconButton aria-label="More"><svg viewBox="0 0 16 16" /></Bob.IconButton>
+      <Bob.IconButton aria-label="Close" size="xs">×</Bob.IconButton>
     </>
   ),
   Chip: () => <Bob.Chip mono tone="green">admin</Bob.Chip>,

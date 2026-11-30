@@ -24,6 +24,8 @@ for (const [story, selector, want] of [
   ['forms-select--default', '.select-trigger', 32],
   ['forms-searchinput--default', '.search, .search-kbd', 28],
   ['core-segtoggle--default', '.seg', 28],
+  ['core-button--with-icon', '.btn-md', 32],
+  ['core-button--with-icon', '.btn-xs', 24],
 ] as const) {
   test(`${story}: ${selector} is ${want}px`, async ({ page }) => {
     await openStory(page, story);
@@ -45,3 +47,33 @@ for (const [story, selector] of [
     for (const b of boxes) expect(Math.min(b.width, b.height), selector).toBeGreaterThanOrEqual(24);
   });
 }
+
+// IconButton is square: 28px (sm) or 24px (xs), with a 14px icon (DD-041). A Button's icon is 14px
+// too, with 8px padding on its side and 6px to the label.
+for (const [selector, want] of [
+  ['#sm-rest .icon-btn', 28],
+  ['#xs-rest .icon-btn', 24],
+] as const) {
+  test(`core-states--icon-buttons: ${selector} is ${want}px square with a 14px icon`, async ({ page }) => {
+    await openStory(page, 'core-states--icon-buttons');
+    const box = await page.locator(selector).evaluate((e) => e.getBoundingClientRect());
+    expect([box.width, box.height]).toEqual([want, want]);
+    const icon = await page.locator(`${selector} svg`).evaluate((e) => e.getBoundingClientRect());
+    expect([icon.width, icon.height]).toEqual([14, 14]);
+  });
+}
+
+test('core-button--with-icon: the icon is 14px, 8px from the edge and 6px from the label', async ({ page }) => {
+  await openStory(page, 'core-button--with-icon');
+  const btn = page.locator('.btn-md').first();
+  const [b, i, label] = await btn.evaluate((e) => {
+    const icon = e.querySelector('.btn-icon')!.getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(e.lastChild!);
+    return [e.getBoundingClientRect(), icon, range.getBoundingClientRect()].map((r) => ({ left: r.left, right: r.right, width: r.width, height: r.height }));
+  });
+  expect([i.width, i.height]).toEqual([14, 14]);
+  // 1px border + 8px padding.
+  expect(i.left - b.left).toBe(9);
+  expect(Math.round(label.left - i.right)).toBe(6);
+});

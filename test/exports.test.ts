@@ -6,7 +6,7 @@ import * as built from '@terjeballestad/bob';
 // moved unchanged (DD-007), with Bob 1.0's changes (DD-036): Select is a set of parts on Base
 // UI's Select, and an app adds a toast with a call, so Toast is gone and the manager comes in.
 const EXPORTS = [
-  'Avatar', 'Button', 'Card', 'Chip', 'FormRow', 'Input', 'Kbd', 'ListRow', 'Modal', 'NavRow',
+  'Avatar', 'Button', 'Card', 'Chip', 'FormRow', 'IconButton', 'Input', 'Kbd', 'ListRow', 'Modal', 'NavRow',
   'ProgressBar', 'SearchInput', 'SectionLabel', 'SegToggle', 'Select', 'StatusDot',
   'Textarea', 'ToastStack', 'normalizeOption',
   'SelectContent', 'SelectGroup', 'SelectItem', 'SelectLabel', 'SelectSeparator', 'SelectTrigger', 'SelectValue',
