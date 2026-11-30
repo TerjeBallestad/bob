@@ -190,7 +190,7 @@ test.describe('Select', () => {
 
   // a11y.visual.ts runs axe inside #storybook-root. The open list is in a portal outside it, so
   // these run axe on the whole page, with the exclusions of a11y.visual.ts: Base UI's focus
-  // guards (visual/axe.ts) and the known contrast failures of --text-muted (TASK-035).
+  // guards and the known contrast failures (visual/axe.ts).
   for (const story of ['forms-select--open', 'forms-select--groups']) {
     test(`axe finds nothing on the open list (${story})`, async ({ page }) => {
       await openStory(page, story);
@@ -382,13 +382,15 @@ test.describe('ListRow and TicketCard with onClick', () => {
 
 test.describe('focus ring', () => {
   for (const story of ['core-button--default', 'core-segtoggle--default', 'forms-input--default', 'forms-searchinput--default', 'board-navrow--default']) {
-    test(`${story}: the first Tab stop shows the 2px accent ring`, async ({ page }) => {
+    test(`${story}: the first Tab stop shows the 1px accent ring, 2px outside (DD-039)`, async ({ page }) => {
       await openStory(page, story);
       await page.keyboard.press('Tab');
       const el = page.locator(':focus');
       await expect(el).toHaveCSS('outline-style', 'solid');
-      await expect(el).toHaveCSS('outline-width', '2px');
+      await expect(el).toHaveCSS('outline-width', '1px');
       await expect(el).toHaveCSS('outline-color', 'rgb(123, 131, 235)');
+      // SegToggle clips its segments, so it draws its ring inside.
+      if (story !== 'core-segtoggle--default') await expect(el).toHaveCSS('outline-offset', '2px');
     });
   }
 });
