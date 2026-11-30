@@ -1,12 +1,18 @@
 import React from 'react';
 import { Dialog } from '@base-ui/react/dialog';
 
+export type ModalSize = 'sm' | 'md' | 'lg';
+
+const SIZE_CLASS: Record<ModalSize, string> = { sm: 'modal-box-sm', md: 'modal-box-md', lg: 'modal-box-lg' };
+
 export interface ModalProps {
   title?: React.ReactNode;
   onClose?: () => void;
   children?: React.ReactNode;
   footer?: React.ReactNode;
   open?: boolean;
+  /** The box's width: `sm` 400px, `md` 560px (the default), `lg` 720px. On a narrow screen, 92% of it. */
+  size?: ModalSize;
   /** Goes on the dialog box (`modal-box`), after Bob's classes: `className="w-[720px]"`. */
   className?: string;
   style?: React.CSSProperties;
@@ -16,8 +22,9 @@ export interface ModalProps {
 // the dialog, keeps it there, closes on Escape and on a click outside the box, and gives focus
 // back to the element that had it. Bob keeps its props: the parent owns `open`, and every way
 // of closing calls `onClose`.
-export function Modal({ title, onClose, children, footer, open = true, className, style }: ModalProps) {
+export function Modal({ title, onClose, children, footer, open = true, size = 'md', className, style }: ModalProps) {
   const boxRef = React.useRef<HTMLDivElement>(null);
+  const cls = ['modal-box', SIZE_CLASS[size], className].filter(Boolean).join(' ');
   return (
     <Dialog.Root open={open} onOpenChange={(next) => !next && onClose?.()}>
       <Dialog.Portal>
@@ -25,7 +32,7 @@ export function Modal({ title, onClose, children, footer, open = true, className
             it is a click outside the box, so it closes the dialog. */}
         <Dialog.Viewport className="modal">
           {/* Focus goes to the box itself, so the first Tab reaches the × button. */}
-          <Dialog.Popup ref={boxRef} initialFocus={boxRef} className={className ? `modal-box ${className}` : 'modal-box'} style={style} aria-modal="true">
+          <Dialog.Popup ref={boxRef} initialFocus={boxRef} className={cls} style={style} aria-modal="true">
             <div className="modal-header">
               <Dialog.Title className="modal-title">{title}</Dialog.Title>
               <Dialog.Close className="modal-close" aria-label="Close">

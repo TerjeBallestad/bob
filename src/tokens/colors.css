@@ -22,6 +22,7 @@
   /* ivory: Notion's warm white, for a translucent line that reads on every surface. */
   --ivory-1: #fffff3;
   --ivory-1-a8: rgba(255, 255, 243, 0.08);
+  --black-a10: rgba(0, 0, 0, 0.1);
   --black-a12: rgba(0, 0, 0, 0.12);
   --black-a30: rgba(0, 0, 0, 0.3);
   --black-a40: rgba(0, 0, 0, 0.4);
@@ -105,7 +106,7 @@
   --bg-yellow-tint: var(--yellow-9-a10);
   --bg-claim-tint: var(--yellow-11-a10);
   --bg-gold-tint: var(--gold-9-a18);
-  --bg-scrim: var(--black-a55); /* modal backdrop */
+  --bg-scrim: var(--black-a40); /* modal backdrop: Linear's 40% (DD-041) */
 
   /* Borders: border-<key>. A card has no border: its edge is --shadow-card (DD-039). */
   --border-subtle: var(--ivory-1-a8); /* a hairline: translucent, so it reads on every level */

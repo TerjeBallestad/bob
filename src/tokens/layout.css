@@ -15,6 +15,10 @@
   --shadow-floating: 0 3px 8px var(--black-a12), 0 2px 5px var(--black-a12), 0 1px 1px var(--black-a12);
   /* The primary Button's edge: Linear's 0.5px shadow (DD-041). */
   --shadow-button: 0 0.5px 1px 1px var(--black-a30);
+  /* A modal's depth: Linear's five-layer modal shadow (DD-041). Linear's 12.5% layers round to
+     black-a12. */
+  --shadow-dialog: 0 4px 40px var(--black-a10), 0 3px 20px var(--black-a12), 0 3px 12px var(--black-a12),
+    0 2px 8px var(--black-a12), 0 1px 1px var(--black-a12);
   --shadow-panel: 0 28px 64px -22px var(--black-a75); /* a panel alone over a picture */
   --glow-green: 0 0 6px var(--green-9-a70);
   /* Structure */

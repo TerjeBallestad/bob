@@ -12,7 +12,7 @@ import { Lede, Facts, DoDont, Do, Dont, Keys } from '../docs/blocks';
   ['Import', "import { Modal } from '@terjeballestad/bob'"],
   ['Renders', 'In a portal at the end of <body>: a <div> backdrop with a box: <h2> title, × button, body, footer'],
   ['Built on', 'Base UI Dialog (@base-ui/react), from shadcn/ui\'s Base UI dialog'],
-  ['Classes', 'modal  modal-box  modal-header  modal-title  modal-close  modal-footer'],
+  ['Classes', 'modal  modal-box  modal-box-sm | modal-box-md | modal-box-lg  modal-header  modal-title  modal-close  modal-footer'],
 ]} />
 
 <Canvas of={Stories.Default} story={{ inline: false, height: '420px' }} />
@@ -59,15 +59,32 @@ const [open, setOpen] = useState(false);
   title="Archive SB-042?"
   onClose={() => setOpen(false)}
   footer={<>
-    <Button variant="ghost" onClick={() => setOpen(false)}>Cancel</Button>
-    <Button variant="danger" onClick={archive}>Archive</Button>
+    <Button variant="ghost" size="sm" onClick={() => setOpen(false)}>Cancel</Button>
+    <Button variant="danger" size="sm" onClick={archive}>Archive</Button>
   </>}
 >
   The ticket leaves the board. You can find it again under Archive.
 </Modal>
 ```
 
-The box is 560px wide (92% of a narrow screen) and scrolls past 80% of the screen height.
+Footer buttons are `sm` (28px), as Linear's.
+
+## Size
+
+`size` sets the box's width: `sm` 400px for a short form, `md` 560px (the default, the width of
+Bob 2.0), `lg` 720px for a wider one. On a narrow screen the box is 92% of it. It scrolls past 80%
+of the screen height. A width utility in `className` wins over `size`.
+
+```tsx
+<Modal size="sm" open={open} title="Rename SB-042" onClose={close} footer={…}>…</Modal>
+```
+
+## Look and motion
+
+The box is a floating surface with Linear's five-layer modal shadow (`--shadow-dialog`) over a 40%
+scrim (`--bg-scrim`) (DD-041). It fades in over 150ms from 98% scale, and closes at once. The fade
+uses CSS `@starting-style`, so it runs however an app mounts the Modal: kept mounted and opened
+with `open`, or mounted only when it opens. Under reduced motion it appears at once.
 
 Modal is built on Base UI's Dialog. It renders in a portal at the end of `<body>`, so a parent's
 `overflow` or `transform` does not clip it. A test that looks for the dialog must search the whole

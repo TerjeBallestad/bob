@@ -72,6 +72,7 @@ export const ok = (
     <Chip mono tone="green" title="role">admin</Chip>
     <Input value="x" onChange={(e) => e.target.value} />
     <Modal open title="Archive?" onClose={() => {}} footer={<Button>Archive</Button>}>Body</Modal>
+    <Modal open size="sm" title="Rename" onClose={() => {}} footer={<Button size="sm">Rename</Button>}>Body</Modal>
     <SegToggle options={['day', { value: 'week', label: 'Week' }]} value="day" onChange={(v: string) => v} />
     <ToastStack toastManager={toast} timeout={3000} limit={3}><SaveButton /></ToastStack>
   </>

@@ -186,7 +186,7 @@ describe('the Tailwind entry', () => {
   });
 
   it("makes each of Bob's shadows a shadow-* class that reads its token, and drops 1.x's floating shadows", async () => {
-    const names = ['card', 'floating', 'panel'];
+    const names = ['card', 'floating', 'panel', 'button', 'dialog'];
     const css = await buildApp(names.map((n) => `shadow-${n}`));
     const layout = readFileSync('src/tokens/layout.css', 'utf8');
     for (const n of names) {

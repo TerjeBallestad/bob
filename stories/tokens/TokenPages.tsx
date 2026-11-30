@@ -176,7 +176,7 @@ export function HueScales() {
       <div style={{ display: 'flex', gap: 24, marginTop: 22, fontSize: 'var(--fs-12)', color: 'var(--text-secondary)' }}>
         {[
           ['white', 'text on a solid fill (Button primary, danger)'],
-          ['black-a12 · a30 · a40 · a50 · a55 · a75', 'shadows and the scrim'],
+          ['black-a10 · a12 · a30 · a40 · a50 · a55 · a75', 'shadows and the scrim'],
         ].map(([n, use]) => (
           <div key={n}>
             <span style={{ ...mono, color: 'var(--text-primary)' }}>{n}</span> <span style={{ color: 'var(--text-muted)' }}>{use}</span>
@@ -402,6 +402,7 @@ export function ShapeAndSpace() {
         {[
           ['--shadow-card', 'var(--bg-card)', 'none'],
           ['--shadow-floating', 'var(--bg-floating)', '1px solid var(--border-strong)'],
+          ['--shadow-dialog', 'var(--bg-floating)', '1px solid var(--border-strong)'],
           ['--shadow-panel', 'var(--bg-floating)', '1px solid var(--border-strong)'],
         ].map(([s, bg, border]) => (
           <div key={s} style={{ flex: 1 }}>

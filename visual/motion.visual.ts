@@ -55,6 +55,34 @@ test.describe('hover and transitions (DD-039)', () => {
     await expect(popup).toHaveCSS('animation-name', 'none');
   });
 
+  // Makron mounts its modal only when it opens, so Base UI renders it open on its first frame and
+  // sets no data-starting-style. @starting-style fades it in anyway (DD-041). The Default story
+  // mounts the Modal open. The script samples the box on the frame after it appears.
+  test('a modal mounted open fades in too, from @starting-style', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.addInitScript(() => {
+      const w = window as unknown as { bobModal: { opacity: number; transform: string }[] };
+      w.bobModal = [];
+      new MutationObserver((_, obs) => {
+        const box = document.querySelector('.modal-box');
+        if (!box) return;
+        obs.disconnect();
+        const sample = () => {
+          const cs = getComputedStyle(box);
+          w.bobModal.push({ opacity: Number(cs.opacity), transform: cs.transform });
+          if (w.bobModal.length < 3) requestAnimationFrame(sample);
+        };
+        requestAnimationFrame(sample);
+      }).observe(document, { childList: true, subtree: true });
+    });
+    await openStory(page, 'feedback-modal--default');
+    await page.waitForFunction(() => (window as unknown as { bobModal: unknown[] }).bobModal.length === 3);
+    const samples = await page.evaluate(() => (window as unknown as { bobModal: { opacity: number; transform: string }[] }).bobModal);
+    expect(samples[0].opacity, JSON.stringify(samples)).toBeLessThan(1);
+    expect(samples[0].transform, JSON.stringify(samples)).not.toBe('none');
+    await expect(page.locator('.modal-box')).toHaveCSS('opacity', '1');
+  });
+
   test('a modal fades in over 150ms from 98% scale', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await openStory(page, 'feedback-states--modal-focus');

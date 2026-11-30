@@ -11,26 +11,34 @@
   justify-content: center;
   padding-top: 10vh;
 }
+/* The box: md 560px unless a size class sets --modal-width (DD-041). It floats with Linear's
+   five-layer modal shadow. */
 @utility modal-box {
-  width: min(560px, 92vw);
+  width: min(var(--modal-width, 560px), 92vw);
   background: var(--bg-modal);
   --surface-hover: var(--bg-floating-hover);
   --surface-raised: var(--bg-floating-hover);
   --surface-raised-hover: var(--bg-fill-hover);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-floating);
+  box-shadow: var(--shadow-dialog);
   padding: 24px;
   max-height: 80vh;
   overflow-y: auto;
   font-family: var(--sans);
-  /* DD-039: a modal fades in over 150ms from 98% scale. Base UI sets data-starting-style on the
-     first frame. It closes at once. */
+  /* DD-039: a modal fades in over 150ms from 98% scale. It closes at once. Base UI sets
+     data-starting-style on the first frame when `open` turns true, but not when an app mounts
+     the Modal already open. @starting-style covers that case, so the box fades however an app
+     mounts it (DD-041). */
   @variant motion-safe {
     transition:
       opacity var(--dur) var(--ease),
       transform var(--dur) var(--ease);
     &[data-starting-style] {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+    @starting-style {
       opacity: 0;
       transform: scale(0.98);
     }
@@ -40,6 +48,17 @@
   &:focus-visible {
     outline: none;
   }
+}
+/* Modal sizes (DD-041): sm 400px, md 560px, lg 720px, each at most 92% of a narrow screen. A
+   size class sets only the variable, so an app's width utility on the box still wins. */
+@utility modal-box-sm {
+  --modal-width: 400px;
+}
+@utility modal-box-md {
+  --modal-width: 560px;
+}
+@utility modal-box-lg {
+  --modal-width: 720px;
 }
 @utility modal-header {
   display: flex;

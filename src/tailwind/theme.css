@@ -197,9 +197,9 @@
 }
 
 /* Radii, shadows and fonts. Bob's tokens already have Tailwind's names (--radius-btn,
-   --shadow-modal, --font-sans), so `--radius-btn: var(--radius-btn)` would refer to itself if
+   --shadow-card, --font-sans), so `--radius-btn: var(--radius-btn)` would refer to itself if
    Tailwind wrote it out. `reference` tells Tailwind not to write these variables: it only learns
-   the keys, and `rounded-btn`, `shadow-modal` or `font-mono` read Bob's own tokens. The fonts
+   the keys, and `rounded-btn`, `shadow-card` or `font-mono` read Bob's own tokens. The fonts
    point at --sans and --mono, the source tokens.
 
    Shadows draw edges (DD-039): shadow-card on a card, shadow-floating on a floating surface.
@@ -223,6 +223,7 @@
   --shadow-card: var(--shadow-card);
   --shadow-floating: var(--shadow-floating);
   --shadow-button: var(--shadow-button);
+  --shadow-dialog: var(--shadow-dialog);
   --shadow-panel: var(--shadow-panel);
 }
 

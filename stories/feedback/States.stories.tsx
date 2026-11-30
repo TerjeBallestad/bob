@@ -27,8 +27,8 @@ export const ModalFocus: StoryObj = {
         onClose={noop}
         footer={
           <>
-            <Button variant="ghost">Cancel</Button>
-            <Button variant="danger">Archive</Button>
+            <Button variant="ghost" size="sm">Cancel</Button>
+            <Button variant="danger" size="sm">Archive</Button>
           </>
         }
       >
@@ -36,6 +36,39 @@ export const ModalFocus: StoryObj = {
       </Modal>
     </div>
   ),
+};
+
+// The three widths (DD-041): sm 400px, md 560px (the default; Modal focus above), lg 720px.
+function SizedModal({ size }: { size: 'sm' | 'lg' }) {
+  return (
+    <div className="h-screen">
+      <Modal
+        size={size}
+        title={size === 'sm' ? 'Rename SB-042' : 'Move SB-042 to another board'}
+        onClose={noop}
+        footer={
+          <>
+            <Button variant="ghost" size="sm">Cancel</Button>
+            <Button size="sm">{size === 'sm' ? 'Rename' : 'Move'}</Button>
+          </>
+        }
+      >
+        {size === 'sm' ? 'A short form for one action fits the small modal.' : 'The large modal holds a wider form, such as a choice between boards with their projects.'}
+      </Modal>
+    </div>
+  );
+}
+
+export const ModalSmall: StoryObj = {
+  name: 'Modal sm',
+  parameters: { layout: 'fullscreen', docs: { source: { code: '<Modal size="sm" title="Rename SB-042" onClose={close} footer={…}>…</Modal>' } } },
+  render: () => <SizedModal size="sm" />,
+};
+
+export const ModalLarge: StoryObj = {
+  name: 'Modal lg',
+  parameters: { layout: 'fullscreen', docs: { source: { code: '<Modal size="lg" title="Move SB-042 to another board" onClose={close} footer={…}>…</Modal>' } } },
+  render: () => <SizedModal size="lg" />,
 };
 
 // A trigger that opens the modal, for the keyboard checks in visual/keyboard.visual.ts.
@@ -66,8 +99,8 @@ export const ModalKeyboard: StoryObj = {
           onClose={() => setOpen(false)}
           footer={
             <>
-              <Button variant="ghost" onClick={() => setOpen(false)}>Cancel</Button>
-              <Button variant="danger">Archive</Button>
+              <Button variant="ghost" size="sm" onClick={() => setOpen(false)}>Cancel</Button>
+              <Button variant="danger" size="sm">Archive</Button>
             </>
           }
         >

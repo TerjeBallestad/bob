@@ -12,7 +12,8 @@ export default {
     children: { control: 'text', description: 'The body: what happens, and what can be undone.' },
     footer: { control: false, description: 'The actions, right-aligned. Cancel first, the main action last.' },
     onClose: { description: 'Called by the × button, by Escape and by a click on the backdrop. Set `open` to false in it.' },
-    className: { control: 'text', description: 'Tailwind utilities on the box, after Bob\'s class, for example `w-[720px]`.' },
+    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'], description: 'The box\'s width: `sm` 400px, `md` 560px (the default), `lg` 720px. 92% of a narrow screen.' },
+    className: { control: 'text', description: 'Tailwind utilities on the box, after Bob\'s classes. A width utility wins over `size`.' },
     style: { control: false, description: 'Inline styles on the box.' },
   },
 } satisfies Meta<typeof Modal>;
@@ -28,7 +29,7 @@ export const Default: StoryObj<typeof Modal> = {
     open: true,
     title: 'Archive SB-042?',
     children: 'The ticket leaves the board. You can find it again under Archive.',
-    footer: <><Button variant="ghost">Cancel</Button><Button variant="danger">Archive</Button></>,
+    footer: <><Button variant="ghost" size="sm">Cancel</Button><Button variant="danger" size="sm">Archive</Button></>,
   },
 };
 
@@ -46,7 +47,7 @@ function ArchiveDialog({ onClose }: { onClose?: () => void }) {
         open={open}
         title="Archive SB-042?"
         onClose={close}
-        footer={<><Button variant="ghost" onClick={close}>Cancel</Button><Button variant="danger" onClick={close}>Archive</Button></>}
+        footer={<><Button variant="ghost" size="sm" onClick={close}>Cancel</Button><Button variant="danger" size="sm" onClick={close}>Archive</Button></>}
       >
         The ticket leaves the board. You can find it again under Archive.
       </Modal>
@@ -71,8 +72,8 @@ export const OpenAndClose: StoryObj<typeof ArchiveDialog> = {
   onClose={() => setOpen(false)}
   footer={
     <>
-      <Button variant="ghost" onClick={() => setOpen(false)}>Cancel</Button>
-      <Button variant="danger" onClick={archive}>Archive</Button>
+      <Button variant="ghost" size="sm" onClick={() => setOpen(false)}>Cancel</Button>
+      <Button variant="danger" size="sm" onClick={archive}>Archive</Button>
     </>
   }
 >

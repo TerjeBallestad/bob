@@ -65,8 +65,8 @@ AA, so Bob 2.0 lifts it to L* 60 (`#909193`, 4.6:1).
 **ivory**, one step: `--ivory-1` `#fffff3`, Notion's warm white, and `--ivory-1-a8` at 8%. It is the
 translucent hairline, which reads on every level. Notion draws it at 8.2%; Bob rounds to 8%.
 
-Also `--white` `#ffffff` and `--black-a12` / `-a30` / `-a40` / `-a50` / `-a55` / `-a75` (shadows and
-the scrim). In Tailwind, a step is a class with every colour utility: `bg-gray-3`, `text-indigo-9`,
+Also `--white` `#ffffff` and `--black-a10` / `-a12` / `-a30` / `-a40` / `-a50` / `-a55` / `-a75`
+(shadows and the scrim). In Tailwind, a step is a class with every colour utility: `bg-gray-3`, `text-indigo-9`,
 `border-red-9-a50`. Bob's theme clears Tailwind's default palette, so `gray-500` does not exist.
 
 ### Roles
@@ -109,7 +109,7 @@ The other background roles are a level, named for a use:
 | `--bg-accent-strong` | indigo-8 | Primary button (DD-041), with `--shadow-button` |
 | `--bg-danger` | red-9 | Danger button |
 | `--bg-green` | green-9 | Live dot, progress fill |
-| `--bg-scrim` | black-a55 | Modal backdrop (no `backdrop-filter`) |
+| `--bg-scrim` | black-a40 | Modal backdrop (no `backdrop-filter`): Linear's 40% (DD-041) |
 
 Selection tints the fill with the accent. It does not change the weight. The tint is 18%;
 `--indigo-9-a10` is the quieter option, and Terje decides by eye.
@@ -292,7 +292,8 @@ same name (`shadow-card`):
 | Token | Value | Use |
 | --- | --- | --- |
 | `--shadow-card` | `0 1px 3px` black-a50, `0 0 0 .5px` black-a40 | Card, any card |
-| `--shadow-floating` | `0 3px 8px`, `0 2px 5px`, `0 1px 1px`, each black-a12 | Modal, Toast, Select list, menus, the detail panel |
+| `--shadow-floating` | `0 3px 8px`, `0 2px 5px`, `0 1px 1px`, each black-a12 | Toast, Select list, menus, the detail panel |
+| `--shadow-dialog` | `0 4px 40px` black-a10, then `0 3px 20px`, `0 3px 12px`, `0 2px 8px`, `0 1px 1px`, each black-a12 | Modal: Linear's five-layer modal shadow (DD-041). Linear's 12.5% rounds to black-a12 |
 | `--shadow-button` | `0 .5px 1px 1px` black-a30 | Button primary: Linear's 0.5px shadow (DD-041) |
 | `--shadow-panel` | `0 28px 64px -22px` black-a75 | A panel alone over a picture (Makron's login card) |
 
@@ -344,8 +345,9 @@ the keyframe only when something uses it. Bob's components run them only under `
 | `--animate-slide-out` | `animate-slide-out` | `slide-out` 0.12s ease, forwards | The detail panel closing (not used by Bob) |
 | `--animate-modal-in` | `animate-modal-in` | `modal-in` 0.15s ease: from 98% scale | Quick open (not used by Bob) |
 
-Modal fades in over 150ms from 98% scale with a transition on Base UI's `data-starting-style`, so
-it needs no keyframe.
+Modal fades in over 150ms from 98% scale with a transition, so it needs no keyframe. The start
+values come from Base UI's `data-starting-style` and from CSS `@starting-style`, so the box fades
+also when an app mounts the Modal already open (DD-041).
 
 `live-pulse` was named `pulse` up to 0.3.0. It is not named `pulse` any more, so it does not
 replace Tailwind's own `animate-pulse` keyframe in an app. Storybook's Foundations / Animations / Live dot

@@ -77,3 +77,16 @@ test('core-button--with-icon: the icon is 14px, 8px from the edge and 6px from t
   expect(i.left - b.left).toBe(9);
   expect(Math.round(label.left - i.right)).toBe(6);
 });
+
+// Modal sizes (DD-041): sm 400px, md 560px (the default), lg 720px.
+for (const [story, want] of [
+  ['feedback-states--modal-small', 400],
+  ['feedback-states--modal-focus', 560],
+  ['feedback-states--modal-large', 720],
+] as const) {
+  test(`${story}: the modal box is ${want}px wide`, async ({ page }) => {
+    await openStory(page, story);
+    const box = await page.locator('.modal-box').evaluate((e) => e.getBoundingClientRect());
+    expect(box.width).toBe(want);
+  });
+}

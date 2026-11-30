@@ -188,8 +188,25 @@ describe('className on Modal, SectionLabel and StatusDot', () => {
 
   it("Modal puts it on the box, after Bob's class", () => {
     const box = host(<Bob.Modal open title="Title" className="w-[720px]">Body</Bob.Modal>).querySelector('[role="dialog"]')!;
-    expect(box.className).toBe('modal-box w-[720px]');
-    expect(host(<Bob.Modal open title="Title">Body</Bob.Modal>).querySelector('[role="dialog"]')!.className).toBe('modal-box');
+    expect(box.className).toBe('modal-box modal-box-md w-[720px]');
+    expect(host(<Bob.Modal open title="Title">Body</Bob.Modal>).querySelector('[role="dialog"]')!.className).toBe('modal-box modal-box-md');
+  });
+
+  it('Modal takes a size: sm 400px, md 560px (the default, as 2.0), lg 720px (DD-041)', () => {
+    const box = (size: 'sm' | 'md' | 'lg') => host(<Bob.Modal open size={size} title="Title">Body</Bob.Modal>).querySelector('[role="dialog"]')!.className;
+    expect(box('sm')).toBe('modal-box modal-box-sm');
+    expect(box('lg')).toBe('modal-box modal-box-lg');
+    expect(declarations('.modal-box')).toContain('width:min(var(--modal-width,560px),92vw)');
+    expect(declarations('.modal-box-sm')).toBe('--modal-width:400px');
+    expect(declarations('.modal-box-md')).toBe('--modal-width:560px');
+    expect(declarations('.modal-box-lg')).toBe('--modal-width:720px');
+  });
+
+  it("Modal has Linear's five-layer shadow, a 40% scrim, and fades in with @starting-style however it mounts (DD-041)", () => {
+    expect(declarations('.modal-box')).toContain('box-shadow:var(--shadow-dialog)');
+    expect(css).toContain('--shadow-dialog:0 4px 40px var(--black-a10), 0 3px 20px var(--black-a12), 0 3px 12px var(--black-a12), 0 2px 8px var(--black-a12), 0 1px 1px var(--black-a12)');
+    expect(css).toMatch(/--bg-scrim:var\(--black-a40\)/);
+    expect(css).toContain('@media (prefers-reduced-motion:no-preference){.modal-box{transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}.modal-box[data-starting-style]{opacity:0;transform:scale(.98)}@starting-style{.modal-box{opacity:0;transform:scale(.98)}}}'.replace('@media (', '@media('));
   });
 
   it("SectionLabel puts it on the label, after Bob's class", () => {

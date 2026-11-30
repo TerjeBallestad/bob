@@ -41,7 +41,7 @@ export {
 export { Textarea, type TextareaProps } from './components/forms/Textarea';
 
 // feedback
-export { Modal, type ModalProps } from './components/feedback/Modal';
+export { Modal, type ModalProps, type ModalSize } from './components/feedback/Modal';
 export {
   ToastStack,
   createToastManager,
