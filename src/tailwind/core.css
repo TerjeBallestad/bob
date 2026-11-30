@@ -1,4 +1,4 @@
-/* Core components: Button, IconButton, Card, Chip, Avatar, Kbd, ProgressBar, SegToggle, StatusDot. */
+/* Core components: Icon, Button, IconButton, Card, Chip, Avatar, Kbd, ProgressBar, SegToggle, StatusDot. */
 
 /* Surfaces (DD-039). Each level has one hover fill. A control does not know which level it sits
    on, so each surface sets four variables and the controls read them:
@@ -38,6 +38,15 @@
   --surface-raised: var(--bg-floating-hover);
   --surface-raised-hover: var(--bg-fill-hover);
   --surface-selected-text: var(--text-primary);
+}
+
+/* Icon: an app's icon (lucide-react) at 14 or 16px, stroke 2, in currentColor (DD-042). The
+   size and line are attributes from Icon; the class keeps it from shrinking in a flex row and
+   sets it on the text's centre line. */
+@utility icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
 }
 
 /* Button. Hover changes the fill, at once; leaving fades it out in --dur (DD-039). Heights

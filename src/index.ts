@@ -10,6 +10,7 @@ export { Avatar, type AvatarProps, type AvatarTone } from './components/core/Ava
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './components/core/Button';
 export { Card, type CardProps } from './components/core/Card';
 export { Chip, type ChipProps, type ChipTone } from './components/core/Chip';
+export { Icon, type IconComponent, type IconProps, type IconSize, type IconSourceProps } from './components/core/Icon';
 export { IconButton, type IconButtonProps, type IconButtonSize } from './components/core/IconButton';
 export { Kbd, type KbdProps } from './components/core/Kbd';
 export { ProgressBar, type ProgressBarProps } from './components/core/ProgressBar';

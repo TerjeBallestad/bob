@@ -14,6 +14,7 @@ export const samples: Record<string, () => JSX.Element> = {
       <Bob.Button icon={<svg viewBox="0 0 16 16" />}>Add</Bob.Button>
     </>
   ),
+  Icon: () => <Bob.Icon icon={SampleIcon} size="md" />,
   IconButton: () => (
     <>
       <Bob.IconButton aria-label="More"><svg viewBox="0 0 16 16" /></Bob.IconButton>
@@ -44,6 +45,11 @@ export const samples: Record<string, () => JSX.Element> = {
   SectionLabel: () => <Bob.SectionLabel>Planned</Bob.SectionLabel>,
   Card: () => <Bob.Card onClick={() => {}}>A card</Bob.Card>,
 };
+
+// An app's icon component, as lucide-react's: it spreads Bob's props onto the <svg>.
+function SampleIcon({ size, strokeWidth, ...rest }: Bob.IconSourceProps) {
+  return <svg viewBox="0 0 24 24" width={size} height={size} strokeWidth={strokeWidth} {...rest}><path d="M4 12h16" /></svg>;
+}
 
 // Select's parts work only together. Open, the list renders in a portal (in the browser only),
 // so every part's class is in the page.
