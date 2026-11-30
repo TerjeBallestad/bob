@@ -86,14 +86,17 @@ WCAG 2.2 (2.5.8), so no Button is smaller.
 <Canvas of={Stories.WithIcon} />
 
 `icon` puts a 14px icon before the label, 6px from it, and the icon side takes 8px of padding, as
-Linear's buttons (DD-041). Bob hides the icon from screen readers, so the label names the button.
+Linear's buttons (DD-041). Pass the app's icon component, such as a lucide-react icon: Bob draws
+it through [Icon](?path=/docs/core-icon--docs) at 14px, stroke 2, in the label's colour (DD-042).
+An `<svg>` element still works, as in 2.1. Bob hides the icon from screen readers, so the label
+names the button.
 For a button with only an icon, use [IconButton](?path=/docs/core-iconbutton--docs).
 
 ```tsx
-<Button variant="secondary" icon={<PlayIcon />}>Start</Button>
-```
+import { Play } from 'lucide-react';
 
-<Gap>Bob has no icon set yet. The glyphs here are placeholders until the icon set pass (SB-028) picks a set. An app passes its own `<svg>`.</Gap>
+<Button variant="secondary" icon={Play}>Start</Button>
+```
 
 ## States
 

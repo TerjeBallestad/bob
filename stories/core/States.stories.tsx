@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button, Card, IconButton, SegToggle } from '../../src';
-import { MoreGlyph } from '../shared/glyphs';
+import { Ellipsis } from 'lucide-react';
 import { StateGrid, cells } from '../shared/StateGrid';
 
 // Each control in each state, in one screenshot. Hover and keyboard focus are forced with
@@ -34,16 +34,14 @@ export const IconButtons: StoryObj = {
   name: 'IconButton',
   parameters: {
     pseudo: { hover: cells(ICON_SIZES, 'hover'), focusVisible: cells(ICON_SIZES, 'focus') },
-    docs: { source: { code: '<IconButton aria-label="More actions"><MoreIcon /></IconButton>\n<IconButton aria-label="More actions" size="xs"><MoreIcon /></IconButton>' } },
+    docs: { source: { code: '<IconButton aria-label="More actions" icon={Ellipsis} />\n<IconButton aria-label="More actions" icon={Ellipsis} size="xs" />' } },
   },
   render: () => (
     <StateGrid
       states={['rest', 'hover', 'focus', 'disabled']}
       rows={ICON_SIZES}
       cell={(size, s) => (
-        <IconButton aria-label="More actions" size={size as (typeof ICON_SIZES)[number]} disabled={s === 'disabled'}>
-          <MoreGlyph />
-        </IconButton>
+        <IconButton aria-label="More actions" icon={Ellipsis} size={size as (typeof ICON_SIZES)[number]} disabled={s === 'disabled'} />
       )}
     />
   ),

@@ -24,9 +24,9 @@ hover fill, as Linear's and Notion's icon buttons (DD-041). It is `type="button"
 `type`.
 
 ```tsx
-<IconButton aria-label="More actions" onClick={openMenu}>
-  <MoreIcon />
-</IconButton>
+import { Ellipsis } from 'lucide-react';
+
+<IconButton aria-label="More actions" icon={Ellipsis} onClick={openMenu} />
 ```
 
 ## When to use
@@ -59,7 +59,9 @@ hover fill, as Linear's and Notion's icon buttons (DD-041). It is `type="button"
 
 <Canvas of={Stories.Sizes} />
 
-<Gap>Bob has no icon set yet. The glyphs on this page are placeholders until the icon set pass (SB-028) picks a set. An app passes its own `<svg>`.</Gap>
+`icon` takes the app's icon component, such as a lucide-react icon, and Bob draws it through
+[Icon](?path=/docs/core-icon--docs) at 14px, stroke 2 (DD-042). An `<svg>` in `children` still
+works, as in 2.1.
 
 ## Accessibility
 

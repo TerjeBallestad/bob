@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '../../src';
-import { PlayGlyph, PlusGlyph } from '../shared/glyphs';
+import { Play, Plus } from 'lucide-react';
 
 export default {
   title: 'Core/Button',
@@ -58,16 +58,16 @@ export const Variants: StoryObj = {
   ),
 };
 
-// A 14px icon before the label, 6px from it, with 8px padding on the icon side. The glyphs are
-// placeholders until the icon set pass (SB-028).
+// A 14px icon before the label, 6px from it, with 8px padding on the icon side. The icons are
+// lucide-react's, as an app passes them (DD-042).
 export const WithIcon: StoryObj = {
   name: 'With icon',
   render: () => (
     <div className="flex flex-wrap items-center gap-2.5">
-      <Button icon={<PlusGlyph />}>Add task</Button>
-      <Button variant="secondary" icon={<PlayGlyph />}>Start</Button>
-      <Button variant="ghost" size="sm" icon={<PlusGlyph />}>Add task</Button>
-      <Button variant="secondary" size="xs" icon={<PlayGlyph />}>Start</Button>
+      <Button icon={Plus}>Add task</Button>
+      <Button variant="secondary" icon={Play}>Start</Button>
+      <Button variant="ghost" size="sm" icon={Plus}>Add task</Button>
+      <Button variant="secondary" size="xs" icon={Play}>Start</Button>
     </div>
   ),
 };

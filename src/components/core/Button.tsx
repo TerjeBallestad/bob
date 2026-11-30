@@ -1,4 +1,5 @@
 import React from 'react';
+import { renderIcon, type IconInput } from './Icon';
 
 /** `accent` is deprecated since 2.1: it renders as `primary` (DD-041), and 3.0 removes it. */
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'accent' | 'danger' | 'danger-ghost' | 'danger-tint' | 'text';
@@ -24,9 +25,10 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   variant?: ButtonVariant;
   /** Height, font size and padding: `xs` 24px (for a button inside a dense row), `sm` 28px, `md` 32px. `text` has none, so it ignores `size`. */
   size?: ButtonSize;
-  /** A 14px icon before the label, 6px from it (DD-041). Pass an `<svg>`: Bob sizes it to 14px and
-   *  hides it from screen readers, so the label names the button. */
-  icon?: React.ReactNode;
+  /** A 14px icon before the label, 6px from it (DD-041, DD-042). Pass the app's icon component
+   *  (`icon={Plus}` from lucide-react), which Bob draws through Icon, or an `<svg>`, which Bob
+   *  sizes to 14px. Bob hides it from screen readers, so the label names the button. */
+  icon?: IconInput;
 }
 
 export function Button({ variant = 'primary', size = 'md', icon, className, children, type, ...rest }: ButtonProps) {
@@ -38,7 +40,7 @@ export function Button({ variant = 'primary', size = 'md', icon, className, chil
     <button className={cls} type={type ?? 'button'} {...rest}>
       {icon && (
         <span className="btn-icon" aria-hidden="true">
-          {icon}
+          {renderIcon(icon, 'sm')}
         </span>
       )}
       {children}

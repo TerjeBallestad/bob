@@ -1,4 +1,5 @@
 import React from 'react';
+import { renderIcon, type IconComponent } from './Icon';
 
 export type IconButtonSize = 'xs' | 'sm';
 
@@ -9,18 +10,21 @@ export interface IconButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLBut
   'aria-label': string;
   /** A square: `xs` 24px (inside a dense row), `sm` 28px (toolbars, headers). */
   size?: IconButtonSize;
-  /** The icon: an `<svg>`, sized to 14px. */
-  children: React.ReactNode;
+  /** The app's icon component (`icon={X}` from lucide-react), drawn by Icon at 14px (DD-042).
+   *  Pass `icon` or `children`. */
+  icon?: IconComponent;
+  /** The icon as a node: an `<svg>`, sized to 14px, as in 2.1. */
+  children?: React.ReactNode;
 }
 
 // A square ghost button that holds one 14px icon (DD-041), as Linear's and Notion's icon buttons.
 // It is a Button underneath: btn and btn-ghost give it the hover fill, the focus ring and the
 // disabled look. Like Button, it never submits a form unless the app says type="submit".
-export function IconButton({ size = 'sm', className, children, type, ...rest }: IconButtonProps) {
+export function IconButton({ size = 'sm', icon, className, children, type, ...rest }: IconButtonProps) {
   const cls = ['btn btn-ghost icon-btn', SIZE_CLASS[size], className].filter(Boolean).join(' ');
   return (
     <button className={cls} type={type ?? 'button'} {...rest}>
-      {children}
+      {icon ? renderIcon(icon, 'sm') : children}
     </button>
   );
 }

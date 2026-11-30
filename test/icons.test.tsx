@@ -54,3 +54,31 @@ describe('Icon (DD-042)', () => {
     expect(readFileSync('dist/index.js', 'utf8')).not.toContain('lucide');
   });
 });
+
+describe('Button and IconButton take an icon component (DD-042)', () => {
+  it('Button draws icon={Plus} through Icon at 14px in its slot, 6px from the label', () => {
+    const button = host(<Bob.Button icon={Plus}>Add task</Bob.Button>).querySelector('button')!;
+    const slot = button.firstElementChild!;
+    expect(slot.className).toBe('btn-icon');
+    expect(slot.getAttribute('aria-hidden')).toBe('true');
+    const svg = slot.querySelector('svg')!;
+    expect(svg.getAttribute('width')).toBe('14');
+    expect(svg.getAttribute('stroke-width')).toBe('2');
+    expect(button.textContent).toBe('Add task');
+    expect(declarations('.btn')).toContain('gap:6px');
+  });
+
+  it('Button still takes an <svg> node, as in 2.1', () => {
+    const slot = host(<Bob.Button icon={<svg viewBox="0 0 16 16" id="own" />}>Add</Bob.Button>).querySelector('.btn-icon')!;
+    expect(slot.querySelector('svg')!.id).toBe('own');
+  });
+
+  it('IconButton draws icon={X} at 14px, named by its aria-label; children still work', () => {
+    const button = host(<Bob.IconButton aria-label="Close" icon={Plus} />).querySelector('button')!;
+    expect(button.getAttribute('aria-label')).toBe('Close');
+    const svg = button.querySelector('svg')!;
+    expect(svg.getAttribute('width')).toBe('14');
+    expect(svg.getAttribute('aria-hidden')).toBe('true');
+    expect(host(<Bob.IconButton aria-label="More">⋯</Bob.IconButton>).querySelector('button')!.textContent).toBe('⋯');
+  });
+});
