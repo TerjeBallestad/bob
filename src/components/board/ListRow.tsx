@@ -3,7 +3,8 @@ import { clickable } from './clickable';
 
 export interface ListRowProps {
   id?: React.ReactNode;
-  /** The id's colour. Ids are grey (DD-039): the default is `var(--text-muted)`. */
+  /** @deprecated Ids are grey (DD-039): the default is `var(--text-muted)`. A colour still
+   * applies, against the rule. */
   idColor?: string;
   title?: React.ReactNode;
   meta?: React.ReactNode;

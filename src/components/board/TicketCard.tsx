@@ -12,14 +12,19 @@ export interface TicketCardProps {
   blocked?: React.ReactNode;
   progress?: { done: number; total: number };
   live?: boolean;
-  /** Kept for 1.x callers. Since 2.0 (DD-039) a card shows no colour for it: colour names a kind
-   * or a state only, as a small mark, and the kind marks wait for SB-027. */
+  /** @deprecated Since 2.0 it changes nothing. A card has no border, and colour names a kind or a
+   * state only, as a small mark; the kind marks wait for SB-027 (DD-039). */
   emphasis?: 'sdd' | 'plan';
   /** A type label in the head, for records that have no ticket kind, for example MAP or PLAN. */
-  label?: { text: string; color?: string };
+  label?: {
+    text: string;
+    /** @deprecated The label is grey meta text (DD-039). A colour still applies, against the rule. */
+    color?: string;
+  };
   /** Small grey text in the foot, for example "3 comments" or "4 linked". */
   note?: React.ReactNode;
-  /** The id's colour. Ids are grey (DD-039): the default is `var(--text-muted)`. */
+  /** @deprecated Ids are grey (DD-039): the default is `var(--text-muted)`. A colour still
+   * applies, against the rule. */
   idColor?: string;
   onClick?: () => void;
   style?: React.CSSProperties;

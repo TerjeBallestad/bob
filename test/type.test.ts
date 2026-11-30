@@ -63,6 +63,20 @@ describe('type (DD-039)', () => {
     expect(values('text-transform', 'textTransform').filter((v) => /uppercase/.test(v))).toEqual([]);
   });
 
+  it('writes no bold, uppercase, tracking or arbitrary size class in @apply or className', () => {
+    const BAD = /(?<![\w-])(font-bold|font-black|uppercase|tracking-[\w-]+|text-\[[^\]]*\])(?![\w-])/g;
+    const scanned = [...SOURCES, ...files('stories').filter((f) => /\.tsx?$/.test(f))].map((f) => [f, readFileSync(join(root, f), 'utf8')] as const);
+    const found: string[] = [];
+    for (const [f, text] of scanned) {
+      const lists = f.endsWith('.css')
+        ? [...text.matchAll(/@apply\s+([^;]+);/g)].map((m) => m[1])
+        : [...text.matchAll(/className=(?:"([^"]*)"|\{`([^`]*)`\}|\{'([^']*)'\})/g)].map((m) => m[1] ?? m[2] ?? m[3]);
+      for (const list of lists) for (const m of list.matchAll(BAD)) found.push(`${f}: ${m[1]}`);
+    }
+    expect(scanned.length).toBeGreaterThan(30);
+    expect(found).toEqual([]);
+  });
+
   it("puts every text style in the theme on the ramp, at a weight that is not 700", () => {
     const theme = strip(readFileSync(join(root, 'src/tailwind/theme.css'), 'utf8'));
     const styles = [...theme.matchAll(/^\s*--text-([a-z]+):\s*([^;]+);/gm)].filter(([, n]) => n !== '*');
