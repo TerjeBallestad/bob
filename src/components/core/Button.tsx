@@ -31,13 +31,17 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   icon?: IconInput;
 }
 
-export function Button({ variant = 'primary', size = 'md', icon, className, children, type, ...rest }: ButtonProps) {
+// It takes a ref to its <button> (2.3), so it can be a Tooltip's trigger.
+export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
+  { variant = 'primary', size = 'md', icon, className, children, type, ...rest },
+  ref,
+) {
   const text = variant === 'text';
   const cls = ['btn', !text && SIZE_CLASS[size], VARIANT_CLASS[variant], className].filter(Boolean).join(' ');
   // A Button never submits a form unless the app says type="submit" (1.2). The native default,
   // submit, made every Cancel in a form send it.
   return (
-    <button className={cls} type={type ?? 'button'} {...rest}>
+    <button ref={ref} className={cls} type={type ?? 'button'} {...rest}>
       {icon && (
         <span className="btn-icon" aria-hidden="true">
           {renderIcon(icon, 'sm')}
@@ -46,4 +50,4 @@ export function Button({ variant = 'primary', size = 'md', icon, className, chil
       {children}
     </button>
   );
-}
+});

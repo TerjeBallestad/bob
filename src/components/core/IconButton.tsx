@@ -19,12 +19,16 @@ export interface IconButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLBut
 
 // A square ghost button that holds one 14px icon (DD-041), as Linear's and Notion's icon buttons.
 // It is a Button underneath: btn and btn-ghost give it the hover fill, the focus ring and the
-// disabled look. Like Button, it never submits a form unless the app says type="submit".
-export function IconButton({ size = 'sm', icon, className, children, type, ...rest }: IconButtonProps) {
+// disabled look. Like Button, it never submits a form unless the app says type="submit". It takes
+// a ref to its <button> (2.3), so it can be a Tooltip's trigger.
+export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
+  { size = 'sm', icon, className, children, type, ...rest },
+  ref,
+) {
   const cls = ['btn btn-ghost icon-btn', SIZE_CLASS[size], className].filter(Boolean).join(' ');
   return (
-    <button className={cls} type={type ?? 'button'} {...rest}>
+    <button ref={ref} className={cls} type={type ?? 'button'} {...rest}>
       {icon ? renderIcon(icon, 'sm') : children}
     </button>
   );
-}
+});

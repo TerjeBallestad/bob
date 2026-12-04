@@ -12,7 +12,7 @@ export { Card, type CardProps } from './components/core/Card';
 export { Chip, type ChipProps, type ChipTone } from './components/core/Chip';
 export { Icon, type IconComponent, type IconProps, type IconSize, type IconSourceProps } from './components/core/Icon';
 export { IconButton, type IconButtonProps, type IconButtonSize } from './components/core/IconButton';
-export { Kbd, type KbdProps } from './components/core/Kbd';
+export { Kbd, type KbdProps, type KbdSize } from './components/core/Kbd';
 export { ProgressBar, type ProgressBarProps } from './components/core/ProgressBar';
 export { SegToggle, type SegToggleProps } from './components/core/SegToggle';
 export { StatusDot, type StatusDotProps, type StatusDotState, type StatusShape } from './components/core/StatusDot';

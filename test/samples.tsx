@@ -22,7 +22,12 @@ export const samples: Record<string, () => JSX.Element> = {
     </>
   ),
   Chip: () => <Bob.Chip mono tone="green">admin</Bob.Chip>,
-  Kbd: () => <Bob.Kbd>⌘K</Bob.Kbd>,
+  Kbd: () => (
+    <>
+      <Bob.Kbd>⌘K</Bob.Kbd>
+      <Bob.Kbd size="md">K</Bob.Kbd>
+    </>
+  ),
   ProgressBar: () => <Bob.ProgressBar value={3} max={7} />,
   SegToggle: () => <Bob.SegToggle options={['day', 'week']} value="day" />,
   StatusDot: () => (

@@ -336,6 +336,20 @@
   border-radius: var(--radius-kbd);
   color: var(--text-secondary);
 }
+/* Kbd md: one key in a Tooltip or a menu row, as Sunsama's key chips (SB-037): 12px at 500, 18px
+   high, 4px each side. A single key is square. */
+@utility kbd-md {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 var(--space-4);
+  font-size: var(--fs-12);
+  font-weight: var(--fw-medium);
+  line-height: 1;
+}
 
 /* ProgressBar. Width, height and the fill's colour come from props, inline. */
 @utility progress {

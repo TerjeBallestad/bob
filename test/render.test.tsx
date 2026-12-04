@@ -2,6 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import * as Bob from '@terjeballestad/bob';
+import React, { act } from 'react';
+import { createRoot } from 'react-dom/client';
 import { renderHtml, samples } from './samples';
 const css = readFileSync('dist/bob.css', 'utf8');
 
@@ -66,6 +68,35 @@ describe('Button', () => {
     expect(save.getAttribute('type')).toBe('button');
     expect(button(<Bob.Button>Save</Bob.Button>).getAttribute('type')).toBe('button');
     expect(button(<Bob.Button type="submit">Save</Bob.Button>).getAttribute('type')).toBe('submit');
+  });
+});
+
+describe('refs (2.3)', () => {
+  // A Tooltip's trigger needs a ref to its element, so Button and IconButton pass theirs on.
+  it('Button and IconButton give their ref to the <button>', () => {
+    const button = React.createRef<HTMLButtonElement>();
+    const icon = React.createRef<HTMLButtonElement>();
+    const host = document.body.appendChild(document.createElement('div'));
+    const root = createRoot(host);
+    act(() =>
+      root.render(
+        <>
+          <Bob.Button ref={button}>Save</Bob.Button>
+          <Bob.IconButton ref={icon} aria-label="More">⋯</Bob.IconButton>
+        </>,
+      ),
+    );
+    expect(button.current?.tagName).toBe('BUTTON');
+    expect(button.current?.textContent).toBe('Save');
+    expect(icon.current?.getAttribute('aria-label')).toBe('More');
+    act(() => root.unmount());
+    host.remove();
+  });
+
+  it('Kbd md is 12px at 500, 18px high', () => {
+    const kbd = new DOMParser().parseFromString(renderHtml(<Bob.Kbd size="md">K</Bob.Kbd>), 'text/html').querySelector('kbd')!;
+    expect(kbd.className).toBe('kbd kbd-md');
+    expect(declarations('.kbd-md')).toMatch(/height:18px.*font-size:var\(--fs-12\).*font-weight:var\(--fw-medium\)/);
   });
 });
 
