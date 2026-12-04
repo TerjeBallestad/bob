@@ -16,6 +16,7 @@ export { Kbd, type KbdProps, type KbdSize } from './components/core/Kbd';
 export { ProgressBar, type ProgressBarProps } from './components/core/ProgressBar';
 export { SegToggle, type SegToggleProps } from './components/core/SegToggle';
 export { StatusDot, type StatusDotProps, type StatusDotState, type StatusShape } from './components/core/StatusDot';
+export { Tooltip, type TooltipDelay, type TooltipPlacement, type TooltipProps } from './components/core/Tooltip';
 
 // forms
 export { FormRow, type FormRowProps } from './components/forms/FormRow';

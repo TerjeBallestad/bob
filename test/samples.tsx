@@ -54,6 +54,12 @@ export const samples: Record<string, () => JSX.Element> = {
   NavRow: () => <Bob.NavRow label="Inbox" count={3} active icon={SampleIcon} />,
   SectionLabel: () => <Bob.SectionLabel>Planned</Bob.SectionLabel>,
   Card: () => <Bob.Card onClick={() => {}}>A card</Bob.Card>,
+  // Open, the tooltip renders in a portal (in the browser only), so its classes are in the page.
+  Tooltip: () => (
+    <Bob.Tooltip label="Search" keys={['⌘', 'K']} open>
+      <Bob.IconButton aria-label="Search"><svg viewBox="0 0 16 16" /></Bob.IconButton>
+    </Bob.Tooltip>
+  ),
 };
 
 // An app's icon component, as lucide-react's: it spreads Bob's props onto the <svg>.

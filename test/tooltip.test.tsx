@@ -1,0 +1,191 @@
+// @vitest-environment happy-dom
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act } from 'react';
+import { readFileSync } from 'node:fs';
+import { createRoot } from 'react-dom/client';
+import * as Bob from '@terjeballestad/bob';
+
+// Tooltip's behaviour from the built package (SB-038): the delays, the instant hide, Escape,
+// keyboard focus, the aria-describedby link, the key chips and the flip. A real browser checks
+// the keyboard and axe too (visual/keyboard.visual.ts).
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+// Each test unmounts what it rendered, even when it fails, so no tooltip is left in <body>.
+const mounted: (() => void)[] = [];
+function render(element: JSX.Element) {
+  const host = document.body.appendChild(document.createElement('div'));
+  const root = createRoot(host);
+  act(() => root.render(element));
+  const trigger = host.querySelector('button')!;
+  const unmount = () => (act(() => root.unmount()), host.remove());
+  mounted.push(unmount);
+  return { host, trigger };
+}
+
+const search = (props: Partial<Bob.TooltipProps> = {}) => (
+  <Bob.Tooltip label="Search" keys={['⌘', 'K']} {...props}>
+    <Bob.IconButton aria-label="Search">
+      <svg viewBox="0 0 16 16" />
+    </Bob.IconButton>
+  </Bob.Tooltip>
+);
+
+// The tooltip while it shows. A closing one is marked data-closed at once, and bob.css hides it in
+// that frame; Base UI unmounts it a frame or two later.
+const tooltip = () => document.querySelector<HTMLElement>('[role="tooltip"]:not([data-closed])');
+
+// A mouse comes to rest on the control: Base UI counts the delay from the last move.
+function hover(el: HTMLElement) {
+  act(() => {
+    el.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }));
+    el.dispatchEvent(new MouseEvent('mouseenter'));
+    el.dispatchEvent(new MouseEvent('mousemove', { bubbles: true }));
+  });
+}
+const wait = (ms: number) => act(() => void vi.advanceTimersByTime(ms));
+
+describe('Tooltip', () => {
+  beforeEach(() => void vi.useFakeTimers());
+  afterEach(() => {
+    for (const unmount of mounted.splice(0)) unmount();
+    vi.useRealTimers();
+  });
+
+  for (const [delay, ms] of [['toolbar', 370], ['rail', 1000], [600, 600]] as const) {
+    it(`delay ${JSON.stringify(delay)} shows it after ${ms}ms of hover, not before`, () => {
+      const { trigger } = render(search({ delay }));
+      hover(trigger);
+      wait(ms - 1);
+      expect(tooltip()).toBeNull();
+      wait(1);
+      expect(tooltip()?.textContent).toBe('Search·⌘K');
+      });
+  }
+
+  it('the default delay is the toolbar one, 370ms', () => {
+    const { trigger } = render(search());
+    hover(trigger);
+    wait(369);
+    expect(tooltip()).toBeNull();
+    wait(1);
+    expect(tooltip()).not.toBeNull();
+  });
+
+  it('hides at once when the pointer leaves, with no close delay', () => {
+    const { trigger } = render(search());
+    hover(trigger);
+    wait(370);
+    expect(tooltip()).not.toBeNull();
+    act(() => void trigger.dispatchEvent(new MouseEvent('mouseleave')));
+    expect(tooltip()).toBeNull();
+  });
+
+  it('bob.css hides a closing tooltip in the frame it closes, with no transition', () => {
+    const css = readFileSync('dist/bob.css', 'utf8');
+    expect(css).toContain('.tooltip[data-closed]{visibility:hidden}');
+    const rule = css.match(/\.tooltip\{([^}]*)\}/)![1];
+    expect(rule).not.toMatch(/transition|animation/);
+  });
+
+  it('a touch does not show it', () => {
+    const { trigger } = render(search());
+    act(() => {
+      trigger.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'touch' }));
+      trigger.dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'touch', bubbles: true }));
+      trigger.dispatchEvent(new MouseEvent('mouseenter'));
+      trigger.dispatchEvent(new MouseEvent('mousemove', { bubbles: true }));
+    });
+    wait(2000);
+    expect(tooltip()).toBeNull();
+  });
+
+  it('Escape hides it', () => {
+    const { trigger } = render(search());
+    hover(trigger);
+    wait(370);
+    expect(tooltip()).not.toBeNull();
+    act(() => void document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
+    expect(tooltip()).toBeNull();
+  });
+
+  it('keyboard focus shows it at once and keeps focus on the control; blur hides it', () => {
+    const { trigger } = render(search({ delay: 'rail' }));
+    act(() => {
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+      trigger.focus();
+    });
+    wait(0);
+    expect(tooltip()).not.toBeNull();
+    expect(document.activeElement).toBe(trigger);
+    act(() => trigger.blur());
+    wait(0);
+    expect(tooltip()).toBeNull();
+  });
+
+  it('links the control to the tooltip with aria-describedby while it shows, and keeps its own', () => {
+    const { trigger } = render(
+      <Bob.Tooltip label="Archive">
+        <Bob.Button aria-describedby="hint">Archive</Bob.Button>
+      </Bob.Tooltip>,
+    );
+    expect(trigger.getAttribute('aria-describedby')).toBe('hint');
+    hover(trigger);
+    wait(370);
+    const tip = tooltip()!;
+    expect(tip.id).toBeTruthy();
+    expect(trigger.getAttribute('aria-describedby')).toBe(`hint ${tip.id}`);
+    act(() => void trigger.dispatchEvent(new MouseEvent('mouseleave')));
+    expect(trigger.getAttribute('aria-describedby')).toBe('hint');
+  });
+
+  it('a forced-open tooltip is described too', () => {
+    const { trigger } = render(search({ open: true }));
+    expect(trigger.getAttribute('aria-describedby')).toBe(tooltip()!.id);
+  });
+
+  it('renders the label, a hidden " · ", and each key as its own md Kbd chip', () => {
+    render(search({ open: true, keys: ['⇧', '⌘', 'F'] }));
+    const tip = tooltip()!;
+    expect(tip.className).toContain('tooltip');
+    const chips = [...tip.querySelectorAll('kbd')];
+    expect(chips.map((k) => k.textContent)).toEqual(['⇧', '⌘', 'F']);
+    for (const k of chips) expect(k.className).toBe('kbd kbd-md');
+    expect(tip.querySelector('[aria-hidden="true"]')!.textContent).toBe('·');
+  });
+
+  it('with no keys it shows the label alone, as a description: no dot, no chips', () => {
+    render(search({ open: true, keys: undefined, label: 'Paste a link to a task, email or website' }));
+    const tip = tooltip()!;
+    expect(tip.textContent).toBe('Paste a link to a task, email or website');
+    expect(tip.querySelectorAll('kbd, [aria-hidden]')).toHaveLength(0);
+  });
+
+  it('sits 10px from the control on the side asked for, and flips to the other side with no room there', async () => {
+    // happy-dom has no layout: the window is 1024x768, the control a 28px square at (300, top),
+    // and the tooltip has no size.
+    vi.spyOn(document.documentElement, 'clientWidth', 'get').mockReturnValue(1024);
+    vi.spyOn(document.documentElement, 'clientHeight', 'get').mockReturnValue(768);
+    const place = async (placement: Bob.TooltipPlacement, top: number) => {
+      const rect = vi
+        .spyOn(HTMLButtonElement.prototype, 'getBoundingClientRect')
+        .mockReturnValue({ x: 300, y: top, top, left: 300, right: 328, bottom: top + 28, width: 28, height: 28, toJSON() {} } as DOMRect);
+      render(search({ open: true, placement }));
+      // Base UI places it after a promise.
+      await act(async () => {
+        vi.advanceTimersByTime(50);
+        await Promise.resolve();
+      });
+      rect.mockRestore();
+      const tip = tooltip()!;
+      const got = `${tip.getAttribute('data-side')} ${(tip.parentElement as HTMLElement).style.transform}`;
+      for (const unmount of mounted.splice(0)) unmount();
+      return got;
+    };
+    expect(await place('top', 300)).toBe('top translate(314px, 290px)');
+    expect(await place('top', 0)).toBe('bottom translate(314px, 38px)');
+    expect(await place('bottom', 300)).toBe('bottom translate(314px, 338px)');
+    expect(await place('bottom', 740)).toBe('top translate(314px, 730px)');
+    expect(await place('left', 300)).toBe('left translate(290px, 314px)');
+    vi.restoreAllMocks();
+  });
+});

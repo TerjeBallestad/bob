@@ -1,4 +1,4 @@
-/* Core components: Icon, Button, IconButton, Card, Chip, Avatar, Kbd, ProgressBar, SegToggle, StatusDot. */
+/* Core components: Icon, Button, IconButton, Card, Chip, Avatar, Kbd, ProgressBar, SegToggle, StatusDot, Tooltip. */
 
 /* Surfaces (DD-039). Each level has one hover fill. A control does not know which level it sits
    on, so each surface sets four variables and the controls read them:
@@ -435,4 +435,38 @@
   @variant motion-safe {
     animation: var(--animate-live);
   }
+}
+
+/* Tooltip (SB-038): a label, then " · ", then each key as a Kbd md, 4px apart. It sits on the
+   floating level with a floating surface's 1px border and shadow (DD-039), radius 4, 28px high,
+   padding 4/8, in 12px at 500 in the meta grey. It shows and hides in one frame: no transition
+   and no animation (SB-037). A description with no keys wraps at 280px. */
+@utility tooltip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  box-sizing: border-box;
+  min-height: var(--control-sm);
+  max-width: 280px;
+  padding: var(--space-4) var(--space-8);
+  font-family: var(--sans);
+  font-size: var(--fs-12);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-note);
+  color: var(--text-muted);
+  background: var(--bg-floating);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-floating);
+  pointer-events: none;
+  /* Base UI keeps a closing tooltip mounted for a frame or two while it looks for an exit
+     animation. data-closed comes at once, so the tooltip goes in the same frame. */
+  &[data-closed] {
+    visibility: hidden;
+  }
+}
+@utility tooltip-keys {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: var(--space-4);
 }

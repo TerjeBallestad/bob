@@ -8,7 +8,7 @@ import * as built from '@terjeballestad/bob';
 const EXPORTS = [
   'Avatar', 'Button', 'Card', 'Chip', 'FormRow', 'Icon', 'IconButton', 'Input', 'Kbd', 'ListRow', 'Modal', 'NavRow',
   'ProgressBar', 'SearchInput', 'SectionLabel', 'SegToggle', 'Select', 'StatusDot',
-  'Textarea', 'ToastStack', 'normalizeOption',
+  'Textarea', 'ToastStack', 'Tooltip', 'normalizeOption',
   'SelectContent', 'SelectGroup', 'SelectItem', 'SelectLabel', 'SelectSeparator', 'SelectTrigger', 'SelectValue',
   'createToastManager', 'useToastManager',
 ].sort();
