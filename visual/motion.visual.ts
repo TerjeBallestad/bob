@@ -55,6 +55,18 @@ test.describe('hover and transitions (DD-039)', () => {
     await expect(popup).toHaveCSS('animation-name', 'none');
   });
 
+  // A tooltip shows and hides in one frame, with no fade (SB-037), whatever the motion setting.
+  for (const motion of ['reduce', 'no-preference'] as const) {
+    test(`a tooltip has no transition and no animation (${motion})`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: motion });
+      await openStory(page, 'core-tooltip--default');
+      const tip = page.locator('.tooltip');
+      await expect(tip).toHaveCSS('opacity', '1');
+      await expect(tip).toHaveCSS('transition-duration', '0s');
+      await expect(tip).toHaveCSS('animation-name', 'none');
+    });
+  }
+
   // Makron mounts its modal only when it opens, so Base UI renders it open on its first frame and
   // sets no data-starting-style. @starting-style fades it in anyway (DD-041). The Default story
   // mounts the Modal open. The script samples the box on the frame after it appears.

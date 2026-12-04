@@ -90,3 +90,27 @@ for (const [story, want] of [
     expect(box.width).toBe(want);
   });
 }
+
+// Tooltip (SB-038, SB-037): 28px high, padding 4/8, radius 4, 12px at 500, 10px from its control.
+// Each key is a Kbd md: 12px at 500, 18px high, padding 0/4, radius 4, 4px apart.
+test('core-tooltip--default: the tooltip and its key chips have Sunsama\'s sizes', async ({ page }) => {
+  await openStory(page, 'core-tooltip--default');
+  const m = await page.evaluate(() => {
+    const tip = document.querySelector('.tooltip')!;
+    const control = document.querySelector('.icon-btn')!;
+    const keys = [...tip.querySelectorAll('kbd')];
+    const cs = getComputedStyle(tip);
+    const ks = getComputedStyle(keys[0]);
+    const [a, b] = keys.map((k) => k.getBoundingClientRect());
+    return {
+      tip: [tip.getBoundingClientRect().height, cs.paddingTop, cs.paddingLeft, cs.borderRadius, cs.fontSize, cs.fontWeight],
+      gap: control.getBoundingClientRect().top - tip.getBoundingClientRect().bottom,
+      key: [a.height, ks.paddingLeft, ks.borderRadius, ks.fontSize, ks.fontWeight],
+      between: b.left - a.right,
+    };
+  });
+  expect(m.tip).toEqual([28, '4px', '8px', '4px', '12px', '500']);
+  expect(m.gap).toBe(10);
+  expect(m.key).toEqual([18, '4px', '4px', '12px', '500']);
+  expect(m.between).toBe(4);
+});

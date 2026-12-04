@@ -1,0 +1,120 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './Tooltip.stories';
+import { Lede, Facts, DoDont, Do, Dont, Keys } from '../docs/blocks';
+
+<Meta of={Stories} />
+
+# Tooltip
+
+<Lede>A small label over a control, with its shortcut, shown when the pointer rests on it or keyboard focus reaches it.</Lede>
+
+<Facts items={[
+  ['Import', "import { Tooltip } from '@terjeballestad/bob'"],
+  ['Renders', 'Your control, unchanged; on hover or focus, a role="tooltip" <div> in a portal at the end of <body>'],
+  ['Built on', 'Base UI Tooltip (@base-ui/react)'],
+  ['Classes', 'tooltip  tooltip-keys  kbd-md'],
+]} />
+
+<Canvas of={Stories.Default} />
+
+<Controls of={Stories.Default} />
+
+Tooltip wraps one control. It shows the action, then " · ", then each key of the shortcut as its
+own [Kbd](?path=/docs/core-kbd--docs) chip, as Sunsama's tooltips do (SB-037):
+
+```tsx
+import { Search } from 'lucide-react';
+
+<Tooltip label="Search" keys={['⌘', 'K']}>
+  <IconButton aria-label="Search" icon={Search} onClick={openSearch} />
+</Tooltip>
+```
+
+The child is one focusable element that takes a ref and passes its other props on: a Button, an
+IconButton or a native `<button>`. Tooltip adds its handlers and `aria-describedby` to it.
+
+## When to use
+
+- To teach a control's shortcut. Shortcuts show on hover, never as chips inside a button (SB-038).
+- To name an icon-only control for people who use a pointer.
+- For a control with no key, a short sentence that says what it does:
+
+<Canvas of={Stories.Description} />
+
+## When not to use
+
+- For something the user must read to go on. A tooltip is easy to miss, and a touch screen never
+  shows it. Put it on the page.
+- For anything to click. A tooltip holds text only, and the pointer cannot reach it.
+- On a disabled control. It takes no focus and no hover, so the tooltip never shows.
+
+<DoDont>
+<Do>
+
+- Name the action as the control's label does: **Search**, **Filter**, **New ticket**.
+- Write each key as printed on the keyboard, one per item: `['⇧', 'F']`.
+- Bind the shortcut in the app before you show it.
+
+</Do>
+<Dont>
+
+- Repeat a Button's visible label with no key. It adds nothing.
+- Write a sentence when a word will do. A tooltip with a key is one line.
+
+</Dont>
+</DoDont>
+
+## Delay
+
+The tooltip shows after the pointer rests on the control, and the wait depends on where the
+control sits (SB-037):
+
+- `toolbar`, the default: 370ms, for a top bar or a toolbar people aim at.
+- `rail`: 1000ms, for an icon rail people pass over on the way to something else.
+- A number of milliseconds, for anything else.
+
+Keyboard focus shows it at once. Leaving, a click, blur and Escape hide it at once.
+
+There is no warm start: moving from one control to the next hides the first tooltip and waits
+the full delay again, as Sunsama does. Base UI's `Tooltip.Provider` opens neighbours at once, so a
+later Bob version can add a warm start by wrapping it.
+
+<Canvas of={Stories.Toolbar} />
+
+## Placement
+
+`placement` is the side it prefers: `top` (the default), `bottom`, `left` or `right`. It sits 10px
+from the control. With no room on that side, it flips to the other one.
+
+<Canvas of={Stories.Placements} />
+
+<Canvas of={Stories.Flip} story={{ inline: false, height: '120px' }} />
+
+It renders in a portal at the end of `<body>`, so a parent's `overflow` does not clip it. A test
+that looks for it must search the whole page.
+
+## Look and motion
+
+It is a floating surface (DD-039): `--bg-floating` with a 1px `--border-strong` border and
+`--shadow-floating`, radius 4. It is 28px high, with padding 4/8, in 12px at 500 in the meta grey.
+Each key is a Kbd `md`: 12px at 500, 18px high, 4px apart.
+
+It has no fade. It shows at full opacity in one frame and hides in one frame, under any motion
+setting. `open` holds it open, for a story or a test.
+
+<Canvas of={Stories.OnButton} />
+
+## Accessibility
+
+<Keys rows={[
+  ['Tab', 'Moves focus to the control and shows its tooltip at once.'],
+  ['Escape', 'Hides the tooltip. Focus stays on the control.'],
+]} />
+
+- The tooltip is `role="tooltip"`. While it shows, the control's `aria-describedby` names it,
+  after any description the control has. A screen reader reads it after the control's name.
+- It shows on keyboard focus (`:focus-visible`) and not on a mouse click.
+- It never takes focus, and the pointer passes through it.
+- A tap on a touch screen does not show it. Do not put anything only in a tooltip.
+- An icon-only control still needs its own name (`aria-label`): the tooltip is a description, not
+  a name.

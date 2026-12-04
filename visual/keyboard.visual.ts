@@ -495,3 +495,90 @@ test.describe('roles and states', () => {
     await expect(page.getByLabel('Name')).toHaveValue('Weekly review');
   });
 });
+
+test.describe('Tooltip', () => {
+  // Base UI's Tooltip (SB-038). The Toolbar story holds Search and Filter (toolbar, 370ms) and
+  // Calendar (rail, 1000ms). The tooltip renders in a portal at the end of <body>.
+  const tip = (page: Page) => page.getByRole('tooltip');
+  const button = (page: Page, name: string) => page.getByRole('button', { name });
+
+  test.beforeEach(async ({ page }) => {
+    await openStory(page, 'core-tooltip--toolbar');
+  });
+
+  test('Tab shows it at once and describes the control; focus stays on the control', async ({ page }) => {
+    await page.keyboard.press('Tab');
+    await expect(button(page, 'Search')).toBeFocused();
+    await expect(tip(page)).toBeVisible({ timeout: 100 });
+    await expect(tip(page)).toHaveText('Search·⌘K');
+    const id = await tip(page).getAttribute('id');
+    await expect(button(page, 'Search')).toHaveAttribute('aria-describedby', id!);
+    // The dot is hidden, so a screen reader reads "Search ⌘ K".
+    await expect(button(page, 'Search')).toHaveAccessibleDescription('Search ⌘ K');
+  });
+
+  test('Tab to the next control moves it there; Shift+Tab out of the toolbar hides it', async ({ page }) => {
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    await expect(button(page, 'Filter')).toBeFocused();
+    await expect(tip(page)).toHaveText('Filter·⇧F', { timeout: 100 });
+    await expect(button(page, 'Search')).not.toHaveAttribute('aria-describedby');
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Shift+Tab');
+    await expect(tip(page)).toBeHidden({ timeout: 100 });
+  });
+
+  test('Escape hides it and keeps focus on the control', async ({ page }) => {
+    await page.keyboard.press('Tab');
+    await expect(tip(page)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(tip(page)).toBeHidden({ timeout: 100 });
+    await expect(button(page, 'Search')).toBeFocused();
+  });
+
+  test('hover shows it after the toolbar delay, and leaving hides it at once', async ({ page }) => {
+    await button(page, 'Search').hover();
+    await page.waitForTimeout(250);
+    await expect(tip(page)).toBeHidden({ timeout: 0 });
+    await expect(tip(page)).toBeVisible({ timeout: 1000 });
+    await page.mouse.move(5, 5);
+    await expect(tip(page)).toBeHidden({ timeout: 50 });
+  });
+
+  test('a rail control waits about a second', async ({ page }) => {
+    await button(page, 'Calendar').hover();
+    await page.waitForTimeout(700);
+    await expect(tip(page)).toBeHidden({ timeout: 0 });
+    await expect(tip(page)).toHaveText('Calendar·⇧C', { timeout: 1500 });
+  });
+
+  test('a click hides it and does not bring it back', async ({ page }) => {
+    await button(page, 'Search').hover();
+    await expect(tip(page)).toBeVisible({ timeout: 1000 });
+    await page.mouse.down();
+    await page.mouse.up();
+    await expect(tip(page)).toBeHidden({ timeout: 100 });
+    await page.waitForTimeout(800);
+    await expect(tip(page)).toBeHidden({ timeout: 0 });
+  });
+
+  test.describe('on a touch screen', () => {
+    test.use({ hasTouch: true });
+    test('a tap does not show it', async ({ page }) => {
+      await button(page, 'Search').tap();
+      await page.waitForTimeout(800);
+      await expect(tip(page)).toBeHidden({ timeout: 0 });
+    });
+  });
+
+  // a11y.visual.ts runs axe inside #storybook-root. The tooltip is in a portal outside it, so
+  // these run axe on the whole page, open, as for the Select list.
+  for (const story of ['core-tooltip--default', 'core-tooltip--description', 'core-tooltip--placements', 'core-tooltip--on-button']) {
+    test(`axe finds nothing with the tooltip open (${story})`, async ({ page }) => {
+      await openStory(page, story);
+      await expect(tip(page).first()).toBeVisible();
+      const { violations } = await new AxeBuilder({ page }).withTags(TAGS).exclude(FOCUS_GUARDS).analyze();
+      expect(violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.html}`))).toEqual([]);
+    });
+  }
+});
