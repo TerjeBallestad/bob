@@ -1,5 +1,48 @@
 # Changelog
 
+## 2.3.0
+
+A minor version: a Tooltip (SB-038), measured on Sunsama's (SB-037). Shortcuts show on hover,
+never as chips inside a button. Every new prop is optional, and no prop or token is removed or
+renamed. Makron and pm-board see it when they bump.
+
+### Tooltip (new)
+
+- Wraps one control and shows a label, then " · ", then each key of `keys` as its own Kbd `md`
+  chip: `<Tooltip label="Search" keys={['⌘', 'K']}>`. With no `keys`, the label is a short
+  description, and it wraps at 280px.
+- `delay`: `toolbar` 370ms (the default), `rail` 1000ms, or milliseconds. Keyboard focus shows it
+  at once. Leaving, a click, blur and Escape hide it at once.
+- No fade: it shows and hides in one frame, under any motion setting.
+- No warm start: each control waits its full delay, as Sunsama does. A later version can add one
+  with Base UI's `Tooltip.Provider`.
+- `placement`: `top` (the default), `bottom`, `left` or `right`, 10px from the control. With no
+  room on that side it flips.
+- `open` and `onOpenChange` hold it open or closed, for a story or a test.
+- A floating surface (DD-039): `--bg-floating`, a 1px `--border-strong` border,
+  `--shadow-floating`, radius 4, 28px high, padding 4/8, 12px at 500 in `--text-muted`. No new
+  token.
+- `role="tooltip"` in a portal at the end of `<body>`. While it shows, the control's
+  `aria-describedby` names it, after the control's own. It never takes focus, and a tap on a
+  touch screen does not show it.
+- Built on Base UI's Tooltip, as Modal is on its Dialog. No new dependency. Classes `tooltip`,
+  `tooltip-keys`. Types `TooltipProps`, `TooltipDelay`, `TooltipPlacement`.
+
+### Kbd
+
+- New optional `size`: `sm`, the default, as in 2.2 (11px mono); `md`, one key in a Tooltip or a
+  menu row: 12px at 500 in the UI font, 18px high, padding 0/4, radius 4, square for one key.
+  Class `kbd-md`, used alone (not with `kbd`). Type `KbdSize`.
+
+### Button and IconButton
+
+- Both take a `ref`, which lands on their `<button>`. A Tooltip needs it to place itself.
+
+### Docs
+
+- A page for Tooltip, with stories for keys, a description, the four sides, a flip and a
+  toolbar to hover and tab through. A Sizes story on the Kbd page.
+
 ## 2.2.0
 
 A minor version: icons (DD-042). Bob takes Lucide through an Icon wrapper that each app passes
