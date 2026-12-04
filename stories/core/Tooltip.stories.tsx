@@ -109,3 +109,27 @@ export const Toolbar: StoryObj = {
     </div>
   ),
 };
+
+/** Any element that takes a ref and passes its props on can be the control: a native <button>,
+ *  a link. visual/keyboard.visual.ts hovers each, and the disabled Button. */
+export const Controls: StoryObj = {
+  render: () => (
+    <div className="flex items-center gap-2 rounded-xl surface-panel px-3 py-2">
+      <Tooltip label="Archive" keys={['E']}>
+        <button type="button" className="btn btn-sm btn-ghost">
+          Archive
+        </button>
+      </Tooltip>
+      <Tooltip label="Open the docs" keys={['?']}>
+        <a className="btn btn-sm btn-ghost" href="#docs">
+          Docs
+        </a>
+      </Tooltip>
+      <Tooltip label="Delete" keys={['⌫']}>
+        <Button variant="secondary" size="sm" disabled>
+          Delete
+        </Button>
+      </Tooltip>
+    </div>
+  ),
+};

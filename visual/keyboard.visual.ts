@@ -562,6 +562,38 @@ test.describe('Tooltip', () => {
     await expect(tip(page)).toBeHidden({ timeout: 0 });
   });
 
+  test('a mouse press focuses the control but does not show it: focus-visible only', async ({ page }) => {
+    // The button stays down on the control, so no leave and no click can hide a tooltip that the
+    // focus opened. The press also cancels the hover delay.
+    const box = (await button(page, 'Filter').boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await expect(button(page, 'Filter')).toBeFocused();
+    await page.waitForTimeout(600);
+    await expect(tip(page)).toBeHidden({ timeout: 0 });
+    await page.mouse.up();
+  });
+
+  test('a native <button> and a link show it on hover and on Tab', async ({ page }) => {
+    await openStory(page, 'core-tooltip--controls');
+    await button(page, 'Archive').hover();
+    await expect(tip(page)).toHaveText('Archive·E', { timeout: 1000 });
+    await page.mouse.move(5, 5);
+    await expect(tip(page)).toBeHidden({ timeout: 50 });
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('link', { name: 'Docs' })).toBeFocused();
+    await expect(tip(page)).toHaveText('Open the docs·?', { timeout: 100 });
+    await expect(page.getByRole('link', { name: 'Docs' })).toHaveAttribute('aria-describedby', (await tip(page).getAttribute('id'))!);
+  });
+
+  test('a disabled control takes no focus and shows nothing on hover', async ({ page }) => {
+    await openStory(page, 'core-tooltip--controls');
+    await button(page, 'Delete').hover({ force: true });
+    await page.waitForTimeout(800);
+    await expect(tip(page)).toBeHidden({ timeout: 0 });
+  });
+
   test.describe('on a touch screen', () => {
     test.use({ hasTouch: true });
     test('a tap does not show it', async ({ page }) => {

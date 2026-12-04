@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act } from 'react';
+import React, { act } from 'react';
 import { readFileSync } from 'node:fs';
 import { createRoot } from 'react-dom/client';
 import * as Bob from '@terjeballestad/bob';
@@ -158,6 +158,84 @@ describe('Tooltip', () => {
     const tip = tooltip()!;
     expect(tip.textContent).toBe('Paste a link to a task, email or website');
     expect(tip.querySelectorAll('kbd, [aria-hidden]')).toHaveLength(0);
+  });
+
+  it('renders in a portal at the end of <body>, so a parent\'s overflow cannot clip it', () => {
+    const { host } = render(search({ open: true }));
+    const tip = tooltip()!;
+    expect(host.contains(tip)).toBe(false);
+    expect(document.body.contains(tip)).toBe(true);
+  });
+
+  it('a plain <button> and an <a> work as the control, and keep their own ref', () => {
+    for (const make of [
+      (ref: React.RefObject<HTMLElement>) => <button ref={ref as React.RefObject<HTMLButtonElement>}>Archive</button>,
+      (ref: React.RefObject<HTMLElement>) => <a ref={ref as React.RefObject<HTMLAnchorElement>} href="#archive">Archive</a>,
+    ]) {
+      const ref = React.createRef<HTMLElement>();
+      const { host } = render(<Bob.Tooltip label="Archive" keys={['E']}>{make(ref)}</Bob.Tooltip>);
+      const control = host.firstElementChild as HTMLElement;
+      expect(ref.current).toBe(control);
+      hover(control);
+      wait(370);
+      expect(tooltip()?.textContent).toBe('Archive·E');
+      expect(control.getAttribute('aria-describedby')).toBe(tooltip()!.id);
+      act(() => void control.dispatchEvent(new MouseEvent('mouseleave')));
+      expect(tooltip()).toBeNull();
+      for (const unmount of mounted.splice(0)) unmount();
+    }
+  });
+
+  it('a pointer that leaves before the delay shows nothing, and the next hover waits the full delay again', () => {
+    const { trigger } = render(search());
+    hover(trigger);
+    wait(300);
+    act(() => void trigger.dispatchEvent(new MouseEvent('mouseleave')));
+    hover(trigger);
+    wait(300);
+    expect(tooltip()).toBeNull();
+    wait(70);
+    expect(tooltip()).not.toBeNull();
+  });
+
+  it('no warm start: from one control to the next, the next waits its full delay', async () => {
+    const host = document.body.appendChild(document.createElement('div'));
+    const root = createRoot(host);
+    act(() =>
+      root.render(
+        <>
+          <Bob.Tooltip label="Search"><button>Search</button></Bob.Tooltip>
+          <Bob.Tooltip label="Filter"><button>Filter</button></Bob.Tooltip>
+        </>,
+      ),
+    );
+    mounted.push(() => (act(() => root.unmount()), host.remove()));
+    const [a, b] = host.querySelectorAll('button');
+    hover(a);
+    wait(370);
+    expect(tooltip()?.textContent).toBe('Search');
+    act(() => void a.dispatchEvent(new MouseEvent('mouseleave')));
+    hover(b);
+    expect(tooltip()).toBeNull();
+    wait(369);
+    expect(tooltip()).toBeNull();
+    wait(1);
+    expect(tooltip()?.textContent).toBe('Filter');
+    // Base UI places the tooltip after a promise: let it settle inside act.
+    await act(async () => void (await Promise.resolve()));
+  });
+
+  it('unmounting the control while its tooltip shows removes the tooltip, with no error', () => {
+    const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const { trigger } = render(search());
+    hover(trigger);
+    wait(370);
+    expect(tooltip()).not.toBeNull();
+    for (const unmount of mounted.splice(0)) unmount();
+    wait(100);
+    expect(document.querySelector('[role="tooltip"]')).toBeNull();
+    expect(errors).not.toHaveBeenCalled();
+    errors.mockRestore();
   });
 
   it('sits 10px from the control on the side asked for, and flips to the other side with no room there', async () => {

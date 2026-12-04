@@ -31,7 +31,10 @@ import { Search } from 'lucide-react';
 ```
 
 The child is one focusable element that takes a ref and passes its other props on: a Button, an
-IconButton or a native `<button>`. Tooltip adds its handlers and `aria-describedby` to it.
+IconButton, a native `<button>` or a link. Tooltip adds its handlers and `aria-describedby` to it,
+and the child keeps its own ref.
+
+<Canvas of={Stories.Controls} />
 
 ## When to use
 

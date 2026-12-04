@@ -40,8 +40,9 @@ renamed. Makron and pm-board see it when they bump.
 
 ### Docs
 
-- A page for Tooltip, with stories for keys, a description, the four sides, a flip and a
-  toolbar to hover and tab through. A Sizes story on the Kbd page.
+- A page for Tooltip, with stories for keys, a description, the four sides, a flip, a
+  toolbar to hover and tab through, and a native button, a link and a disabled Button as the
+  control. A Sizes story on the Kbd page.
 
 ## 2.2.0
 
