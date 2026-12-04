@@ -338,8 +338,9 @@
 }
 /* Kbd md: one key in a Tooltip or a menu row, as Sunsama's key chips (SB-037): 12px at 500, 18px
    high, 4px each side. A single key is square. It is in the UI font, as Sunsama's chips and the
-   tooltip's label are: the mono letters read as a different voice beside the label. A class of its own, not a modifier on kbd: in
-   bob.css a rule with fewer declarations comes later, so kbd's size and padding would win. */
+   tooltip's label are: the mono letters read as a different voice beside the label. It is a
+   class of its own, not a modifier on kbd: in bob.css a rule with fewer declarations comes
+   later, so kbd's size and padding would win. */
 @utility kbd-md {
   display: inline-flex;
   align-items: center;

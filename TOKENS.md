@@ -209,7 +209,8 @@ text is under 18px, so the 3:1 large-text limit does not apply. The token test c
 | `--mono` / `--font-mono` | `'JetBrains Mono', ui-monospace, monospace`  |
 
 Mono is for identity and measurement: ids, counts, timestamps, durations, `kbd`. Everything else
-is sans. `kbd-md`, a key chip in a Tooltip, is sans: it sits beside a sans label (SB-037). Ids stay mono, so agents and humans see a reference they can copy.
+is sans. `kbd-md`, a key chip in a Tooltip, is sans: it sits beside a sans label (SB-037). Ids
+stay mono, so agents and humans see a reference they can copy.
 
 The size ramp has whole pixels only, and each token is named by its size (DD-039). Main UI text
 is 13px, meta 12px, and nothing is under 11px.
