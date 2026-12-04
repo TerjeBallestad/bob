@@ -85,7 +85,7 @@ no dividers between sidebar and content. Cards sit on the panel. Floating surfac
 | `--bg-app` | gray-1 | The frame: app background, sidebar, top bar |
 | `--bg-panel` | gray-2 | The content panel, inset in the frame |
 | `--bg-card` | gray-3 | Cards |
-| `--bg-floating` | gray-4 | Modal, toast, popup, menu |
+| `--bg-floating` | gray-4 | Modal, toast, popup, menu, tooltip |
 | `--bg-app-hover` | gray-2 | Hover on the frame: NavRow |
 | `--bg-panel-hover` | gray-3 | Hover on the panel: ListRow, ghost and secondary Button, SearchInput key hint |
 | `--bg-card-hover` | gray-4 | Hover on a card: a clickable Card |
@@ -209,7 +209,7 @@ text is under 18px, so the 3:1 large-text limit does not apply. The token test c
 | `--mono` / `--font-mono` | `'JetBrains Mono', ui-monospace, monospace`  |
 
 Mono is for identity and measurement: ids, counts, timestamps, durations, `kbd`. Everything else
-is sans. Ids stay mono, so agents and humans see a reference they can copy.
+is sans. `kbd-md`, a key chip in a Tooltip, is sans: it sits beside a sans label (SB-037). Ids stay mono, so agents and humans see a reference they can copy.
 
 The size ramp has whole pixels only, and each token is named by its size (DD-039). Main UI text
 is 13px, meta 12px, and nothing is under 11px.
@@ -217,7 +217,7 @@ is 13px, meta 12px, and nothing is under 11px.
 | Token | Value | Use |
 | --- | --- | --- |
 | `--fs-11` | 11px | Tags, Kbd, mono chips |
-| `--fs-12` | 12px | Meta, ids, counts, section labels |
+| `--fs-12` | 12px | Meta, ids, counts, section labels, Tooltip, Kbd md |
 | `--fs-13` | 13px | UI text: rows, nav, inputs, buttons |
 | `--fs-15` | 15px | Reading text, modal and panel titles |
 | `--fs-18` | 18px | A heading inside a document |

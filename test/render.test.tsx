@@ -95,7 +95,7 @@ describe('refs (2.3)', () => {
 
   it('Kbd md is 12px at 500, 18px high', () => {
     const kbd = new DOMParser().parseFromString(renderHtml(<Bob.Kbd size="md">K</Bob.Kbd>), 'text/html').querySelector('kbd')!;
-    expect(kbd.className).toBe('kbd kbd-md');
+    expect(kbd.className).toBe('kbd-md');
     expect(declarations('.kbd-md')).toMatch(/height:18px.*font-size:var\(--fs-12\).*font-weight:var\(--fw-medium\)/);
   });
 });

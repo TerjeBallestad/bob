@@ -337,7 +337,9 @@
   color: var(--text-secondary);
 }
 /* Kbd md: one key in a Tooltip or a menu row, as Sunsama's key chips (SB-037): 12px at 500, 18px
-   high, 4px each side. A single key is square. */
+   high, 4px each side. A single key is square. It is in the UI font, as Sunsama's chips and the
+   tooltip's label are: the mono letters read as a different voice beside the label. A class of its own, not a modifier on kbd: in
+   bob.css a rule with fewer declarations comes later, so kbd's size and padding would win. */
 @utility kbd-md {
   display: inline-flex;
   align-items: center;
@@ -346,9 +348,13 @@
   min-width: 18px;
   height: 18px;
   padding: 0 var(--space-4);
+  font-family: var(--sans);
   font-size: var(--fs-12);
   font-weight: var(--fw-medium);
   line-height: 1;
+  background: var(--bg-fill);
+  border-radius: var(--radius-kbd);
+  color: var(--text-secondary);
 }
 
 /* ProgressBar. Width, height and the fill's colour come from props, inline. */

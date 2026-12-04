@@ -149,7 +149,7 @@ describe('Tooltip', () => {
     expect(tip.className).toContain('tooltip');
     const chips = [...tip.querySelectorAll('kbd')];
     expect(chips.map((k) => k.textContent)).toEqual(['⇧', '⌘', 'F']);
-    for (const k of chips) expect(k.className).toBe('kbd kbd-md');
+    for (const k of chips) expect(k.className).toBe('kbd-md');
     expect(tip.querySelector('[aria-hidden="true"]')!.textContent).toBe('·');
   });
 

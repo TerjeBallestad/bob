@@ -11,7 +11,7 @@ import { Lede, Facts, DoDont, Do, Dont } from '../docs/blocks';
 <Facts items={[
   ['Import', "import { Kbd } from '@terjeballestad/bob'"],
   ['Renders', '<kbd>'],
-  ['Classes', 'kbd'],
+  ['Classes', 'kbd | kbd-md'],
 ]} />
 
 <Canvas of={Stories.Default} />
@@ -20,7 +20,7 @@ import { Lede, Facts, DoDont, Do, Dont } from '../docs/blocks';
 
 ## When to use
 
-- To teach a shortcut: in a tooltip, a menu, an empty state, a search button
+- To teach a shortcut: in a [Tooltip](?path=/docs/core-tooltip--docs), a menu, an empty state, a search button
   ([SearchInput](?path=/docs/forms-searchinput--docs) with `kbd`).
 
 ## When not to use
@@ -44,6 +44,14 @@ import { Lede, Facts, DoDont, Do, Dont } from '../docs/blocks';
 ## Examples
 
 <Canvas of={Stories.Keys} />
+
+## Sizes
+
+`sm`, the default, is 11px mono, for a key inline in text or a search button. `md` is 12px at
+500 in the UI font, 18px high, with 4px each side: one key per chip, 4px apart, as a
+[Tooltip](?path=/docs/core-tooltip--docs) shows a shortcut (SB-037).
+
+<Canvas of={Stories.Sizes} />
 
 ## Accessibility
 

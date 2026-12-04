@@ -2,7 +2,8 @@ import React from 'react';
 
 export type KbdSize = 'sm' | 'md';
 
-const SIZE_CLASS: Record<KbdSize, string> = { sm: 'kbd', md: 'kbd kbd-md' };
+// md is a class of its own (core.css says why).
+const SIZE_CLASS: Record<KbdSize, string> = { sm: 'kbd', md: 'kbd-md' };
 
 export interface KbdProps {
   children?: React.ReactNode;
