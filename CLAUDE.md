@@ -42,6 +42,19 @@ A new story needs a baseline. Keep a story small enough to fit the 800x600 scree
 - Consumers pin an exact version (Makron, pm-board and Time Turtle), so a release reaches them only when
   they bump it. Time Turtle is Terje's course project: change it only in a PR that he merges.
 
+## Findings and questions (DD-043)
+
+When you notice something outside your task (a bug, a flaky test, an idea, a loose end, a doubt
+about a decision), run `pm capture "<what you saw, where, and why it matters>"` and go on with your
+task. Do not file issues, and do not choose a type, title, priority or labels: triage does that at
+daily planning. Write one finding per capture, in plain words, with the file, route or screen, and
+the commit when you have them. Capture what you chose not to fix, too. Set PM_TASK and PM_PLAN to
+the task you work on, or pass --task, so the capture carries it. Use `pm ask <id> "<question>"`
+only when you cannot go on without Terje: a choice between options that changes what gets built,
+a rule that is not written down, or access you lack. Ask on the record you work on, say what you
+do meanwhile, then go on with other work or stop. `pm get <id>` shows the answer when it comes. Do
+not ask what the code, the board or a DD already answers.
+
 ## Release
 
 Bump `version` in package.json, add the CHANGELOG entry, commit, push, then push a tag
