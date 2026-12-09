@@ -28,6 +28,23 @@
   &:focus-visible:not(.list-row-selected) {
     background-color: var(--surface-hover, var(--bg-panel-hover));
   }
+  /* A row with check or actions (2.5): its button is list-row-main, and the row draws its focus
+     line. Keyboard focus on a control in the row gives the row the hover fill, as the pointer
+     does; the control draws its own ring. */
+  &:has(> .list-row-main:focus-visible) {
+    box-shadow: inset 0 0 0 var(--focus-ring-width) var(--outline-focus);
+  }
+  &:has(:focus-visible):not(.list-row-selected) {
+    background-color: var(--surface-hover, var(--bg-panel-hover));
+  }
+  /* Quiet meta brightens under the pointer and on keyboard focus, at once (SB-037): the meta grey
+     becomes the secondary grey, as Sunsama's time label goes from #7c7c7c to #a0a0a0. The id,
+     meta and age read --text-muted. A selected row keeps its own (list-row-selected). */
+  &:hover:not(.list-row-selected),
+  &:focus-visible:not(.list-row-selected),
+  &:has(:focus-visible):not(.list-row-selected) {
+    --text-muted: var(--text-secondary);
+  }
 }
 /* A done row shows the done shape in the accent before its id and fades to 50%, with no strike
    line (DD-041, DD-042). Keyboard focus brings it back to full opacity, as hover does, so the
@@ -35,7 +52,8 @@
 @utility list-row-done {
   opacity: 0.5;
   &:hover,
-  &:focus-visible {
+  &:focus-visible,
+  &:has(:focus-visible) {
     opacity: 1;
   }
 }
@@ -52,6 +70,57 @@
 @utility list-row-status {
   display: inline-flex;
   flex-shrink: 0;
+}
+/* A row with check or actions (2.5): the row's content in list-row-main, the row's button when
+   it has onClick. Its focus line is the row's (list-row above). */
+@utility list-row-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  align-self: stretch;
+  min-width: 0;
+  &:focus-visible {
+    outline: none;
+  }
+}
+/* The check slot at the start of the row: a 24px CheckButton whose 14px ring sits about where a
+   status shape sits (13px from the edge, 9px from the next part). The button reaches 4px into the
+   padding and the gap each side, a step of the space scale, so the target stays 24px (WCAG 2.2). */
+@utility list-row-check {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-inline: -4px;
+}
+/* The hover slot at the end of the row (SB-037): controls hidden at rest. They show under the
+   pointer, on keyboard focus in the row, and while one of them holds a menu open. Hidden is
+   opacity 0, not display or visibility, so they keep their space (nothing moves, as the hover is
+   instant) and Tab still reaches them: focus on one shows them all. No transition (DD-039). A
+   touch screen has no hover, so there they always show. */
+@utility list-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  opacity: 0;
+  .list-row:hover > &,
+  .list-row:has(:focus-visible) > &,
+  &:has([aria-expanded='true']) {
+    opacity: 1;
+  }
+  @media (hover: none) {
+    opacity: 1;
+  }
+}
+/* A quiet control or mark in a row, such as a priority flag: 50% at rest, full under the pointer
+   and on keyboard focus in the row, at once (SB-037). The app puts the class on it. */
+@utility list-row-quiet {
+  opacity: 0.5;
+  .list-row:hover &,
+  .list-row:focus-visible &,
+  .list-row:has(:focus-visible) & {
+    opacity: 1;
+  }
 }
 /* Ids are grey (DD-039). */
 @utility list-row-id {

@@ -9,6 +9,7 @@ export * from './types';
 export { Avatar, type AvatarProps, type AvatarTone } from './components/core/Avatar';
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './components/core/Button';
 export { Card, type CardProps } from './components/core/Card';
+export { CheckButton, type CheckButtonProps } from './components/core/CheckButton';
 export { Chip, type ChipProps, type ChipTone } from './components/core/Chip';
 export { Icon, type IconComponent, type IconProps, type IconSize, type IconSourceProps } from './components/core/Icon';
 export { IconButton, type IconButtonProps, type IconButtonSize } from './components/core/IconButton';

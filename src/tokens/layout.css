@@ -50,6 +50,8 @@
   --dur-fast: 0.12s; /* @kind other */
   --dur: 0.15s; /* @kind other */
   --dur-slow: 0.18s; /* @kind other */
+  /* The key hint on a main Button: its label brightens and its key fades in (SB-037, 2.5). */
+  --dur-hint: 0.2s; /* @kind other */
   /* Layers: what floats over what (2.4). A Modal covers the page, a Select's list and a toast sit
      over a Modal, and a tooltip sits over them all. An app's own layer (a detail panel) stays
      under 200. */

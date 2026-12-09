@@ -71,7 +71,7 @@ src/
                          @utility classes per group: core, forms, feedback, lists
   tokens/                colors, typography, layout, fonts, base (reset + focus ring)
   components/           clickable.ts: the keyboard props for a clickable div (Card, ListRow)
-    core/                Avatar Button Card Chip IconButton Kbd ProgressBar SegToggle StatusDot
+    core/                Avatar Button Card CheckButton Chip IconButton Kbd ProgressBar SegToggle StatusDot
     forms/               FormRow Input SearchInput Select (and its parts) Textarea
     feedback/            Modal Toast (ToastStack, createToastManager, useToastManager)
     lists/               ListRow NavRow SectionLabel

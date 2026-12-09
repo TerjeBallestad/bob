@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Chip, ListRow, StatusDot } from '../../src';
+import React from 'react';
+import { Copy, ExternalLink, Flag } from 'lucide-react';
+import { CheckButton, Chip, Icon, IconButton, ListRow, StatusDot } from '../../src';
 
 export default {
   title: 'Lists/ListRow',
@@ -10,6 +12,8 @@ export default {
     title: { control: 'text', description: 'The record title. It truncates with an ellipsis.' },
     meta: { control: false, description: 'Anything small after the title, usually a Chip.' },
     age: { control: 'text', description: 'Time since the last change, right-aligned.' },
+    check: { control: false, description: 'A control at the start of the row, such as a CheckButton. It sits outside the row\'s button.' },
+    actions: { control: false, description: 'Controls at the end of the row, hidden at rest. They show under the pointer and on keyboard focus in the row, and keep their space at rest.' },
     done: { control: 'boolean', description: 'A closed record: the done shape in the accent before the id, and the row at 50%. No strike line.' },
     selected: { control: 'boolean', description: 'The selected row, such as the record open in the detail panel: the selection tint and `aria-current`.' },
     onClick: { description: 'Called on a click on the row.' },
@@ -47,6 +51,43 @@ export const WithStatus: StoryObj = {
       <ListRow id="PLAN-009" title="Visual presentation" meta="10/10 tasks" age="9d" done />
       <ListRow id="PLAN-117" title="Port the animation grammar" meta="4/4 tasks" age="12d" done />
       <ListRow status={<StatusDot shape="canceled" label="Canceled" />} id="PLAN-116" title="A plan that was dropped" age="20d" done />
+    </div>
+  ),
+};
+
+// A check, quiet meta and hover controls (2.5, SB-037). Move the pointer over a row, or Tab
+// through the list: the row's controls show, its flag goes to full and its time brightens.
+function Task({ id, title, time }: { id: string; title: string; time: string }) {
+  const [done, setDone] = React.useState(false);
+  return (
+    <ListRow
+      check={<CheckButton aria-label={`Complete ${title}`} checked={done} onCheckedChange={setDone} />}
+      id={id}
+      title={title}
+      meta={
+        <>
+          <Icon icon={Flag} className="list-row-quiet" />
+          {time}
+        </>
+      }
+      actions={
+        <>
+          <IconButton size="xs" aria-label={`Copy ${id}`} icon={Copy} />
+          <IconButton size="xs" aria-label={`Open ${id} in a new tab`} icon={ExternalLink} />
+        </>
+      }
+      done={done}
+      onClick={() => {}}
+    />
+  );
+}
+export const HoverSlots: StoryObj = {
+  name: 'Hover slots',
+  render: () => (
+    <div className="w-120">
+      <Task id="SB-040" title="Row hover slots" time="09:30" />
+      <Task id="SB-041" title="A key hint on the main button" time="11:00" />
+      <Task id="SB-042" title="The id counter" time="14:15" />
     </div>
   ),
 };

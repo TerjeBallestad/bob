@@ -677,3 +677,106 @@ test.describe('Tooltip', () => {
     });
   }
 });
+
+test.describe('ListRow hover slots (SB-040)', () => {
+  // Rows with a CheckButton, a quiet flag and two IconButtons in actions (lists-states--hover-slots).
+  // The first row of the grid is #slots-rest: nothing is forced on it.
+  const counts = (page: Page) =>
+    page.evaluate(() => {
+      const w = window as unknown as { bobClicks?: number; bobActions?: number };
+      return { row: w.bobClicks ?? 0, action: w.bobActions ?? 0 };
+    });
+  const opacity = (page: Page, selector: string) => page.locator(selector).evaluate((e) => getComputedStyle(e).opacity);
+
+  test.beforeEach(async ({ page }) => {
+    await openStory(page, 'lists-states--hover-slots');
+  });
+
+  test('the controls are hidden at rest, keep their space, and show under the pointer at once', async ({ page }) => {
+    const actions = page.locator('#slots-rest .list-row-actions');
+    await expect(actions).toHaveCSS('opacity', '0');
+    const box = (await actions.boundingBox())!;
+    expect(box.width).toBeGreaterThan(40);
+    await page.locator('#slots-rest .list-row-title').hover();
+    await expect(actions).toHaveCSS('opacity', '1');
+    expect((await actions.boundingBox())!.width).toBe(box.width);
+    await expect(actions).toHaveCSS('transition-duration', '0s');
+  });
+
+  test('Tab reaches the check, the row and each hidden control, and each one shows the controls', async ({ page }) => {
+    const actions = page.locator('#slots-rest .list-row-actions');
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('checkbox', { name: 'Complete Weekly review' }).first()).toBeFocused();
+    expect(await opacity(page, '#slots-rest .list-row-actions')).toBe('1');
+    await page.keyboard.press('Tab');
+    await expect(page.locator('#slots-rest .list-row-main')).toBeFocused();
+    await expect(actions).toHaveCSS('opacity', '1');
+    // The row draws the focus line and takes the hover fill; the quiet meta brightens.
+    await expect(page.locator('#slots-rest .list-row')).toHaveCSS('box-shadow', 'rgb(123, 131, 235) 0px 0px 0px 1px inset');
+    await expect(page.locator('#slots-rest .list-row')).toHaveCSS('background-color', 'rgb(32, 33, 35)');
+    await expect(page.locator('#slots-rest .list-row-meta')).toHaveCSS('color', 'rgb(158, 159, 162)');
+    await expect(page.locator('#slots-rest .list-row-quiet')).toHaveCSS('opacity', '1');
+    await page.keyboard.press('Tab');
+    const copy = page.locator('#slots-rest').getByRole('button', { name: 'Copy id' });
+    await expect(copy).toBeFocused();
+    await expect(actions).toHaveCSS('opacity', '1');
+    await page.keyboard.press('Tab');
+    await expect(page.locator('#slots-rest').getByRole('button', { name: 'Open in a new tab' })).toBeFocused();
+    await expect(actions).toHaveCSS('opacity', '1');
+    // Out of the row: hidden again.
+    await page.keyboard.press('Tab');
+    await expect(actions).toHaveCSS('opacity', '0');
+  });
+
+  test('Enter on the row opens it; Enter and a click on a control run the control, not the row', async ({ page }) => {
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    expect(await counts(page)).toEqual({ row: 1, action: 0 });
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    expect(await counts(page)).toEqual({ row: 1, action: 1 });
+    await page.locator('#slots-rest .list-row-title').hover();
+    await page.locator('#slots-rest').getByRole('button', { name: 'Open in a new tab' }).click();
+    expect(await counts(page)).toEqual({ row: 1, action: 2 });
+    await page.locator('#slots-rest').getByRole('checkbox').click();
+    expect(await counts(page)).toEqual({ row: 1, action: 3 });
+  });
+
+  test('at rest the meta is the meta grey and the flag 50%; under the pointer the secondary grey and full', async ({ page }) => {
+    await expect(page.locator('#slots-rest .list-row-meta')).toHaveCSS('color', 'rgb(144, 145, 147)');
+    await expect(page.locator('#slots-rest .list-row-quiet')).toHaveCSS('opacity', '0.5');
+    await page.locator('#slots-rest .list-row-title').hover();
+    await expect(page.locator('#slots-rest .list-row-meta')).toHaveCSS('color', 'rgb(158, 159, 162)');
+    await expect(page.locator('#slots-rest .list-row-quiet')).toHaveCSS('opacity', '1');
+  });
+
+  test('the check is grey at rest, green only under the pointer, and not green on keyboard focus', async ({ page }) => {
+    const check = page.locator('#slots-rest .check-btn');
+    await expect(check).toHaveCSS('color', 'rgb(144, 145, 147)');
+    await page.keyboard.press('Tab');
+    await expect(check).toBeFocused();
+    // The row has focus inside it, so the meta grey is the secondary grey; still not green.
+    await expect(check).toHaveCSS('color', 'rgb(158, 159, 162)');
+    await check.hover();
+    await expect(check).toHaveCSS('color', 'rgb(70, 194, 136)');
+  });
+});
+
+test.describe('Button keyHint (SB-040)', () => {
+  test('Tab to the button shows " · A" and names the key in aria-keyshortcuts', async ({ page }) => {
+    await openStory(page, 'core-button--key-hint');
+    const add = page.getByRole('button', { name: 'Add task' });
+    await expect(add).toHaveAttribute('aria-keyshortcuts', 'A');
+    const hint = add.locator('.btn-key-hint');
+    await expect(hint).toHaveCSS('opacity', '0');
+    await page.keyboard.press('Tab');
+    await expect(add).toBeFocused();
+    await expect(hint).toHaveCSS('opacity', '1');
+    await page.mouse.move(5, 5);
+    await page.keyboard.press('Tab');
+    await expect(hint).toHaveCSS('opacity', '0');
+    await add.hover();
+    await expect(hint).toHaveCSS('opacity', '1');
+  });
+});

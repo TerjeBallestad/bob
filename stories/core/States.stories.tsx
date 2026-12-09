@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button, Card, IconButton, SegToggle } from '../../src';
-import { Ellipsis } from 'lucide-react';
+import { Button, Card, CheckButton, IconButton, SegToggle } from '../../src';
+import { Ellipsis, Plus } from 'lucide-react';
 import { StateGrid, cells } from '../shared/StateGrid';
 
 // Each control in each state, in one screenshot. Hover and keyboard focus are forced with
@@ -148,6 +148,48 @@ export const Cards: StoryObj = {
           <div className="mt-1 text-caption text-muted">Fridays at 15:00</div>
         </Card>
       )}
+    />
+  ),
+};
+
+// The key hint on the one main action of a screen (2.5, SB-037): " · A" after the label under the
+// pointer and on keyboard focus. The ghost and secondary label brightens to primary; the key fades
+// in. At rest the hint is hidden and keeps its space. The screenshots show the end of the 200ms.
+const KEYED = ['primary', 'secondary', 'ghost'] as const;
+export const KeyHint: StoryObj = {
+  name: 'Key hint',
+  parameters: {
+    pseudo: { hover: cells(KEYED, 'hover'), focusVisible: cells(KEYED, 'focus') },
+    docs: { source: { code: '<Button variant="ghost" icon={Plus} keyHint="A" onClick={addTask}>Add task</Button>' } },
+  },
+  render: () => (
+    <StateGrid
+      states={['rest', 'hover', 'focus']}
+      rows={KEYED}
+      cell={(v) => (
+        <Button variant={v as (typeof KEYED)[number]} icon={Plus} keyHint="A">
+          Add task
+        </Button>
+      )}
+    />
+  ),
+};
+
+// CheckButton (2.5): grey at rest, green only under the pointer (SB-037), Bob's ring on keyboard
+// focus. Checked is the done shape in the accent, and the pointer leaves it as it is.
+const CHECKS = ['unchecked', 'checked'] as const;
+export const CheckButtons: StoryObj = {
+  name: 'CheckButton',
+  parameters: {
+    pseudo: { hover: cells(CHECKS, 'hover'), focusVisible: cells(CHECKS, 'focus') },
+    docs: { source: { code: '<CheckButton aria-label="Complete SB-042" checked={done} onCheckedChange={setDone} />' } },
+  },
+  render: () => (
+    <StateGrid
+      states={['rest', 'hover', 'focus', 'disabled']}
+      rows={CHECKS}
+      width={40}
+      cell={(r, s) => <CheckButton aria-label="Complete SB-042" checked={r === 'checked'} disabled={s === 'disabled'} onCheckedChange={countClick} />}
     />
   ),
 };

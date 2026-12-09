@@ -217,7 +217,8 @@ describe('Card and ListRow: focus and selected (DD-041)', () => {
 
   it('ListRow focus is the hover fill and a 1px inset accent line, not a ring; a done row comes back to full opacity', () => {
     expect(declarations('.list-row:focus-visible')).toBe('box-shadow:inset 0 0 0 var(--focus-ring-width) var(--outline-focus);outline:none');
-    expect(declarations('.list-row:focus-visible:not(.list-row-selected)')).toBe('background-color:var(--surface-hover,var(--bg-panel-hover))');
+    // 2.5: focus also brightens the quiet meta, as hover does (SB-040).
+    expect(declarations('.list-row:focus-visible:not(.list-row-selected)')).toBe('background-color:var(--surface-hover,var(--bg-panel-hover));--text-muted:var(--text-secondary)');
     expect(declarations('.list-row-done:focus-visible')).toBe('opacity:1');
   });
 });

@@ -13,6 +13,7 @@ export default {
     },
     icon: { control: false, description: 'A 14px icon before the label, 6px from it. Pass an `<svg>`.' },
     size: { control: 'inline-radio', options: ['md', 'sm', 'xs'], description: '`sm` for toolbars, rows and dense forms; `xs` for a button inside a dense row; `md` everywhere else. `text` ignores it.' },
+    keyHint: { control: 'text', description: 'The key that runs this action, such as `A`: shown as " · A" under the pointer and on keyboard focus. Only for the one main action on a screen. The app binds the key.' },
     disabled: { control: 'boolean', description: 'The native attribute. The button leaves the tab order.' },
     children: { control: 'text', description: 'The label: a verb, or a verb and a noun.' },
     className: { control: 'text', description: 'Tailwind utilities that win over Bob\'s classes, for example `px-8`.' },
@@ -97,6 +98,18 @@ export const Text: StoryObj = {
         <Button variant="text">inherits</Button>
         <Button variant="text" disabled>disabled</Button>
       </div>
+    </div>
+  ),
+};
+
+// The one main action on a screen, with its key (2.5, SB-037). Move the pointer over it, or Tab
+// to it: " · A" fades in and the label brightens, in 200ms.
+export const KeyHint: StoryObj = {
+  name: 'Key hint',
+  render: () => (
+    <div className="flex items-center gap-2.5">
+      <Button variant="ghost" icon={Plus} keyHint="A">Add task</Button>
+      <Button variant="primary" keyHint="⌘↵">Save</Button>
     </div>
   ),
 };

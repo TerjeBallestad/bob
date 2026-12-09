@@ -1,0 +1,66 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './CheckButton.stories';
+import { Lede, Facts, DoDont, Do, Dont, Keys } from '../docs/blocks';
+
+<Meta of={Stories} />
+
+# CheckButton
+
+<Lede>A round check that marks a thing done: a task, an entry, a step.</Lede>
+
+<Facts items={[
+  ['Import', "import { CheckButton } from '@terjeballestad/bob'"],
+  ['Renders', '<button role="checkbox">, with every native attribute passed on'],
+  ['Classes', 'check-btn  check-btn-mark'],
+]} />
+
+<Canvas of={Stories.Default} />
+
+<Controls of={Stories.Default} />
+
+CheckButton is new in 2.5, from Sunsama's row check (SB-037). At rest it is an empty ring in the
+meta grey. Under the pointer, and only there, the ring and a check turn green, at once: the
+control shows what a click does. Checked, it is StatusDot's done shape in the accent (DD-042), and
+the pointer does not change it. The button is 24px square, WCAG 2.2's target size, around a 14px
+ring.
+
+```tsx
+<CheckButton aria-label="Complete SB-042" checked={done} onCheckedChange={setDone} />
+```
+
+<Canvas of={Stories.Toggle} />
+
+## When to use
+
+- At the start of a row, to mark the row's record done. In a [ListRow](?path=/docs/lists-listrow--docs)
+  it goes in `check`, outside the row's own button.
+
+## When not to use
+
+- For a setting that is on or off. Use a checkbox in a form, or a [SegToggle](?path=/docs/core-segtoggle--docs).
+
+<DoDont>
+<Do>
+
+- Name the action and its target in `aria-label`: "Complete SB-042".
+
+</Do>
+<Dont>
+
+- Colour it green at rest. Green shows only under the pointer.
+
+</Dont>
+</DoDont>
+
+## Accessibility
+
+A native `<button>` with `role="checkbox"` and `aria-checked`, so a screen reader reads
+"Complete SB-042, checkbox, not checked".
+
+<Keys rows={[
+  ['Tab', 'Moves focus to it. A disabled one is skipped.'],
+  ['Space Enter', 'Checks or unchecks it.'],
+]} />
+
+- Keyboard focus is Bob's ring. It does not turn green: green is for the pointer.
+- The rest ring is the meta grey, 3:1 or more on every surface, as the status shapes (WCAG 1.4.11).

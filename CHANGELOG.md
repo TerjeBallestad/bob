@@ -1,5 +1,60 @@
 # Changelog
 
+## 2.5.0
+
+A minor version: row hover controls, a check control and a key hint on the main button, from
+Sunsama's micro-interactions (SB-040, measured in SB-037). Every new prop is optional, and no prop
+or token is removed or renamed. One look changes with no prop: a row's meta brightens under the
+pointer. Makron and pm-board see it when they bump.
+
+### ListRow
+
+- `actions` (new): controls at the end of the row, such as IconButtons at `size="xs"`. They are
+  hidden at rest (opacity 0) and keep their space, so nothing moves. They show under the pointer,
+  on keyboard focus anywhere in the row, and while one of them holds a menu open. Tab reaches
+  each one. On a touch screen they always show.
+- `check` (new): a control at the start of the row, such as a CheckButton. A done row with a
+  check shows no done mark of its own.
+- With `check` or `actions`, the row's content moves into a new `list-row-main` `<div>`, which
+  is the row's button when it has `onClick`, and the controls sit beside it: a button cannot hold
+  other controls. The outer `<div>` keeps the ref, the classes, `data-*` and a mouse click. The
+  name, `aria-describedby` and `aria-current` go to the button. A click on a control does not run
+  `onClick`. A row with neither renders as in 2.4.
+- Quiet meta brightens: under the pointer and on keyboard focus in the row, `--text-muted` in the
+  row (the id, the meta and the age) becomes the secondary grey, at once (Sunsama: #7c7c7c to
+  #a0a0a0). A selected row keeps its own. This applies to every row, with no prop.
+- `list-row-quiet` (new class): a quiet mark of the app's own, such as a flag in `meta`, at 50%
+  at rest and full under the pointer and on focus in the row.
+- Keyboard focus on a control in the row gives the row the hover fill, and a done row comes back
+  to full opacity, as on focus on the row itself.
+
+### CheckButton (new)
+
+- A 24px check control, as Sunsama's: an empty ring in the meta grey at rest, a green ring and
+  check only under the pointer, at once. Checked, it is the done shape in the accent (DD-042).
+  A native `<button role="checkbox">` with `aria-checked`, `checked` and `onCheckedChange`. It
+  requires an `aria-label` and takes a ref.
+
+### Button
+
+- `keyHint` (new), for the one main action on a screen: under the pointer and on keyboard focus
+  the button shows " · A" after its label. The key fades in and the label brightens in 200ms ease,
+  both ways. The hint keeps its space at rest. Bob sets `aria-keyshortcuts`; the app binds the
+  key. Under `prefers-reduced-motion` it is instant.
+- `.btn` reads two new variables for its label colour's timing, `--btn-color-dur` and
+  `--btn-color-dur-in`. Unset, a Button behaves as in 2.4.
+
+### Tokens
+
+- `--dur-hint` .2s: the key hint's fade.
+
+### Docs and checks
+
+- Stories: Lists / States Hover slots and Hover slots focus, Core / States Key hint and
+  CheckButton, ListRow Hover slots, Button Key hint, CheckButton.
+- Keyboard checks for the hover controls and the key hint, motion checks for both, and unit
+  tests (test/hover-slots.test.tsx).
+
 ## 2.4.0
 
 A minor version: fixes found when pm-board and Makron moved to the 2.3 Tooltip (SB-042). It is

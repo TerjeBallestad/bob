@@ -6,12 +6,12 @@ import { Lede, Facts, DoDont, Do, Dont, Gap } from '../docs/blocks';
 
 # ListRow
 
-<Lede>One record in a dense list: a status, id, title, a little meta, and its age.</Lede>
+<Lede>One record in a dense list: a status, id, title, a little meta, and its age. It can hold a check and controls that show on hover.</Lede>
 
 <Facts items={[
   ['Import', "import { ListRow } from '@terjeballestad/bob'"],
-  ['Renders', '<div> with spans for status, id, title, meta and age'],
-  ['Classes', 'list-row  list-row-done  list-row-selected  list-row-status  list-row-id  list-row-title  list-row-meta  list-row-age'],
+  ['Renders', '<div> with spans for status, id, title, meta and age. With check or actions: the check, a list-row-main <div> for the rest, and the actions'],
+  ['Classes', 'list-row  list-row-done  list-row-selected  list-row-status  list-row-id  list-row-title  list-row-meta  list-row-age  list-row-main  list-row-check  list-row-actions  list-row-quiet'],
 ]} />
 
 <Canvas of={Stories.Default} />
@@ -77,12 +77,62 @@ to keep the ids in line, as the story below does for the open rows.
 `list-row-title-done`, the strike line, is deprecated: ListRow no longer renders it, and 3.0
 removes the class.
 
+## Check and hover controls
+
+New in 2.5, from Sunsama's rows (SB-037). Move the pointer over a row below, or Tab through it.
+
+<Canvas of={Stories.HoverSlots} />
+
+- **`actions`** holds controls for the row, such as IconButtons at `size="xs"`: copy the id, open
+  in a new tab, start a timer, delete. They are hidden at rest. They show under the pointer, on
+  keyboard focus anywhere in the row, and while one of them holds a menu open
+  (`aria-expanded="true"`). They sit at the end of the row and keep their space at rest, so
+  nothing moves when they show. On a touch screen, which has no hover, they always show.
+- **`check`** holds a [CheckButton](?path=/docs/core-checkbutton--docs) at the start of the row.
+  Its ring sits about where a status shape sits. A done row with a check shows no done mark of
+  its own: the checked CheckButton says done.
+- **Quiet meta brightens.** Under the pointer and on keyboard focus in the row, the meta grey in
+  the row (`--text-muted`: the id, the meta and the age) becomes the secondary grey, as Sunsama's
+  time label goes from #7c7c7c to #a0a0a0. A selected row keeps its own.
+- **`list-row-quiet`** is a class for a quiet mark of the app's own, such as a priority flag in
+  `meta`: 50% at rest, full under the pointer and on focus in the row.
+- **No transition.** All of it comes and goes at once, as the row's hover fill does (DD-039).
+
+```tsx
+import { Copy, ExternalLink, Flag } from 'lucide-react';
+
+<ListRow
+  check={<CheckButton aria-label="Complete SB-042" checked={done} onCheckedChange={setDone} />}
+  id="SB-042"
+  title="Weekly review"
+  meta={<><Icon icon={Flag} className="list-row-quiet" />09:30</>}
+  actions={
+    <>
+      <IconButton size="xs" aria-label="Copy SB-042" icon={Copy} onClick={copyId} />
+      <IconButton size="xs" aria-label="Open SB-042 in a new tab" icon={ExternalLink} onClick={openInTab} />
+    </>
+  }
+  done={done}
+  onClick={open}
+/>
+```
+
+A button cannot hold other controls: a screen reader reads it as one name, and axe reports it
+(nested-interactive). So with `check` or `actions`, the row's content moves into `list-row-main`,
+which is the row's button when it has `onClick`, and the controls sit beside it. The outer `<div>`
+keeps the ref, the classes, `data-*` and a mouse click anywhere on the row. The name
+(`aria-label`, `aria-labelledby`), `aria-describedby` and `aria-current` go to the button, where
+focus lands. A click on a control runs the control only, not `onClick`.
+
+Keep the same controls on every row of a list, so the meta and the ages stay in line.
+
 ## With a tooltip
 
 ListRow takes a `ref` to its `<div>` and passes other props (`aria-*`, `data-*`, handlers) on to
 it (2.4), so a [Tooltip](?path=/docs/core-tooltip--docs) can wrap it. `id` and `title` stay the
 row's content, not HTML attributes. A row with no `onClick` takes no focus, so its tooltip shows
-on hover only.
+on hover only. On a row with `check` or `actions` the tooltip's description goes to the row's
+button (2.5).
 
 ## Accessibility
 
@@ -96,5 +146,9 @@ on hover only.
   line is 4.4:1 or more on a row's hover fill on the panel or a card, above the 3:1 WCAG asks. A
   done row comes back to full opacity on focus, as under the pointer.
 - A selected row has `aria-current="true"`.
+- With `check` or `actions`, Tab goes to the check, then the row, then each control, in that
+  order. A hidden control is opacity 0, not `display: none` or `visibility: hidden`, so Tab still
+  reaches it, and focus on it shows the controls. The row takes the hover fill; the control draws
+  Bob's ring. Name each control with its target: "Copy SB-042", not "Copy".
 
-<Gap>With `onClick` the row is a button, so it cannot open in a new tab. A row for a record with its own address should be a link.</Gap>
+<Gap>With `onClick` the row is a button, so it cannot open in a new tab. A row for a record with its own address should be a link. Until then, an "Open in a new tab" control in `actions` covers it.</Gap>

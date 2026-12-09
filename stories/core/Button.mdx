@@ -98,9 +98,33 @@ import { Play } from 'lucide-react';
 <Button variant="secondary" icon={Play}>Start</Button>
 ```
 
+## Key hint
+
+New in 2.5, from Sunsama's "Add task" (SB-037). `keyHint` names the key that runs the button's
+action. Under the pointer and on keyboard focus the button shows " · A" after its label: the key
+fades in and the label brightens, both in 200ms ease (`--dur-hint`), both ways. So the button
+teaches its own key, only when someone is about to use it.
+
+<Canvas of={Stories.KeyHint} />
+
+```tsx
+<Button variant="ghost" icon={Plus} keyHint="A" onClick={addTask}>Add task</Button>
+```
+
+- Only for the one main action on a screen. A key hint on every button teaches nothing.
+- Bob shows the key and sets `aria-keyshortcuts` (`A`, `⌘K` as `Meta+K`). The app binds the key.
+- Write the key as on a Mac: `A`, `⌘K`, `⌘↵`. Off a Mac, `⌘` reads Ctrl, as in Kbd.
+- The hint keeps its space at rest, so the button does not grow under the pointer. On a ghost
+  button the space does not show; on a filled one it shows as wider padding after the label.
+- Sunsama dims the label to 65% at rest. Bob's ghost and secondary labels are the secondary grey
+  at rest and primary under the pointer, which is the same step in Bob's tokens, and passes AA. A
+  primary button keeps its white label.
+- Under `prefers-reduced-motion` the key and the label change at once.
+
 ## States
 
-Hover changes the fill at once, and the fill fades back in 150ms. Pressed looks the same as hover,
+Hover changes the fill at once, and the fill fades back in 150ms. A Button with `keyHint` changes
+its label colour in 200ms both ways (above). Pressed looks the same as hover,
 as in Linear: no Button has a pressed style of its own. Disabled is half opacity.
 
 ## Text

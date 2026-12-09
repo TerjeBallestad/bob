@@ -47,6 +47,42 @@ test.describe('hover and transitions (DD-039)', () => {
     });
   }
 
+  // SB-040: the row's hover controls and quiet flag show at once, with no transition.
+  test('lists-states--hover-slots: the hover controls and the quiet flag have no transition', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await openStory(page, 'lists-states--hover-slots');
+    for (const selector of ['.list-row', '.list-row-actions', '.list-row-quiet', '.check-btn'])
+      await expect(page.locator(selector).first(), selector).toHaveCSS('transition-duration', '0s');
+  });
+
+  // SB-040 (SB-037): on the main Button with keyHint, the key fades in and the label brightens in
+  // 200ms ease, both ways. Under prefers-reduced-motion both are instant.
+  test('core-button--key-hint: the hint fades in 200ms, and the label colour takes 200ms both ways', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await openStory(page, 'core-button--key-hint');
+    const add = page.getByRole('button', { name: 'Add task' });
+    await expect(add.locator('.btn-key-hint')).toHaveCSS('transition', 'opacity 0.2s');
+    await expect(add).toHaveCSS('transition-duration', '0.15s, 0.15s, 0.2s');
+    await add.hover();
+    // A frame after the pointer arrives the hint is on its way in, and then full.
+    await page.evaluate(() => new Promise(requestAnimationFrame));
+    expect(Number(await add.locator('.btn-key-hint').evaluate((e) => getComputedStyle(e).opacity))).toBeLessThan(1);
+    await expect(add.locator('.btn-key-hint')).toHaveCSS('opacity', '1');
+    await expect(add).toHaveCSS('transition-duration', '0s, 0s, 0.2s');
+  });
+
+  test('core-button--key-hint: under reduced motion the hint and the label change at once', async ({ page }) => {
+    await openStory(page, 'core-button--key-hint');
+    const add = page.getByRole('button', { name: 'Add task' });
+    const hint = add.locator('.btn-key-hint');
+    await expect(hint).toHaveCSS('transition-duration', '0s');
+    await expect(add).toHaveCSS('transition-duration', /^0s(, 0s)*$/);
+    await add.hover();
+    // One frame later it is already full: no fade.
+    await page.evaluate(() => new Promise(requestAnimationFrame));
+    expect(await hint.evaluate((e) => getComputedStyle(e).opacity)).toBe('1');
+  });
+
   test('the open Select list has no animation', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await openStory(page, 'forms-select--open');

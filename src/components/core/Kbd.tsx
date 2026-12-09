@@ -31,11 +31,29 @@ function forPlatform(children: React.ReactNode, mac: boolean): React.ReactNode {
   return children === '⌘' ? 'Ctrl' : children.replace(/⌘/g, 'Ctrl+');
 }
 
-export function Kbd({ children, size = 'sm', style }: KbdProps) {
+/** A key as the platform names it, for Bob's own key hints (Button's `keyHint`). Not exported
+ *  from the package. */
+export function usePlatformKey(children: React.ReactNode): React.ReactNode {
   const mac = React.useSyncExternalStore(subscribe, isMac, onServer);
+  return forPlatform(children, mac);
+}
+
+const ARIA_MODIFIER: Record<string, string> = { '⌘': 'Meta', '⇧': 'Shift', '⌥': 'Alt', '⌃': 'Control' };
+
+/** A key as written on a Mac (`A`, `⌘K`, `⇧F`) in aria-keyshortcuts' form (`A`, `Meta+K`,
+ *  `Shift+F`). Off a Mac, `⌘` is Control, as Kbd shows it. */
+export function useAriaKeys(key: string | undefined): string | undefined {
+  const mac = React.useSyncExternalStore(subscribe, isMac, onServer);
+  if (!key) return undefined;
+  const [, mods, rest] = key.match(/^([⌘⇧⌥⌃]*)(.*)$/)!;
+  const names = [...mods].map((m) => (m === '⌘' && !mac ? 'Control' : ARIA_MODIFIER[m]));
+  return [...names, rest === '↵' ? 'Enter' : rest].filter(Boolean).join('+');
+}
+
+export function Kbd({ children, size = 'sm', style }: KbdProps) {
   return (
     <kbd className={SIZE_CLASS[size]} style={style}>
-      {forPlatform(children, mac)}
+      {usePlatformKey(children)}
     </kbd>
   );
 }

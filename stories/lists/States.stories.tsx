@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Inbox } from 'lucide-react';
-import { Chip, ListRow, NavRow } from '../../src';
+import { Copy, ExternalLink, Flag, Inbox } from 'lucide-react';
+import { CheckButton, Chip, Icon, IconButton, ListRow, NavRow } from '../../src';
 import { StateGrid, cells } from '../shared/StateGrid';
 
 // Rows and nav rows in each state. A row with onClick is a keyboard control
@@ -76,4 +76,68 @@ export const SelectedOnSurfaces: StoryObj = {
       ))}
     </div>
   ),
+};
+
+// Counts clicks on a row's hover controls in window.bobActions, for visual/keyboard.visual.ts.
+const countAction = () => {
+  const w = window as unknown as { bobActions?: number };
+  w.bobActions = (w.bobActions ?? 0) + 1;
+};
+
+// A row with a check, quiet meta and hover controls (2.5, SB-037). At rest the controls are
+// hidden and keep their space, the flag is at 50% and the time in the meta grey. Under the
+// pointer and on keyboard focus in the row the controls show, the flag goes to full and the time
+// to the secondary grey, all at once. Focus here is on the row's own button (list-row-main).
+const SLOT_ROWS = ['slots', 'done', 'selected'] as const;
+function SlotRow({ done = false, selected = false, title = 'Weekly review' }: { done?: boolean; selected?: boolean; title?: string }) {
+  return (
+    <ListRow
+      check={<CheckButton aria-label={`Complete ${title}`} checked={done} onCheckedChange={countAction} />}
+      id="SB-042"
+      title={title}
+      meta={
+        <>
+          <Icon icon={Flag} className="list-row-quiet" />
+          09:30
+        </>
+      }
+      actions={
+        <>
+          <IconButton size="xs" aria-label="Copy id" icon={Copy} onClick={countAction} />
+          <IconButton size="xs" aria-label="Open in a new tab" icon={ExternalLink} onClick={countAction} />
+        </>
+      }
+      done={done}
+      selected={selected}
+      onClick={noop}
+    />
+  );
+}
+export const HoverSlots: StoryObj = {
+  name: 'Hover slots',
+  parameters: {
+    pseudo: { hover: cells(SLOT_ROWS, 'hover') },
+    docs: {
+      source: {
+        code: '<ListRow\n  check={<CheckButton aria-label="Complete SB-042" checked={done} onCheckedChange={setDone} />}\n  id="SB-042"\n  title="Weekly review"\n  meta={<><Icon icon={Flag} className="list-row-quiet" />09:30</>}\n  actions={<IconButton size="xs" aria-label="Copy id" icon={Copy} onClick={copy} />}\n  onClick={open}\n/>',
+      },
+    },
+  },
+  render: () => <StateGrid states={['rest', 'hover']} rows={SLOT_ROWS} width={300} cell={(r) => <SlotRow done={r === 'done'} selected={r === 'selected'} />} />,
+};
+
+// Keyboard focus in a row with slots. On the row's own button (list-row-main) the row draws the
+// focus line; on a control the control draws Bob's ring. Either way the row takes the hover fill
+// and shows its controls. The check under the pointer is green (CheckButton).
+const FOCUS_ROWS = ['row', 'check', 'action'] as const;
+export const HoverSlotsFocus: StoryObj = {
+  name: 'Hover slots focus',
+  parameters: {
+    pseudo: {
+      focusVisible: ['#row-focus .list-row-main', '#check-focus .check-btn', '#action-focus .list-row-actions .btn:first-child'],
+      // The pointer on a control is on its row too.
+      hover: ['#row-hover > *', '#check-hover > *', '#check-hover .check-btn', '#action-hover > *', '#action-hover .list-row-actions .btn:first-child'],
+    },
+  },
+  render: () => <StateGrid states={['hover', 'focus']} rows={FOCUS_ROWS} width={300} cell={() => <SlotRow />} />,
 };

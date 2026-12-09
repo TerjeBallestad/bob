@@ -62,13 +62,18 @@
   font-weight: var(--fw-medium);
   line-height: normal;
   white-space: nowrap;
+  /* --btn-color-dur and --btn-color-dur-in time the label colour: a Button with keyHint sets
+     them (btn-keyed). */
   transition:
     filter var(--dur) var(--ease),
     background-color var(--dur) var(--ease),
-    color var(--dur) var(--ease);
+    color var(--btn-color-dur, var(--dur)) var(--ease);
   cursor: pointer;
   &:hover:not(:disabled) {
-    transition-duration: 0s;
+    transition-duration: 0s, 0s, var(--btn-color-dur-in, 0s);
+  }
+  &:focus-visible {
+    transition-duration: var(--dur), var(--dur), var(--btn-color-dur-in, var(--dur));
   }
   &:disabled {
     cursor: default;
@@ -81,6 +86,34 @@
   }
 }
 
+/* A Button with keyHint (2.5), for the one main action on a screen (SB-037): " · A" after the
+   label. Under the pointer and on keyboard focus the label brightens (the ghost and secondary
+   label goes from the secondary grey to primary, as Sunsama's from 65% to 100%) and the key
+   fades in, both in --dur-hint (200ms) ease, both ways. The fill keeps btn's timing. The hint is
+   opacity 0 at rest, so the button keeps its width. Under prefers-reduced-motion it is instant. */
+@utility btn-keyed {
+  @variant motion-safe {
+    --btn-color-dur: var(--dur-hint);
+    --btn-color-dur-in: var(--dur-hint);
+  }
+}
+@utility btn-key-hint {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  opacity: 0;
+  @variant motion-safe {
+    transition: opacity var(--dur-hint) var(--ease);
+  }
+  .btn:hover:not(:disabled) > &,
+  .btn:focus-visible > & {
+    opacity: 1;
+  }
+}
+@utility btn-key-hint-key {
+  font: inherit;
+}
+
 /* Button's icon slot: 14px, 6px from the label (btn's gap) (DD-041). */
 @utility btn-icon {
   display: inline-flex;
@@ -90,6 +123,38 @@
   & > svg {
     width: 100%;
     height: 100%;
+  }
+}
+
+/* CheckButton (2.5): a 24px check control, as Sunsama's (SB-037). At rest an empty ring in the
+   meta grey; under the pointer, and only there, the ring and a check in green, at once (no
+   transition, as on a row). Checked, it is StatusDot's done shape in the accent (DD-042), and the
+   pointer does not change it. Keyboard focus is Bob's ring. */
+@utility check-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--control-xs);
+  height: var(--control-xs);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  &:hover:not(:disabled):not([aria-checked='true']) {
+    color: var(--text-green);
+  }
+  &:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+}
+@utility check-btn-mark {
+  opacity: 0;
+  .check-btn:hover:not(:disabled) & {
+    opacity: 1;
   }
 }
 

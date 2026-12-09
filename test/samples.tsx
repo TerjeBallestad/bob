@@ -12,6 +12,7 @@ export const samples: Record<string, () => JSX.Element> = {
       <Bob.Button variant="text">stop</Bob.Button>
       <Bob.Button variant="danger-tint" size="xs">stop</Bob.Button>
       <Bob.Button icon={<svg viewBox="0 0 16 16" />}>Add</Bob.Button>
+      <Bob.Button variant="ghost" keyHint="A">Add task</Bob.Button>
     </>
   ),
   Icon: () => <Bob.Icon icon={SampleIcon} size="md" />,
@@ -50,7 +51,25 @@ export const samples: Record<string, () => JSX.Element> = {
   Textarea: () => <Bob.Textarea />,
   Modal: () => <Bob.Modal open title="Title">Body</Bob.Modal>,
   ToastStack: () => <Bob.ToastStack><AddToasts /></Bob.ToastStack>,
-  ListRow: () => <Bob.ListRow id="SB-042" title="A ticket" />,
+  ListRow: () => (
+    <>
+      <Bob.ListRow id="SB-042" title="A ticket" />
+      <Bob.ListRow
+        check={<Bob.CheckButton aria-label="Complete SB-042" />}
+        id="SB-042"
+        title="A ticket"
+        meta="09:30"
+        actions={<Bob.IconButton aria-label="Copy" size="xs">⧉</Bob.IconButton>}
+        onClick={() => {}}
+      />
+    </>
+  ),
+  CheckButton: () => (
+    <>
+      <Bob.CheckButton aria-label="Complete SB-042" />
+      <Bob.CheckButton aria-label="Complete SB-041" checked />
+    </>
+  ),
   NavRow: () => <Bob.NavRow label="Inbox" count={3} active icon={SampleIcon} />,
   SectionLabel: () => <Bob.SectionLabel>Planned</Bob.SectionLabel>,
   Card: () => <Bob.Card onClick={() => {}}>A card</Bob.Card>,

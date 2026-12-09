@@ -26,3 +26,5 @@
 @source inline('surface-{app,panel,card,floating}');
 /* Deprecated in 2.2, and no component renders it: it ships until 3.0 removes it. */
 @source inline('list-row-title-done');
+/* For an app's own quiet mark in a row (2.5), such as a flag: no component renders it. */
+@source inline('list-row-quiet');

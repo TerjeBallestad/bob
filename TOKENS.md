@@ -326,9 +326,11 @@ Layers (2.4): `--z-modal` 200 · `--z-menu` 300 (a Select's list) · `--z-toast`
 `--z-tooltip` 500. A tooltip sits over a Modal, a menu and a toast. An app's own layer, such as a
 detail panel, stays under 200.
 
-Motion: `--dur-fast` .12s · `--dur` .15s · `--dur-slow` .18s, all `--ease` `ease`. Hover appears at
-once. It fades out in `--dur` on buttons and cards, and goes at once on rows and nav items. Menus
-and popovers open with no animation. Under `prefers-reduced-motion` every transition is instant.
+Motion: `--dur-fast` .12s · `--dur` .15s · `--dur-slow` .18s · `--dur-hint` .2s, all `--ease`
+`ease`. Hover appears at once. It fades out in `--dur` on buttons and cards, and goes at once on
+rows and nav items. A Button with `keyHint` is the one exception (2.5, SB-037): its key fades in
+and its label brightens in `--dur-hint`, both ways. Menus and popovers open with no animation.
+Under `prefers-reduced-motion` every transition is instant.
 
 Icons (DD-042). Bob adds no token for them: the sizes and the line are fixed in Icon, and the
 colour is `currentColor`.
