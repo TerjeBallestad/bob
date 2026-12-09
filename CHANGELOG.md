@@ -32,6 +32,13 @@ pointer. Makron and pm-board see it when they bump.
 - Keyboard focus on a control in the row gives the row the hover fill, and a done row comes back
   to full opacity, as on focus on the row itself.
 
+### Tooltip
+
+- A child that takes focus on an element inside it, as a ListRow with `check` or `actions`
+  does on its `list-row-main`, closes the tooltip when focus leaves that element. Before, Tab
+  from the row to an action in it left the row's tooltip open. A child that takes focus itself
+  (Button, IconButton, NavRow, a native element) behaves as in 2.4.
+
 ### CheckButton (new)
 
 - A 24px check control, as Sunsama's: an empty ring in the meta grey at rest, a green ring and

@@ -254,6 +254,66 @@ describe('ListRow check and actions (SB-040)', () => {
     expect(clickable.querySelector('.list-row-main')!.getAttribute('tabindex')).toBe('0');
   });
 
+  // A row's tooltip sits on the whole row, but focus lands on list-row-main. The keyboard path
+  // through a row is check, row, actions (SB-040 review of a76e61a).
+  describe("keyboard through a row in a Tooltip", () => {
+    const setup = () => {
+      vi.useFakeTimers();
+      const host = render(
+        <Bob.Tooltip label="Open SB-042">
+          <Bob.ListRow
+            id="SB-042"
+            title="x"
+            check={<Bob.CheckButton aria-label="Complete SB-042" />}
+            actions={<Bob.IconButton aria-label="Copy id" size="xs">⧉</Bob.IconButton>}
+            onClick={() => {}}
+          />
+        </Bob.Tooltip>,
+      );
+      const el = (sel: string) => host.querySelector<HTMLElement>(sel)!;
+      return { main: el('.list-row-main'), check: el('[aria-label="Complete SB-042"]'), copy: el('[aria-label="Copy id"]') };
+    };
+    const tips = () => [...document.querySelectorAll('[role="tooltip"]:not([data-closed])')].map((t) => t.textContent);
+    const tab = (el: HTMLElement, shift = false) => {
+      act(() => {
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: shift, bubbles: true }));
+        el.focus();
+      });
+      act(() => void vi.advanceTimersByTime(0));
+    };
+    afterEach(() => {
+      for (const unmount of mounted.splice(0)) unmount();
+      vi.useRealTimers();
+    });
+
+    it("Tab from the row to a plain action closes the row's tooltip and its description", () => {
+      const { main, copy } = setup();
+      tab(main);
+      expect(tips()).toEqual(['Open SB-042']);
+      expect(main.getAttribute('aria-describedby')).toBeTruthy();
+      tab(copy);
+      expect(tips()).toEqual([]);
+      expect(main.hasAttribute('aria-describedby')).toBe(false);
+    });
+
+    it('Shift+Tab from an action back to the row opens it again', () => {
+      const { main, copy } = setup();
+      tab(main);
+      tab(copy);
+      expect(tips()).toEqual([]);
+      tab(main, true);
+      expect(tips()).toEqual(['Open SB-042']);
+    });
+
+    it('Tab from the check to the row opens it', () => {
+      const { main, check } = setup();
+      tab(check);
+      expect(tips()).toEqual([]);
+      tab(main);
+      expect(tips()).toEqual(['Open SB-042']);
+    });
+  });
+
   it("keyboard focus on a control in a row's Tooltip does not open the row's tooltip; focus on the row does", () => {
     vi.useFakeTimers();
     try {

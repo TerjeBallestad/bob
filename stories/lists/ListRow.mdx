@@ -141,8 +141,8 @@ ListRow takes a `ref` to its `<div>` and passes other props (`aria-*`, `data-*`,
 it (2.4), so a [Tooltip](?path=/docs/core-tooltip--docs) can wrap it. `id` and `title` stay the
 row's content, not HTML attributes. A row with no `onClick` takes no focus, so its tooltip shows
 on hover only. On a row with `check` or `actions` the tooltip's description goes to the row's
-button, and it opens on keyboard focus on the row's button only, not on a control in the row
-(2.5). The pointer is another matter: over a control the pointer is still over the row, so the
+button. It opens on keyboard focus on the row's button only, not on a control in the row, and
+Tab from the row to a control closes it (2.5). The pointer is another matter: over a control the pointer is still over the row, so the
 row's tooltip shows there too. Give a control its own Tooltip, and keep the row's for the row.
 
 ## Accessibility

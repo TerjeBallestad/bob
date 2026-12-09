@@ -89,20 +89,34 @@ export function Tooltip({ label, keys, delay = 'toolbar', placement = 'top', ope
   const childProps = child.props as { onClick?: unknown; id?: unknown };
   // One ref callback for the life of the tooltip, so React does not detach and attach the
   // element on each render. It reads the current refs and id from `latest`.
-  const latest = React.useRef<{ triggerRef?: React.Ref<HTMLElement>; childRef?: React.Ref<HTMLElement>; triggerId?: string }>({});
+  const latest = React.useRef<{ triggerRef?: React.Ref<HTMLElement>; childRef?: React.Ref<HTMLElement>; triggerId?: string; el?: HTMLElement | null }>({});
   latest.current.childRef = childRefOf(child);
   const attach = React.useCallback((el: HTMLElement | null) => {
     const { triggerRef, childRef, triggerId } = latest.current;
+    latest.current.el = el;
     if (el && triggerId && !el.id) el.id = triggerId;
     setRef(triggerRef, el);
     setRef(childRef, el);
   }, []);
+  // A child may take focus on an element inside it, not on itself: a ListRow with check or
+  // actions (2.5) puts the focus handlers and aria-describedby on its list-row-main and keeps the
+  // trigger (and the tooltip's position) on the whole row. Base UI keeps the tooltip open while
+  // focus stays inside the trigger, so Tab from the row's button to an action in the row left it
+  // open (SB-040 review). When focus leaves the element that took it, Bob closes the tooltip. A
+  // child that takes focus on itself (Button, IconButton, NavRow, a native element) never gets
+  // here: Base UI's blur handles it, as in 2.4.
+  const onInnerBlur = (e: React.FocusEvent<HTMLElement>) => {
+    if (!isOpen || !closable || e.currentTarget === latest.current.el) return;
+    if (e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget)) return;
+    setShown(false);
+    change.current?.(false);
+  };
   const renderTrigger = (props: React.HTMLAttributes<HTMLElement> & { ref?: React.Ref<HTMLElement> }) => {
     const { id: triggerId, ref: triggerRef, onClick, ...trigger } = props;
     const merged = mergeProps<'div'>(
       childProps.onClick ? { ...trigger, onClick } : trigger,
       child.props as React.HTMLAttributes<HTMLElement>,
-      { 'aria-describedby': describedBy },
+      { 'aria-describedby': describedBy, onBlur: onInnerBlur },
     ) as Record<string, unknown>;
     latest.current.triggerRef = triggerRef;
     latest.current.triggerId = triggerId;
