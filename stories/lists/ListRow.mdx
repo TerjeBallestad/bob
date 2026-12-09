@@ -77,6 +77,13 @@ to keep the ids in line, as the story below does for the open rows.
 `list-row-title-done`, the strike line, is deprecated: ListRow no longer renders it, and 3.0
 removes the class.
 
+## With a tooltip
+
+ListRow takes a `ref` to its `<div>` and passes other props (`aria-*`, `data-*`, handlers) on to
+it (2.4), so a [Tooltip](?path=/docs/core-tooltip--docs) can wrap it. `id` and `title` stay the
+row's content, not HTML attributes. A row with no `onClick` takes no focus, so its tooltip shows
+on hover only.
+
 ## Accessibility
 
 - The row is a `<div>`: a screen reader reads status, id, title, meta and age in that order. The

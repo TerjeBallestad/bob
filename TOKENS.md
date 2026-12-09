@@ -322,6 +322,10 @@ Structure: `--sidebar-w` 226px · `--topbar-h` 44px · `--panel-inset` 8px (the 
 frame) · `--column-w` 272px and `--column-gap` 12px (a kanban column, and the gap between two).
 `--rail-w` 290px stays for an app's rail, but DD-039 has no rail that stays open.
 
+Layers (2.4): `--z-modal` 200 · `--z-menu` 300 (a Select's list) · `--z-toast` 400 ·
+`--z-tooltip` 500. A tooltip sits over a Modal, a menu and a toast. An app's own layer, such as a
+detail panel, stays under 200.
+
 Motion: `--dur-fast` .12s · `--dur` .15s · `--dur-slow` .18s, all `--ease` `ease`. Hover appears at
 once. It fades out in `--dur` on buttons and cards, and goes at once on rows and nav items. Menus
 and popovers open with no animation. Under `prefers-reduced-motion` every transition is instant.

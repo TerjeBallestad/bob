@@ -65,6 +65,12 @@ The 2.1 sidebar: a [StatusDot](?path=/docs/core-statusdot--docs) before the labe
 
 <Canvas of={Stories.WithDot} />
 
+## With a tooltip
+
+NavRow takes a `ref` to its `<button>` and passes other props (`aria-*`, `data-*`, handlers) on to
+it (2.4), so a [Tooltip](?path=/docs/core-tooltip--docs) can wrap it:
+`<Tooltip label="Inbox" keys={['G', 'I']} placement="right"><NavRow … /></Tooltip>`.
+
 ## Accessibility
 
 <Keys rows={[

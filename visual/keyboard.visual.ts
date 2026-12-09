@@ -500,7 +500,7 @@ test.describe('Tooltip', () => {
   // Base UI's Tooltip (SB-038). The Toolbar story holds Search and Filter (toolbar, 370ms) and
   // Calendar (rail, 1000ms). The tooltip renders in a portal at the end of <body>.
   const tip = (page: Page) => page.getByRole('tooltip');
-  const button = (page: Page, name: string) => page.getByRole('button', { name });
+  const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name });
 
   test.beforeEach(async ({ page }) => {
     await openStory(page, 'core-tooltip--toolbar');
@@ -600,6 +600,69 @@ test.describe('Tooltip', () => {
       await button(page, 'Search').tap();
       await page.waitForTimeout(800);
       await expect(tip(page)).toBeHidden({ timeout: 0 });
+    });
+  });
+
+  test('in a Modal, one Escape hides the tooltip and keeps the Modal and its draft; a second closes the Modal', async ({ page }) => {
+    // SB-042: Base UI's Tooltip and Dialog both took the first Escape, and the draft was lost.
+    await openStory(page, 'core-tooltip--in-modal-keyboard');
+    const dialog = page.getByRole('dialog', { name: 'New ticket' });
+    const field = dialog.getByRole('textbox', { name: 'Title' });
+    await field.click();
+    await field.fill('Weekly review, with notes');
+    await button(page, 'Attach a file').hover();
+    await expect(tip(page)).toHaveText('Attach a file·⌘U', { timeout: 1000 });
+    await expect(field).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(tip(page)).toBeHidden({ timeout: 100 });
+    await page.waitForTimeout(200);
+    await expect(dialog).toBeVisible();
+    await expect(field).toHaveValue('Weekly review, with notes');
+    await expect(field).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0, { timeout: 1000 });
+  });
+
+  test('over a Modal, the tooltip is on top: the point at its centre is the tooltip', async ({ page }) => {
+    await openStory(page, 'core-tooltip--in-modal');
+    await expect(tip(page)).toBeVisible();
+    const box = (await tip(page).boundingBox())!;
+    // The pointer passes through a tooltip (pointer-events: none), so the probe turns that off
+    // first; elementFromPoint then finds whatever paints on top.
+    const top = await page.evaluate(([x, y]) => {
+      const t = document.querySelector<HTMLElement>('[role="tooltip"]')!;
+      t.style.pointerEvents = 'auto';
+      return document.elementFromPoint(x, y)?.closest('[role="tooltip"]') != null;
+    }, [box.x + box.width / 2, box.y + box.height / 2]);
+    expect(top).toBe(true);
+  });
+
+  test('a NavRow and a ListRow show it on hover and on Tab, and are described by it', async ({ page }) => {
+    await openStory(page, 'core-tooltip--on-rows');
+    const nav = button(page, 'Inbox 4');
+    const row = button(page, /SB-042/);
+    await nav.hover();
+    await expect(tip(page)).toHaveText('Inbox·GI', { timeout: 1000 });
+    await expect(nav).toHaveAttribute('aria-describedby', (await tip(page).getAttribute('id'))!);
+    await row.hover();
+    await expect(tip(page)).toHaveText('Open SB-042·↵', { timeout: 1000 });
+    await expect(row).toHaveAttribute('aria-describedby', (await tip(page).getAttribute('id'))!);
+    await page.mouse.move(5, 5);
+    await expect(tip(page)).toBeHidden({ timeout: 50 });
+    await page.keyboard.press('Tab');
+    await expect(nav).toBeFocused();
+    await expect(tip(page)).toHaveText('Inbox·GI', { timeout: 100 });
+    await page.keyboard.press('Tab');
+    await expect(row).toBeFocused();
+    await expect(tip(page)).toHaveText('Open SB-042·↵', { timeout: 100 });
+  });
+
+  test.describe('on Linux', () => {
+    // The Playwright image is Linux. fixtures.ts says Mac unless a test asks for the real one.
+    test.use({ platform: 'native' });
+    test('⌘ reads Ctrl', async ({ page }) => {
+      await page.keyboard.press('Tab');
+      await expect(tip(page)).toHaveText('Search·CtrlK', { timeout: 100 });
     });
   });
 

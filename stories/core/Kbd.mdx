@@ -36,7 +36,8 @@ import { Lede, Facts, DoDont, Do, Dont } from '../docs/blocks';
 </Do>
 <Dont>
 
-- Show a Mac key (`⌘`) to Windows users with no other hint.
+- Write `Ctrl` for the command key. Write `⌘`: Bob shows it as Ctrl off a Mac.
+- Show another Mac-only key (`⌥`) to Windows users with no other hint.
 
 </Dont>
 </DoDont>
@@ -52,6 +53,13 @@ import { Lede, Facts, DoDont, Do, Dont } from '../docs/blocks';
 [Tooltip](?path=/docs/core-tooltip--docs) shows a shortcut (SB-037).
 
 <Canvas of={Stories.Sizes} />
+
+## Windows and Linux
+
+On Windows and Linux, Kbd shows `⌘` as Ctrl (2.4): `⌘` alone reads `Ctrl`, and `⌘K` reads
+`Ctrl+K`. Write the key as on a Mac, and Bob names it for the platform. It reads the platform
+when it renders, not at import. The server and the first render of a hydrated page show `⌘`,
+and the browser then shows its own key.
 
 ## Accessibility
 

@@ -44,11 +44,20 @@ function hover(el: HTMLElement) {
 }
 const wait = (ms: number) => act(() => void vi.advanceTimersByTime(ms));
 
+// happy-dom names no real platform ("X11; Darwin arm64"). Each test says Mac unless it sets another.
+function platform(name: string) {
+  vi.spyOn(navigator, 'platform', 'get').mockReturnValue(name);
+}
+
 describe('Tooltip', () => {
-  beforeEach(() => void vi.useFakeTimers());
+  beforeEach(() => {
+    vi.useFakeTimers();
+    platform('MacIntel');
+  });
   afterEach(() => {
     for (const unmount of mounted.splice(0)) unmount();
     vi.useRealTimers();
+    vi.restoreAllMocks();
   });
 
   for (const [delay, ms] of [['toolbar', 370], ['rail', 1000], [600, 600]] as const) {
@@ -265,5 +274,225 @@ describe('Tooltip', () => {
     expect(await place('bottom', 740)).toBe('top translate(314px, 730px)');
     expect(await place('left', 300)).toBe('left translate(290px, 314px)');
     vi.restoreAllMocks();
+  });
+
+  it('in a Modal, one Escape hides the tooltip and leaves the Modal open; a second closes the Modal (SB-042)', () => {
+    const onClose = vi.fn();
+    const host = document.body.appendChild(document.createElement('div'));
+    const root = createRoot(host);
+    act(() =>
+      root.render(
+        <Bob.Modal title="New ticket" onClose={onClose}>
+          <Bob.Input aria-label="Title" defaultValue="Weekly review" />
+          <Bob.Tooltip label="Attach a file">
+            <Bob.IconButton aria-label="Attach a file">
+              <svg viewBox="0 0 16 16" />
+            </Bob.IconButton>
+          </Bob.Tooltip>
+        </Bob.Modal>,
+      ),
+    );
+    mounted.push(() => (act(() => root.unmount()), host.remove()));
+    const field = document.querySelector<HTMLInputElement>('input[aria-label="Title"]')!;
+    const attach = document.querySelector<HTMLButtonElement>('button[aria-label="Attach a file"]')!;
+    act(() => field.focus());
+    hover(attach);
+    wait(370);
+    expect(tooltip()).not.toBeNull();
+    const escape = () => act(() => void field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
+    escape();
+    expect(tooltip()).toBeNull();
+    expect(onClose).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(field);
+    escape();
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('Escape with no tooltip showing goes on to the page', () => {
+    render(search());
+    const seen = vi.fn();
+    document.addEventListener('keydown', seen);
+    act(() => void document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
+    document.removeEventListener('keydown', seen);
+    expect(seen).toHaveBeenCalledTimes(1);
+  });
+
+  it('sits over a Modal: its positioner has tooltip-positioner, and bob.css puts that layer above the Modal\'s (SB-042)', () => {
+    render(search({ open: true }));
+    expect(tooltip()!.parentElement!.className).toContain('tooltip-positioner');
+    const css = readFileSync('dist/bob.css', 'utf8');
+    expect(css).toContain('.tooltip-positioner{z-index:var(--z-tooltip)}');
+    const z = (name: string) => Number(css.match(new RegExp(`--z-${name}:\\s*(\\d+)`))![1]);
+    expect(css).toMatch(/\.modal\{[^}]*z-index:var\(--z-modal\)/);
+    expect(z('tooltip')).toBeGreaterThan(Math.max(z('modal'), z('menu'), z('toast')));
+  });
+
+  for (const [name, set] of [
+    ['Windows', () => platform('Win32')],
+    ['Linux', () => platform('Linux x86_64')],
+    ['Windows (userAgentData)', () => void Object.defineProperty(navigator, 'userAgentData', { configurable: true, get: () => ({ platform: 'Windows' }) })],
+  ] as const) {
+    it(`on ${name}, ⌘ reads Ctrl: in a tooltip's chip and in a Kbd chord`, () => {
+      set();
+      try {
+        render(search({ open: true }));
+        expect([...tooltip()!.querySelectorAll('kbd')].map((k) => k.textContent)).toEqual(['Ctrl', 'K']);
+        const { host } = render(<Bob.Kbd>⌘K</Bob.Kbd>);
+        expect(host.textContent).toBe('Ctrl+K');
+      } finally {
+        delete (navigator as { userAgentData?: unknown }).userAgentData;
+      }
+    });
+  }
+
+  it('on a Mac, and in an iPad, ⌘ stays ⌘', () => {
+    for (const name of ['MacIntel', 'iPad']) {
+      platform(name);
+      const { host } = render(<Bob.Kbd>⌘K</Bob.Kbd>);
+      expect(host.textContent, name).toBe('⌘K');
+      for (const unmount of mounted.splice(0)) unmount();
+    }
+  });
+});
+
+describe('NavRow and ListRow as a Tooltip\'s control (SB-042)', () => {
+  beforeEach(() => void vi.useFakeTimers());
+  afterEach(() => {
+    for (const unmount of mounted.splice(0)) unmount();
+    vi.useRealTimers();
+  });
+
+  it('NavRow takes a ref to its <button>, passes aria-* and data-* on, and shows a Tooltip', () => {
+    const ref = React.createRef<HTMLButtonElement>();
+    const onClick = vi.fn();
+    const { host } = render(
+      <Bob.Tooltip label="Inbox" keys={['G', 'I']}>
+        <Bob.NavRow ref={ref} label="Inbox" onClick={onClick} aria-describedby="hint" data-testid="inbox" />
+      </Bob.Tooltip>,
+    );
+    const row = host.querySelector('button')!;
+    expect(ref.current).toBe(row);
+    expect(row.dataset.testid).toBe('inbox');
+    expect(row.className).toBe('nav-row');
+    hover(row);
+    wait(370);
+    expect(tooltip()?.textContent).toBe('Inbox·GI');
+    expect(row.getAttribute('aria-describedby')).toBe(`hint ${tooltip()!.id}`);
+    act(() => row.click());
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('ListRow takes a ref to its <div>, passes aria-* on, shows a Tooltip, and still opens on Enter', () => {
+    const ref = React.createRef<HTMLDivElement>();
+    const onClick = vi.fn();
+    const host = document.body.appendChild(document.createElement('div'));
+    const root = createRoot(host);
+    act(() =>
+      root.render(
+        <Bob.Tooltip label="Open SB-042">
+          <Bob.ListRow ref={ref} id="SB-042" title="The id counter" onClick={onClick} aria-label="SB-042 The id counter" />
+        </Bob.Tooltip>,
+      ),
+    );
+    mounted.push(() => (act(() => root.unmount()), host.remove()));
+    const row = host.querySelector<HTMLDivElement>('.list-row')!;
+    expect(ref.current).toBe(row);
+    expect(row.getAttribute('aria-label')).toBe('SB-042 The id counter');
+    expect(row.getAttribute('role')).toBe('button');
+    hover(row);
+    wait(370);
+    expect(tooltip()?.textContent).toBe('Open SB-042');
+    expect(row.getAttribute('aria-describedby')).toBe(tooltip()!.id);
+    act(() => void row.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })));
+    expect(onClick).toHaveBeenCalledTimes(1);
+    act(() => row.click());
+    expect(onClick).toHaveBeenCalledTimes(2);
+  });
+
+  it('a passive ListRow (no onClick, no id) stays passive: no role, no tabindex, no id text; its <div> carries the trigger id', () => {
+    const host = document.body.appendChild(document.createElement('div'));
+    const root = createRoot(host);
+    act(() =>
+      root.render(
+        <Bob.Tooltip label="Hi">
+          <Bob.ListRow title="x" />
+        </Bob.Tooltip>,
+      ),
+    );
+    mounted.push(() => (act(() => root.unmount()), host.remove()));
+    const row = host.querySelector<HTMLDivElement>('.list-row')!;
+    expect(row.hasAttribute('role')).toBe(false);
+    expect(row.hasAttribute('tabindex')).toBe(false);
+    expect(row.querySelector('.list-row-id')!.textContent).toBe('');
+    expect(row.id).toMatch(/^base-ui-/);
+    hover(row);
+    wait(370);
+    expect(tooltip()?.textContent).toBe('Hi');
+  });
+
+  it('a ListRow with an id keeps it as its text, and its <div> carries the trigger id', () => {
+    const host = document.body.appendChild(document.createElement('div'));
+    const root = createRoot(host);
+    act(() =>
+      root.render(
+        <Bob.Tooltip label="Hi">
+          <Bob.ListRow id="SB-042" title="x" onClick={() => {}} />
+        </Bob.Tooltip>,
+      ),
+    );
+    mounted.push(() => (act(() => root.unmount()), host.remove()));
+    const row = host.querySelector<HTMLDivElement>('.list-row')!;
+    expect(row.querySelector('.list-row-id')!.textContent).toBe('SB-042');
+    expect(row.id).toMatch(/^base-ui-/);
+    expect(row.getAttribute('role')).toBe('button');
+  });
+
+  it('a native control keeps its own id', () => {
+    const { trigger } = render(
+      <Bob.Tooltip label="Archive">
+        <button id="archive">Archive</button>
+      </Bob.Tooltip>,
+    );
+    expect(trigger.id).toBe('archive');
+  });
+});
+
+describe('a controlled tooltip in a Modal (SB-042 review)', () => {
+  beforeEach(() => void vi.useFakeTimers());
+  afterEach(() => {
+    for (const unmount of mounted.splice(0)) unmount();
+    vi.useRealTimers();
+  });
+
+  it('with open and onOpenChange, one Escape closes only the tooltip; a second closes the Modal', () => {
+    const onClose = vi.fn();
+    function Controlled() {
+      const [open, setOpen] = React.useState(false);
+      return (
+        <Bob.Modal title="New ticket" onClose={onClose}>
+          <Bob.Input aria-label="Title" />
+          <Bob.Tooltip label="Attach a file" open={open} onOpenChange={setOpen}>
+            <Bob.IconButton aria-label="Attach a file">
+              <svg viewBox="0 0 16 16" />
+            </Bob.IconButton>
+          </Bob.Tooltip>
+        </Bob.Modal>
+      );
+    }
+    const host = document.body.appendChild(document.createElement('div'));
+    const root = createRoot(host);
+    act(() => root.render(<Controlled />));
+    mounted.push(() => (act(() => root.unmount()), host.remove()));
+    const field = document.querySelector<HTMLInputElement>('input[aria-label="Title"]')!;
+    act(() => field.focus());
+    hover(document.querySelector<HTMLButtonElement>('button[aria-label="Attach a file"]')!);
+    wait(370);
+    expect(tooltip()).not.toBeNull();
+    const escape = () => act(() => void field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
+    escape();
+    expect(tooltip()).toBeNull();
+    expect(onClose).not.toHaveBeenCalled();
+    escape();
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 });

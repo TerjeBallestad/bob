@@ -1,5 +1,54 @@
 # Changelog
 
+## 2.4.0
+
+A minor version: fixes found when pm-board and Makron moved to the 2.3 Tooltip (SB-042). It is
+minor, not a patch, because it adds layer tokens, and a ref and optional props on NavRow and
+ListRow. No prop or token is removed or renamed. Makron and pm-board see it when they bump, and
+can then drop their BOB GAP workarounds.
+
+### Tooltip
+
+- Escape in a Modal closes only the tooltip. Before, a tooltip shown by hover, with focus in the
+  Modal's field, closed on one Escape and the Modal closed with it, so the draft was lost. While
+  the tooltip shows, Bob takes Escape first and stops it. A second Escape reaches the Modal. An
+  app that holds `open` and listens with `onOpenChange` gets the same: Bob calls
+  `onOpenChange(false)` and stops the Escape. A tooltip forced open with `open` alone leaves
+  Escape alone.
+- A tooltip that shows takes the first Escape anywhere on the page, by design: an app's global
+  Escape handler, or an open Select list, gets the second one.
+- Tooltip no longer adds a click handler to a control that has none, and it puts its trigger id
+  on the element itself, not in the child's `id` prop. A child with its own `id` keeps it.
+- The tooltip sits over a Modal, a Select's list and a toast. Its positioner has the new class
+  `tooltip-positioner`, at `--z-tooltip`. pm-board's z-index 500 in app.css can go.
+
+### Layer tokens (new)
+
+- `--z-modal` 200, `--z-menu` 300, `--z-toast` 400, `--z-tooltip` 500. The Modal, the Select list
+  and the toast stack take them, at the values they had.
+
+### NavRow and ListRow
+
+- Both take a `ref` (NavRow to its `<button>`, ListRow to its `<div>`) and pass other props
+  (`aria-*`, `data-*`, `className`, handlers) on to it, as Button does since 2.3. A Tooltip can
+  wrap them. ListRow's `id` and `title` stay its content, not HTML attributes.
+- In a Tooltip, a ListRow with no `onClick` stays a plain row: no `role="button"`, no tab stop,
+  and no generated id as its text.
+- A ListRow opened with Enter or Space now passes the key event to `onClick`. An `onClick` that
+  takes no argument sees no change.
+
+### Kbd
+
+- On Windows and Linux, `⌘` reads Ctrl: `⌘` alone shows `Ctrl`, `⌘K` shows `Ctrl+K`. This
+  reaches a Tooltip's key chips too. Kbd reads the platform when it renders, never at import: the
+  server and the first render of a hydrated page show `⌘`.
+
+### Docs
+
+- Introduction: the CSS code block after "Add one line after your Tailwind import" starts on its
+  own line, so it renders as code.
+- Tooltip stories: On rows, In modal, and In modal keyboard.
+
 ## 2.3.0
 
 A minor version: a Tooltip (SB-038), measured on Sunsama's (SB-037). Shortcuts show on hover,

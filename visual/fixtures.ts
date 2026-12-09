@@ -12,7 +12,22 @@ import { openStory as openStoryOnly } from './story';
 // (visual/fonts/, the build the baselines were taken with), so no test reads the network.
 const FONTS = join(import.meta.dirname, 'fonts');
 
-export const test = base.extend<{ fonts: void }>({
+// Kbd shows ⌘ as Ctrl off a Mac (2.4), and the Playwright image is Linux. The screenshots show
+// the keys as written, as on Terje's Mac: each page says it is a Mac unless a test sets
+// `platform: 'native'` to see the Linux one.
+export const test = base.extend<{ fonts: void; platform: 'mac' | 'native'; platformScript: void }>({
+  platform: ['mac', { option: true }],
+  platformScript: [
+    async ({ page, platform }, use) => {
+      if (platform === 'mac')
+        await page.addInitScript(() => {
+          Object.defineProperty(Navigator.prototype, 'platform', { get: () => 'MacIntel' });
+          Object.defineProperty(Navigator.prototype, 'userAgentData', { get: () => undefined });
+        });
+      await use();
+    },
+    { auto: true },
+  ],
   fonts: [
     async ({ page }, use) => {
       await page.route('https://fonts.googleapis.com/**', (route) =>

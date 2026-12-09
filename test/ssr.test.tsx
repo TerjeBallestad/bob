@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { renderToString } from 'react-dom/server';
+import * as Bob from '@terjeballestad/bob';
 import { samples } from './samples';
 
 // Server rendering, in Node with no DOM. render.test.tsx and tailwind.test.tsx render in
@@ -14,5 +15,16 @@ describe('server rendering', () => {
       expect(typeof html).toBe('string');
       if (name !== 'Modal') expect(html.length).toBeGreaterThan(0);
     });
+  }
+});
+
+// The server renders the keys as written, so a hydrated page matches it; the browser then shows
+// Ctrl off a Mac. Node has a navigator of its own: here it says Linux, and Kbd must not read it.
+it('Kbd renders ⌘ as written on the server, whatever the server runs on (2.4)', () => {
+  vi.stubGlobal('navigator', { platform: 'Linux x86_64', userAgent: 'Node' });
+  try {
+    expect(renderToString(<Bob.Kbd>⌘K</Bob.Kbd>)).toBe('<kbd class="kbd">⌘K</kbd>');
+  } finally {
+    vi.unstubAllGlobals();
   }
 });

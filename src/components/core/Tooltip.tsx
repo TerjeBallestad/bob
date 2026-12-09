@@ -1,5 +1,6 @@
 import React from 'react';
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
+import { mergeProps } from '@base-ui/react/merge-props';
 import { Kbd } from './Kbd';
 
 /** How long the pointer rests on the control before the tooltip shows (SB-037): `toolbar` 370ms,
@@ -30,7 +31,8 @@ export interface TooltipProps {
   /** Holds it open or closed, for a story or a test. Leave it out and Bob opens it on hover and
    *  on keyboard focus. */
   open?: boolean;
-  /** Called when it would open or close. */
+  /** Called when it would open or close. With `open`, Escape calls it with false and goes no
+   *  further, as for a tooltip Bob holds. */
   onOpenChange?: (open: boolean) => void;
   /** One focusable element: a Button, an IconButton or a native element. It must take a ref and
    *  pass its other props on to the DOM, as Bob's buttons do. */
@@ -55,25 +57,77 @@ export function Tooltip({ label, keys, delay = 'toolbar', placement = 'top', ope
   // control already has stays first.
   const own = (child.props as { 'aria-describedby'?: string })['aria-describedby'];
   const describedBy = [own, isOpen ? id : undefined].filter(Boolean).join(' ') || undefined;
+  const change = React.useRef(onOpenChange);
+  change.current = onOpenChange;
+  // Bob can close it: it holds the state, or the app does and listens with onOpenChange. A
+  // tooltip forced open with `open` alone stays open, and leaves Escape alone.
+  const closable = open === undefined || onOpenChange != null;
+
+  // Escape closes the tooltip and nothing else (SB-042). Base UI's Tooltip and Dialog each listen
+  // for Escape on the document, so in a Modal one Escape closed both and lost the draft. While the
+  // tooltip shows, Bob takes Escape first, on the window in the capture phase, and stops it there.
+  // A second Escape reaches the Modal.
+  React.useEffect(() => {
+    if (!isOpen || !closable) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.isComposing) return;
+      e.stopPropagation();
+      setShown(false);
+      change.current?.(false);
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [isOpen, closable]);
+
+  // The control's own props, as the app wrote them. Base UI's Trigger adds its handlers, its ref
+  // and an id. Bob passes them on with two changes (SB-042 review):
+  // - No onClick on a child that has none. Bob's rows and cards read onClick as "this is a
+  //   control" (role="button", tabindex), so a passive ListRow became a fake button. A press
+  //   still cancels a pending open, through onPointerDown.
+  // - The trigger id goes on the DOM element, not into the `id` prop: ListRow's `id` is its text.
+  //   A child with its own id keeps it, as before.
+  const childProps = child.props as { onClick?: unknown; id?: unknown };
+  // One ref callback for the life of the tooltip, so React does not detach and attach the
+  // element on each render. It reads the current refs and id from `latest`.
+  const latest = React.useRef<{ triggerRef?: React.Ref<HTMLElement>; childRef?: React.Ref<HTMLElement>; triggerId?: string }>({});
+  latest.current.childRef = childRefOf(child);
+  const attach = React.useCallback((el: HTMLElement | null) => {
+    const { triggerRef, childRef, triggerId } = latest.current;
+    if (el && triggerId && !el.id) el.id = triggerId;
+    setRef(triggerRef, el);
+    setRef(childRef, el);
+  }, []);
+  const renderTrigger = (props: React.HTMLAttributes<HTMLElement> & { ref?: React.Ref<HTMLElement> }) => {
+    const { id: triggerId, ref: triggerRef, onClick, ...trigger } = props;
+    const merged = mergeProps<'div'>(
+      childProps.onClick ? { ...trigger, onClick } : trigger,
+      child.props as React.HTMLAttributes<HTMLElement>,
+      { 'aria-describedby': describedBy },
+    ) as Record<string, unknown>;
+    latest.current.triggerRef = triggerRef;
+    latest.current.triggerId = triggerId;
+    merged.ref = attach;
+    return React.cloneElement(child, merged);
+  };
 
   return (
+    // Bob holds the open state, so its Escape handler can close it.
     <TooltipPrimitive.Root
-      open={open}
+      open={isOpen}
       onOpenChange={(next) => {
         setShown(next);
         onOpenChange?.(next);
       }}
       disableHoverablePopup
     >
-      {/* The child's own props win over the Trigger's in Base UI's merge, so the link goes on
-          the child itself. */}
       <TooltipPrimitive.Trigger
-        render={React.cloneElement(child, { 'aria-describedby': describedBy } as React.HTMLAttributes<HTMLElement>)}
+        render={renderTrigger}
         delay={ms}
         closeDelay={0}
       />
       <TooltipPrimitive.Portal>
-        <TooltipPrimitive.Positioner side={placement} sideOffset={OFFSET}>
+        {/* tooltip-positioner lifts it over a Modal, a menu and a toast (--z-tooltip). */}
+        <TooltipPrimitive.Positioner className="tooltip-positioner" side={placement} sideOffset={OFFSET}>
           <TooltipPrimitive.Popup id={id} role="tooltip" className="tooltip">
             <span>{label}</span>
             {keys && keys.length > 0 && (
@@ -93,4 +147,16 @@ export function Tooltip({ label, keys, delay = 'toolbar', placement = 'top', ope
       </TooltipPrimitive.Portal>
     </TooltipPrimitive.Root>
   );
+}
+
+// The child's own ref: a prop since React 19, a field of the element before.
+function childRefOf(child: React.ReactElement): React.Ref<HTMLElement> | undefined {
+  return Number(React.version.split('.')[0]) >= 19
+    ? (child.props as { ref?: React.Ref<HTMLElement> }).ref
+    : (child as unknown as { ref?: React.Ref<HTMLElement> }).ref;
+}
+
+function setRef(ref: React.Ref<HTMLElement> | undefined, el: HTMLElement | null) {
+  if (typeof ref === 'function') ref(el);
+  else if (ref) (ref as React.MutableRefObject<HTMLElement | null>).current = el;
 }

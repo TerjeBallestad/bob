@@ -50,6 +50,13 @@
   --dur-fast: 0.12s; /* @kind other */
   --dur: 0.15s; /* @kind other */
   --dur-slow: 0.18s; /* @kind other */
+  /* Layers: what floats over what (2.4). A Modal covers the page, a Select's list and a toast sit
+     over a Modal, and a tooltip sits over them all. An app's own layer (a detail panel) stays
+     under 200. */
+  --z-modal: 200; /* @kind other */
+  --z-menu: 300; /* @kind other */
+  --z-toast: 400; /* @kind other */
+  --z-tooltip: 500; /* @kind other */
   /* Keyboard focus: an --outline-focus ring (src/tokens/base.css) */
   --focus-ring-width: 1px;
   --focus-ring-offset: 2px;

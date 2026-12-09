@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button, IconButton, Tooltip } from '../../src';
-import { Calendar, Ellipsis, Filter, Link, Plus, Search } from 'lucide-react';
+import { useState } from 'react';
+import { Button, IconButton, Input, ListRow, Modal, NavRow, Tooltip } from '../../src';
+import { Calendar, Ellipsis, Filter, Inbox, Link, Paperclip, Plus, Search } from 'lucide-react';
 
 // The stories show the tooltip held open (`open`), so the screenshot has it. Toolbar is the one
 // left to the pointer and the keyboard: visual/keyboard.visual.ts hovers and tabs through it.
@@ -132,4 +133,62 @@ export const Controls: StoryObj = {
       </Tooltip>
     </div>
   ),
+};
+
+/** NavRow and ListRow take a ref and pass their props on (2.4), so a Tooltip wraps them as it
+ *  wraps a Button. visual/keyboard.visual.ts hovers and tabs to each. */
+export const OnRows: StoryObj = {
+  render: () => (
+    <div className="flex w-[480px] flex-col gap-4">
+      <div className="w-[226px] rounded-xl surface-panel p-2">
+        <Tooltip label="Inbox" keys={['G', 'I']} placement="right">
+          <NavRow label="Inbox" icon={Inbox} count={4} onClick={() => {}} />
+        </Tooltip>
+      </div>
+      <div className="rounded-xl surface-panel py-1">
+        <Tooltip label="Open SB-042" keys={['↵']}>
+          <ListRow id="SB-042" title="The id counter refuses a second SB-042" age="2d" onClick={() => {}} />
+        </Tooltip>
+      </div>
+    </div>
+  ),
+};
+
+function ModalWithTooltip({ open: forced }: { open?: boolean }) {
+  const [open, setOpen] = useState(true);
+  return (
+    <div className="grid h-screen place-items-center">
+      <Button onClick={() => setOpen(true)}>Open</Button>
+      <Modal
+        open={open}
+        title="New ticket"
+        onClose={() => setOpen(false)}
+        footer={
+          <>
+            <Tooltip label="Attach a file" keys={['⌘', 'U']} open={forced}>
+              <IconButton aria-label="Attach a file" icon={Paperclip} />
+            </Tooltip>
+            <Button size="sm">Create</Button>
+          </>
+        }
+      >
+        <Input aria-label="Title" defaultValue="Weekly review" />
+      </Modal>
+    </div>
+  );
+}
+
+/** Over a Modal: the tooltip sits above it (--z-tooltip, 2.4). */
+export const InModal: StoryObj = {
+  parameters: { layout: 'fullscreen' },
+  render: () => <ModalWithTooltip open />,
+};
+
+/** In a Modal, left to the pointer and the keyboard. With focus in the field and the pointer on
+ *  the paperclip, one Escape hides the tooltip and the Modal stays; a second Escape closes the
+ *  Modal (2.4). visual/keyboard.visual.ts checks it. */
+export const InModalKeyboard: StoryObj = {
+  name: 'In modal keyboard',
+  parameters: { layout: 'fullscreen' },
+  render: () => <ModalWithTooltip />,
 };

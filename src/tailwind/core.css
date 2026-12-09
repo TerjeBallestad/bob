@@ -472,6 +472,10 @@
     visibility: hidden;
   }
 }
+/* The positioner Base UI places at the end of <body>: over a Modal, a menu and a toast (SB-042). */
+@utility tooltip-positioner {
+  z-index: var(--z-tooltip);
+}
 @utility tooltip-keys {
   display: inline-flex;
   flex-shrink: 0;

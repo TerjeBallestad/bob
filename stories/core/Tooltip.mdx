@@ -12,7 +12,7 @@ import { Lede, Facts, DoDont, Do, Dont, Keys } from '../docs/blocks';
   ['Import', "import { Tooltip } from '@terjeballestad/bob'"],
   ['Renders', 'Your control, unchanged; on hover or focus, a role="tooltip" <div> in a portal at the end of <body>'],
   ['Built on', 'Base UI Tooltip (@base-ui/react)'],
-  ['Classes', 'tooltip  tooltip-keys  kbd-md'],
+  ['Classes', 'tooltip  tooltip-positioner  tooltip-keys  kbd-md'],
 ]} />
 
 <Canvas of={Stories.Default} />
@@ -31,10 +31,15 @@ import { Search } from 'lucide-react';
 ```
 
 The child is one focusable element that takes a ref and passes its other props on: a Button, an
-IconButton, a native `<button>` or a link. Tooltip adds its handlers and `aria-describedby` to it,
-and the child keeps its own ref.
+IconButton, a NavRow, a ListRow, a native `<button>` or a link. Tooltip adds its handlers and
+`aria-describedby` to it, and the child keeps its own ref.
 
 <Canvas of={Stories.Controls} />
+
+A NavRow and a ListRow with `onClick` are controls too (2.4). A ListRow with no `onClick` takes
+no focus, so its tooltip shows on hover only.
+
+<Canvas of={Stories.OnRows} />
 
 ## When to use
 
@@ -55,7 +60,8 @@ and the child keeps its own ref.
 <Do>
 
 - Name the action as the control's label does: **Search**, **Filter**, **New ticket**.
-- Write each key as printed on the keyboard, one per item: `['⇧', 'F']`.
+- Write each key as printed on a Mac keyboard, one per item: `['⇧', 'F']`. Bob shows `⌘` as Ctrl
+  on Windows and Linux.
 - Bind the shortcut in the app before you show it.
 
 </Do>
@@ -94,7 +100,10 @@ from the control. With no room on that side, it flips to the other one.
 <Canvas of={Stories.Flip} story={{ inline: false, height: '120px' }} />
 
 It renders in a portal at the end of `<body>`, so a parent's `overflow` does not clip it. A test
-that looks for it must search the whole page.
+that looks for it must search the whole page. Its layer is `--z-tooltip` (500), over a Modal, a
+Select's list and a toast (2.4).
+
+<Canvas of={Stories.InModal} story={{ inline: false, height: '360px' }} />
 
 ## Look and motion
 
@@ -111,7 +120,7 @@ setting. `open` holds it open, for a story or a test.
 
 <Keys rows={[
   ['Tab', 'Moves focus to the control and shows its tooltip at once.'],
-  ['Escape', 'Hides the tooltip. Focus stays on the control.'],
+  ['Escape', "Hides the tooltip. Focus stays where it is. Nothing else sees this Escape: in a Modal, the Modal stays open, and a second Escape closes it. An app's own Escape handler, or an open Select list, also gets only the second one."],
 ]} />
 
 - The tooltip is `role="tooltip"`. While it shows, the control's `aria-describedby` names it,

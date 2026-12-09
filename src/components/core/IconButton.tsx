@@ -21,7 +21,7 @@ export interface IconButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLBut
 // It is a Button underneath: btn and btn-ghost give it the hover fill, the focus ring and the
 // disabled look. Like Button, it never submits a form unless the app says type="submit". It takes
 // a ref to its <button> (2.3), so it can be a Tooltip's trigger.
-export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
+export const IconButton = /* @__PURE__ */ React.forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
   { size = 'sm', icon, className, children, type, ...rest },
   ref,
 ) {

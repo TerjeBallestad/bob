@@ -5,7 +5,7 @@
   position: fixed;
   inset: 0;
   background: var(--bg-scrim-modal);
-  z-index: 200;
+  z-index: var(--z-modal);
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -182,7 +182,7 @@
   bottom: 16px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 400;
+  z-index: var(--z-toast);
   display: flex;
   flex-direction: column-reverse;
   gap: 8px;
