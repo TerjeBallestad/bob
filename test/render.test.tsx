@@ -7,11 +7,28 @@ import { createRoot } from 'react-dom/client';
 import { renderHtml, samples } from './samples';
 const css = readFileSync('dist/bob.css', 'utf8');
 
+/** A selector list split at its top-level commas: `:is(a,b) c, d` is two selectors. */
+function splitSelectors(list: string): string[] {
+  const out: string[] = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < list.length; i++) {
+    if (list[i] === '(') depth++;
+    else if (list[i] === ')') depth--;
+    else if (list[i] === ',' && depth === 0) {
+      out.push(list.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  out.push(list.slice(start).trim());
+  return out;
+}
+
 /** The declarations of every rule in the built bob.css whose selector list holds `selector`
  *  exactly. The minifier may merge two rules with the same body into one selector list. */
 export function declarations(selector: string): string {
   return [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
-    .filter((m) => m[1].split(',').map((s) => s.trim()).includes(selector))
+    .filter((m) => splitSelectors(m[1]).includes(selector))
     .map((m) => m[2])
     .join(';');
 }
@@ -217,8 +234,7 @@ describe('Card and ListRow: focus and selected (DD-041)', () => {
 
   it('ListRow focus is the hover fill and a 1px inset accent line, not a ring; a done row comes back to full opacity', () => {
     expect(declarations('.list-row:focus-visible')).toBe('box-shadow:inset 0 0 0 var(--focus-ring-width) var(--outline-focus);outline:none');
-    // 2.5: focus also brightens the quiet meta, as hover does (SB-040).
-    expect(declarations('.list-row:focus-visible:not(.list-row-selected)')).toBe('background-color:var(--surface-hover,var(--bg-panel-hover));--text-muted:var(--text-secondary)');
+    expect(declarations('.list-row:focus-visible:not(.list-row-selected)')).toBe('background-color:var(--surface-hover,var(--bg-panel-hover))');
     expect(declarations('.list-row-done:focus-visible')).toBe('opacity:1');
   });
 });

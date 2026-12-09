@@ -733,14 +733,19 @@ test.describe('ListRow hover slots (SB-040)', () => {
     await page.keyboard.press('Tab');
     await page.keyboard.press('Enter');
     expect(await counts(page)).toEqual({ row: 1, action: 0 });
+    // Space opens it too, and does not scroll the page.
+    await page.keyboard.press(' ');
+    expect(await counts(page)).toEqual({ row: 2, action: 0 });
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
     await page.keyboard.press('Tab');
     await page.keyboard.press('Enter');
-    expect(await counts(page)).toEqual({ row: 1, action: 1 });
+    expect(await counts(page)).toEqual({ row: 2, action: 1 });
     await page.locator('#slots-rest .list-row-title').hover();
     await page.locator('#slots-rest').getByRole('button', { name: 'Open in a new tab' }).click();
-    expect(await counts(page)).toEqual({ row: 1, action: 2 });
+    expect(await counts(page)).toEqual({ row: 2, action: 2 });
     await page.locator('#slots-rest').getByRole('checkbox').click();
-    expect(await counts(page)).toEqual({ row: 1, action: 3 });
+    expect(await counts(page)).toEqual({ row: 2, action: 3 });
   });
 
   test('at rest the meta is the meta grey and the flag 50%; under the pointer the secondary grey and full', async ({ page }) => {
@@ -756,10 +761,21 @@ test.describe('ListRow hover slots (SB-040)', () => {
     await expect(check).toHaveCSS('color', 'rgb(144, 145, 147)');
     await page.keyboard.press('Tab');
     await expect(check).toBeFocused();
-    // The row has focus inside it, so the meta grey is the secondary grey; still not green.
-    await expect(check).toHaveCSS('color', 'rgb(158, 159, 162)');
+    // Only the id, meta and age brighten: the check keeps the meta grey, and is not green.
+    await expect(check).toHaveCSS('color', 'rgb(144, 145, 147)');
+    await expect(page.locator('#slots-rest .list-row-id')).toHaveCSS('color', 'rgb(158, 159, 162)');
     await check.hover();
     await expect(check).toHaveCSS('color', 'rgb(70, 194, 136)');
+  });
+});
+
+test.describe('ListRow hover slots on a touch screen (SB-040)', () => {
+  // A coarse pointer, as on a phone or a laptop with a touch screen: nothing invisible takes a tap.
+  test.use({ hasTouch: true });
+  test('the controls show at rest', async ({ page }) => {
+    await openStory(page, 'lists-states--hover-slots');
+    expect(await page.evaluate(() => matchMedia('(any-pointer: coarse)').matches)).toBe(true);
+    await expect(page.locator('#slots-rest .list-row-actions')).toHaveCSS('opacity', '1');
   });
 });
 

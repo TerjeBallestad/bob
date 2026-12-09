@@ -3,13 +3,31 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import React, { act } from 'react';
 import { readFileSync } from 'node:fs';
 import { createRoot } from 'react-dom/client';
+import { renderToStaticMarkup } from 'react-dom/server';
 import * as Bob from '@terjeballestad/bob';
 
 const css = readFileSync('dist/bob.css', 'utf8');
+
+/** A selector list split at its top-level commas: `:is(a,b) c, d` is two selectors. */
+function splitSelectors(list: string): string[] {
+  const out: string[] = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < list.length; i++) {
+    if (list[i] === '(') depth++;
+    else if (list[i] === ')') depth--;
+    else if (list[i] === ',' && depth === 0) {
+      out.push(list.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  out.push(list.slice(start).trim());
+  return out;
+}
 // As render.test.tsx's: the declarations of every rule whose selector list holds `selector`.
 function declarations(selector: string, from = css): string {
   return [...from.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
-    .filter((m) => m[1].split(',').map((s) => s.trim()).includes(selector))
+    .filter((m) => splitSelectors(m[1]).includes(selector))
     .map((m) => m[2])
     .join(';');
 }
@@ -131,10 +149,10 @@ describe('ListRow check and actions (SB-040)', () => {
     expect(canceled.querySelector('.list-row-status .status-shape-canceled')).not.toBeNull();
   });
 
-  it('a row with no onClick has no button; its slots still render', () => {
+  it('a row with no onClick has no button; its slots still render, and aria-current is on its content', () => {
     const { row } = renderRow({ onClick: undefined, selected: true });
     expect(row.querySelector('[role="button"]')).toBeNull();
-    expect(row.getAttribute('aria-current')).toBe('true');
+    expect(row.querySelector('.list-row-main')!.getAttribute('aria-current')).toBe('true');
     expect(row.querySelector('.list-row-actions button')).not.toBeNull();
   });
 
@@ -163,20 +181,116 @@ describe('ListRow check and actions (SB-040)', () => {
     }
   });
 
-  it('a row with no check and no actions renders as in 2.4', () => {
-    const host = render(<Bob.ListRow id="SB-042" title="x" onClick={() => {}} />);
-    const r = host.querySelector('.list-row')!;
-    expect(r.getAttribute('role')).toBe('button');
-    expect(r.querySelector('.list-row-main')).toBeNull();
+  // The markup of these two rows from the published 2.4.0 package (renderToStaticMarkup).
+  const MARKUP_2_4 = {
+    clickable: "<div aria-current=\"true\" aria-label=\"SB-042\" data-testid=\"r\" tabindex=\"0\" role=\"button\" class=\"list-row list-row-done list-row-selected x\"><span class=\"list-row-status\"><svg role=\"img\" aria-label=\"Done\" viewBox=\"0 0 14 14\" width=\"14\" height=\"14\" focusable=\"false\" class=\"status-shape status-shape-done\"><mask id=\"bob-status-R1\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"14\" height=\"14\"><rect width=\"14\" height=\"14\" fill=\"white\"></rect><path d=\"M11 4.25 5.5 9.75 3 7.25\" fill=\"none\" stroke=\"black\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></mask><circle cx=\"7\" cy=\"7\" r=\"6.75\" fill=\"currentColor\" mask=\"url(#bob-status-R1)\"></circle></svg></span><span class=\"list-row-id\">SB-042</span><span class=\"list-row-title\">The id counter</span><span class=\"list-row-meta\">09:30</span><span class=\"list-row-age\">2d</span></div>",
+    passive: "<div aria-current=\"true\" class=\"list-row list-row-done list-row-selected\"><span class=\"list-row-status\"><svg role=\"img\" aria-label=\"Done\" viewBox=\"0 0 14 14\" width=\"14\" height=\"14\" focusable=\"false\" class=\"status-shape status-shape-done\"><mask id=\"bob-status-R1\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"14\" height=\"14\"><rect width=\"14\" height=\"14\" fill=\"white\"></rect><path d=\"M11 4.25 5.5 9.75 3 7.25\" fill=\"none\" stroke=\"black\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></mask><circle cx=\"7\" cy=\"7\" r=\"6.75\" fill=\"currentColor\" mask=\"url(#bob-status-R1)\"></circle></svg></span><span class=\"list-row-id\">SB-042</span><span class=\"list-row-title\">The id counter</span></div>",
+  };
+  it('a row with no check and no actions, or with them false or null, renders exactly as in 2.4.0', () => {
+    for (const slots of [{}, { check: false, actions: false }, { check: null, actions: null }, { check: undefined, actions: false }]) {
+      const clickable = (
+        <Bob.ListRow id="SB-042" title="The id counter" meta="09:30" age="2d" selected done onClick={() => {}} aria-label="SB-042" data-testid="r" className="x" tabIndex={-1} role="link" {...slots} />
+      );
+      const passive = <Bob.ListRow id="SB-042" title="The id counter" done selected {...slots} />;
+      expect(renderToStaticMarkup(clickable), JSON.stringify(slots)).toBe(MARKUP_2_4.clickable);
+      expect(renderToStaticMarkup(passive), JSON.stringify(slots)).toBe(MARKUP_2_4.passive);
+    }
   });
 
-  it('quiet meta brightens under the pointer and on focus, with no transition (DD-039)', () => {
-    expect(declarations('.list-row:has(:focus-visible):not(.list-row-selected)')).toContain('--text-muted:var(--text-secondary)');
-    expect(declarations('.list-row:hover:not(.list-row-selected)')).toContain('--text-muted:var(--text-secondary)');
+  it('quiet meta brightens under the pointer and on focus, in the id, meta and age only, with no transition (DD-039)', () => {
+    const on = ':is(.list-row:hover:not(.list-row-selected),.list-row:focus-visible:not(.list-row-selected),.list-row:has(:focus-visible):not(.list-row-selected))';
+    for (const part of ['.list-row-id', '.list-row-meta', '.list-row-age']) expect(declarations(`${on} ${part}`), part).toBe('--text-muted:var(--text-secondary)');
+    // Nothing sets it on the row itself, so a status shape, a CheckButton and the app's content keep the meta grey.
+    expect(css.match(/--text-muted:var\(--text-secondary\)/g)).toHaveLength(1);
+    for (const c of ['.list-row:hover:not(.list-row-selected)', '.list-row:has(:focus-visible):not(.list-row-selected)', '.list-row:focus-visible:not(.list-row-selected)'])
+      expect(declarations(c), c).not.toContain('--text-muted');
     expect(declarations('.list-row-quiet')).toBe('opacity:.5');
     expect(declarations('.list-row:hover .list-row-quiet')).toBe('opacity:1');
     expect(declarations('.list-row:has(:focus-visible) .list-row-quiet')).toBe('opacity:1');
     for (const c of ['.list-row', '.list-row-actions', '.list-row-quiet', '.list-row-main']) expect(declarations(c), c).not.toMatch(/transition/);
+  });
+
+  it('where a finger can tap, with no hover or any coarse pointer, the controls always show', () => {
+    expect(css).toContain('@media(hover:none),(any-pointer:coarse){.list-row-actions{opacity:1}');
+  });
+
+  it('a click on a control is not stopped: a listener on the document sees it, the row does not', () => {
+    const { row, onRow } = renderRow();
+    const seen = vi.fn();
+    document.addEventListener('click', seen);
+    try {
+      click(row.querySelector('[aria-label="Copy id"]')!);
+      click(row.querySelector('[aria-label="Complete SB-042"]')!);
+      expect(seen).toHaveBeenCalledTimes(2);
+      expect(onRow).not.toHaveBeenCalled();
+    } finally {
+      document.removeEventListener('click', seen);
+    }
+  });
+
+  it("the app's onKeyDown gets the row's own keys, not a control's", () => {
+    const onKey = vi.fn();
+    const { row, onRow } = renderRow({ onKeyDown: onKey });
+    key(row.querySelector('[aria-label="Copy id"]')!, 'x');
+    key(row.querySelector('[aria-label="Complete SB-042"]')!, 'x');
+    expect(onKey).not.toHaveBeenCalled();
+    key(row.querySelector('.list-row-main')!, 'x');
+    expect(onKey).toHaveBeenCalledTimes(1);
+    key(row.querySelector('.list-row-main')!, ' ');
+    expect(onRow).toHaveBeenCalledTimes(1);
+  });
+
+  it("an app's role and tabIndex go to the row's content, never the outer <div>: one tab stop", () => {
+    const { row } = renderRow({ onClick: undefined, role: 'option', tabIndex: 0 } as Partial<Bob.ListRowProps>);
+    const main = row.querySelector('.list-row-main')!;
+    expect(row.hasAttribute('role')).toBe(false);
+    expect(row.hasAttribute('tabindex')).toBe(false);
+    expect(main.getAttribute('role')).toBe('option');
+    expect(main.getAttribute('tabindex')).toBe('0');
+    // With onClick the row's button wins, as in 2.4.
+    const { row: clickable } = renderRow({ role: 'link', tabIndex: -1 } as Partial<Bob.ListRowProps>);
+    expect(clickable.hasAttribute('tabindex')).toBe(false);
+    expect(clickable.querySelector('.list-row-main')!.getAttribute('role')).toBe('button');
+    expect(clickable.querySelector('.list-row-main')!.getAttribute('tabindex')).toBe('0');
+  });
+
+  it("keyboard focus on a control in a row's Tooltip does not open the row's tooltip; focus on the row does", () => {
+    vi.useFakeTimers();
+    try {
+      const host = render(
+        <Bob.Tooltip label="Open SB-042">
+          <Bob.ListRow
+            id="SB-042"
+            title="x"
+            check={<Bob.CheckButton aria-label="Complete SB-042" />}
+            actions={
+              <Bob.Tooltip label="Copy id" keys={['C']}>
+                <Bob.IconButton aria-label="Copy id" size="xs">⧉</Bob.IconButton>
+              </Bob.Tooltip>
+            }
+            onClick={() => {}}
+          />
+        </Bob.Tooltip>,
+      );
+      const tips = () => [...document.querySelectorAll('[role="tooltip"]:not([data-closed])')].map((t) => t.textContent);
+      const tab = (el: HTMLElement) =>
+        act(() => {
+          document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+          el.focus();
+        });
+      tab(host.querySelector<HTMLElement>('[aria-label="Copy id"]')!);
+      act(() => void vi.advanceTimersByTime(0));
+      expect(tips()).toEqual(['Copy id·C']);
+      tab(host.querySelector<HTMLElement>('[aria-label="Complete SB-042"]')!);
+      act(() => void vi.advanceTimersByTime(0));
+      expect(tips()).toEqual([]);
+      tab(host.querySelector<HTMLElement>('.list-row-main')!);
+      act(() => void vi.advanceTimersByTime(0));
+      expect(tips()).toEqual(['Open SB-042']);
+    } finally {
+      for (const unmount of mounted.splice(0)) unmount();
+      vi.useRealTimers();
+    }
   });
 });
 

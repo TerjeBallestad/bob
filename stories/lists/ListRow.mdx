@@ -87,16 +87,20 @@ New in 2.5, from Sunsama's rows (SB-037). Move the pointer over a row below, or 
   in a new tab, start a timer, delete. They are hidden at rest. They show under the pointer, on
   keyboard focus anywhere in the row, and while one of them holds a menu open
   (`aria-expanded="true"`). They sit at the end of the row and keep their space at rest, so
-  nothing moves when they show. On a touch screen, which has no hover, they always show.
+  nothing moves when they show. Where a finger can tap them (no hover, or any coarse pointer, as
+  on a laptop with a touch screen) they always show, so nothing invisible takes a tap.
 - **`check`** holds a [CheckButton](?path=/docs/core-checkbutton--docs) at the start of the row.
   Its ring sits about where a status shape sits. A done row with a check shows no done mark of
   its own: the checked CheckButton says done.
-- **Quiet meta brightens.** Under the pointer and on keyboard focus in the row, the meta grey in
-  the row (`--text-muted`: the id, the meta and the age) becomes the secondary grey, as Sunsama's
-  time label goes from #7c7c7c to #a0a0a0. A selected row keeps its own.
+- **Quiet meta brightens.** Under the pointer and on keyboard focus in the row, the id, the meta
+  and the age go from the meta grey to the secondary grey (`--text-muted` inside them), as
+  Sunsama's time label goes from #7c7c7c to #a0a0a0. A status shape, a CheckButton and the rest
+  of the row keep theirs. A selected row keeps its own.
 - **`list-row-quiet`** is a class for a quiet mark of the app's own, such as a priority flag in
   `meta`: 50% at rest, full under the pointer and on focus in the row.
 - **No transition.** All of it comes and goes at once, as the row's hover fill does (DD-039).
+- `null`, `undefined` and `false` in `check` or `actions` are no slot, so
+  `actions={canEdit && <IconButton … />}` works: such a row renders as in 2.4.
 
 ```tsx
 import { Copy, ExternalLink, Flag } from 'lucide-react';
@@ -121,8 +125,13 @@ A button cannot hold other controls: a screen reader reads it as one name, and a
 (nested-interactive). So with `check` or `actions`, the row's content moves into `list-row-main`,
 which is the row's button when it has `onClick`, and the controls sit beside it. The outer `<div>`
 keeps the ref, the classes, `data-*` and a mouse click anywhere on the row. The name
-(`aria-label`, `aria-labelledby`), `aria-describedby` and `aria-current` go to the button, where
-focus lands. A click on a control runs the control only, not `onClick`.
+(`aria-label`, `aria-labelledby`), `aria-describedby`, `aria-current`, an app's `role` and
+`tabIndex`, and `onFocus` and `onBlur` go to the button, where focus lands, so the row has one tab
+stop.
+
+A click or a key on a control runs the control only: the row's `onClick` and `onKeyDown` do not
+see it. Bob does not stop the event, so a listener on the document (a menu that closes on an
+outside click) still sees it.
 
 Keep the same controls on every row of a list, so the meta and the ages stay in line.
 
@@ -132,7 +141,9 @@ ListRow takes a `ref` to its `<div>` and passes other props (`aria-*`, `data-*`,
 it (2.4), so a [Tooltip](?path=/docs/core-tooltip--docs) can wrap it. `id` and `title` stay the
 row's content, not HTML attributes. A row with no `onClick` takes no focus, so its tooltip shows
 on hover only. On a row with `check` or `actions` the tooltip's description goes to the row's
-button (2.5).
+button, and it opens on keyboard focus on the row's button only, not on a control in the row
+(2.5). The pointer is another matter: over a control the pointer is still over the row, so the
+row's tooltip shows there too. Give a control its own Tooltip, and keep the row's for the row.
 
 ## Accessibility
 

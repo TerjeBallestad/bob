@@ -37,13 +37,18 @@
   &:has(:focus-visible):not(.list-row-selected) {
     background-color: var(--surface-hover, var(--bg-panel-hover));
   }
-  /* Quiet meta brightens under the pointer and on keyboard focus, at once (SB-037): the meta grey
-     becomes the secondary grey, as Sunsama's time label goes from #7c7c7c to #a0a0a0. The id,
-     meta and age read --text-muted. A selected row keeps its own (list-row-selected). */
+  /* Quiet meta brightens under the pointer and on keyboard focus, at once (SB-037): in the id,
+     the meta and the age the meta grey becomes the secondary grey, as Sunsama's time label goes
+     from #7c7c7c to #a0a0a0. Only there: a status shape, a CheckButton and the app's other
+     content keep theirs. A selected row keeps its own (list-row-selected). */
   &:hover:not(.list-row-selected),
   &:focus-visible:not(.list-row-selected),
   &:has(:focus-visible):not(.list-row-selected) {
-    --text-muted: var(--text-secondary);
+    & .list-row-id,
+    & .list-row-meta,
+    & .list-row-age {
+      --text-muted: var(--text-secondary);
+    }
   }
 }
 /* A done row shows the done shape in the accent before its id and fades to 50%, with no strike
@@ -95,8 +100,9 @@
 /* The hover slot at the end of the row (SB-037): controls hidden at rest. They show under the
    pointer, on keyboard focus in the row, and while one of them holds a menu open. Hidden is
    opacity 0, not display or visibility, so they keep their space (nothing moves, as the hover is
-   instant) and Tab still reaches them: focus on one shows them all. No transition (DD-039). A
-   touch screen has no hover, so there they always show. */
+   instant) and Tab still reaches them: focus on one shows them all. No transition (DD-039). Where
+   a finger can tap them (no hover, or any coarse pointer, as on a laptop with a touch screen),
+   they always show, so nothing invisible takes a tap. */
 @utility list-row-actions {
   display: inline-flex;
   align-items: center;
@@ -108,7 +114,7 @@
   &:has([aria-expanded='true']) {
     opacity: 1;
   }
-  @media (hover: none) {
+  @media (hover: none), (any-pointer: coarse) {
     opacity: 1;
   }
 }

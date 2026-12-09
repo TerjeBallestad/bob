@@ -12,17 +12,21 @@ pointer. Makron and pm-board see it when they bump.
 - `actions` (new): controls at the end of the row, such as IconButtons at `size="xs"`. They are
   hidden at rest (opacity 0) and keep their space, so nothing moves. They show under the pointer,
   on keyboard focus anywhere in the row, and while one of them holds a menu open. Tab reaches
-  each one. On a touch screen they always show.
+  each one. Where a finger can tap (no hover, or any coarse pointer) they always show.
 - `check` (new): a control at the start of the row, such as a CheckButton. A done row with a
   check shows no done mark of its own.
+- `null`, `undefined` and `false` in `check` or `actions` are no slot: the row renders as in 2.4.
 - With `check` or `actions`, the row's content moves into a new `list-row-main` `<div>`, which
   is the row's button when it has `onClick`, and the controls sit beside it: a button cannot hold
   other controls. The outer `<div>` keeps the ref, the classes, `data-*` and a mouse click. The
-  name, `aria-describedby` and `aria-current` go to the button. A click on a control does not run
-  `onClick`. A row with neither renders as in 2.4.
-- Quiet meta brightens: under the pointer and on keyboard focus in the row, `--text-muted` in the
-  row (the id, the meta and the age) becomes the secondary grey, at once (Sunsama: #7c7c7c to
-  #a0a0a0). A selected row keeps its own. This applies to every row, with no prop.
+  name, `aria-describedby`, `aria-current`, an app's `role` and `tabIndex`, and `onFocus` and
+  `onBlur` go to the button, so a wrapping Tooltip opens on focus on the row's button, not on a
+  control. A click or key on a control does not reach the row's `onClick` or `onKeyDown`; the
+  event is not stopped, so document listeners see it. A row with neither renders as in 2.4.
+- Quiet meta brightens: under the pointer and on keyboard focus in the row, the id, the meta and
+  the age go from the meta grey to the secondary grey, at once (Sunsama: #7c7c7c to #a0a0a0). The
+  rest of the row keeps its colours, and a selected row keeps its own. This applies to every row,
+  with no prop.
 - `list-row-quiet` (new class): a quiet mark of the app's own, such as a flag in `meta`, at 50%
   at rest and full under the pointer and on focus in the row.
 - Keyboard focus on a control in the row gives the row the hover fill, and a done row comes back
@@ -33,7 +37,7 @@ pointer. Makron and pm-board see it when they bump.
 - A 24px check control, as Sunsama's: an empty ring in the meta grey at rest, a green ring and
   check only under the pointer, at once. Checked, it is the done shape in the accent (DD-042).
   A native `<button role="checkbox">` with `aria-checked`, `checked` and `onCheckedChange`. It
-  requires an `aria-label` and takes a ref.
+  requires an `aria-label` and takes a ref. Space and Enter both toggle it, as on a button.
 
 ### Button
 
